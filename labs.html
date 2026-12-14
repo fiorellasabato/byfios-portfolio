@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Galería — Fiorella Sabato</title>
+<link rel="icon" href="assets/img/room/instax.webp">
+<link rel="stylesheet" href="assets/css/base.css">
+<style>
+  /* sala de galería: fondo casi negro */
+  html { background: #121110; }
+  body { background: #121110; color: #ebe6dc; min-height: 100vh; }
+  .volver { background: rgba(18,17,16,.85); color: #ebe6dc; border-color: #ebe6dc; }
+  header { position: absolute; top: calc(var(--firma) * 1.18 + 44px); left: 26px; z-index: 2; max-width: 300px; }
+  header h1 { margin: 0 0 8px; font-family: var(--maquina); font-weight: 400; font-size: clamp(40px, 6vw, 72px); }
+  header p { margin: 0; font-size: 13px; line-height: 1.5; }
+  .pared { position: relative; margin: 0 auto; }
+  .pieza {
+    position: absolute; padding: var(--borde, 8px); background: var(--fondo, #e9dfcc);
+    box-shadow: 0 6px 18px rgba(0,0,0,.6); cursor: zoom-in;
+    transform: rotate(var(--r, 0deg)); transition: transform .35s cubic-bezier(.3,1.5,.5,1), box-shadow .35s;
+  }
+  .pieza:hover, .pieza:focus-visible { transform: rotate(0deg) scale(1.08); z-index: 8; box-shadow: 4px 14px 24px rgba(0,0,0,.25); outline: none; }
+  .pieza img, .pieza .ph { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .pieza .ph { background: var(--tono); position: relative; }
+  .pieza .ph span { position: absolute; left: 6px; bottom: 4px; font-family: var(--mano); font-size: 15px; color: rgba(255,255,255,.85); }
+  .pieza.sinborde { padding: 0; }
+  .pieza.chinche::before { content: ""; position: absolute; top: 4px; left: 50%; width: 7px; height: 7px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #ddd, #777); transform: translateX(-50%); box-shadow: 0 1px 1px rgba(0,0,0,.4); z-index: 1; }
+  .lightbox figcaption b { display: block; font-family: var(--maquina); font-size: 18px; font-weight: 400; margin-bottom: 4px; }
+  /* la lámpara hongo, debajo de "volver al estudio": mismo efecto de luz que la landing de noche */
+  .lampara-g { position: fixed; top: 64px; right: 22px; width: var(--lw); z-index: 12; cursor: pointer; border: 0; padding: 0; background: none;
+    filter: drop-shadow(0 6px 14px rgba(0,0,0,.6)); }
+  .lampara-g img { width: 100%; display: block; }
+  .estado-luz { position: fixed; z-index: 12; font-family: var(--maquina); font-size: 15px; background: #fbf8f0; color: #1b1b1b;
+    padding: 3px 12px 2px; transform: rotate(-3deg); box-shadow: 0 3px 6px rgba(0,0,0,.3); cursor: pointer; border: 0; }
+  .estado-luz::before { content: ""; position: absolute; left: 50%; top: -8px; width: 40px; height: 14px; transform: translateX(-50%) rotate(4deg); background: rgba(235,225,190,.75); }
+  /* duotono: todo azul monocromo y un cono de luz cálida desde la lámpara */
+  :root { --azul-noche: var(--azul); --luz-noche: #ffc86e; }
+  .pared { transition: filter 1.2s ease; }
+  body:not(.apagada) .pared { filter: grayscale(1) contrast(1.15) brightness(1.08); }
+  header { transition: color 1.2s ease; }
+  body:not(.apagada) header { color: var(--azul); }   /* con la luz prendida, el texto toma el azul del sitio */
+  .sombra-g, .luz-g { position: fixed; inset: 0; pointer-events: none; transition: opacity 1.2s ease; }
+  .sombra-g { z-index: 6; mix-blend-mode: multiply; background: var(--azul-noche); }
+  .luz-g { z-index: 7; mix-blend-mode: multiply; background: var(--luz-noche); }
+  .apagada .sombra-g, .apagada .luz-g { opacity: 0; }
+  .pieza:hover, .pieza:focus-visible { filter: none; }
+  header { z-index: 9 !important; }
+  .barra, .firma, .volver { z-index: 13; }
+  .lb-ph { width: min(70vw, 600px); aspect-ratio: 4/3; display: grid; place-items: center; background: #3a3632; color: #ccc; font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="barra"><a class="volver" href="index.html"><svg class="flecha" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10H3M9 4l-6 6 6 6"/></svg> volver al estudio</a><a class="firma" href="https://www.linkedin.com/in/fiorella-sabato/" target="_blank" rel="noopener" aria-label="LinkedIn de Fiorella Sabato"><img src="assets/img/room/marco-fios.webp" alt=""></a></div>
+<header>
+  <h1>galería</h1>
+  <p>Ilustraciones, experimentos y proyectos personales. Lo que hago cuando nadie me lo pide.</p>
+</header>
+<main class="pared" id="pared"></main>
+<div class="sombra-g" id="sombra" aria-hidden="true"></div>
+<div class="luz-g" id="luz" aria-hidden="true"></div>
+<button class="lampara-g" id="lampara" aria-label="Prender o apagar la lámpara"><img src="assets/img/room/lampara.webp" alt=""></button>
+<button class="estado-luz" id="estadoLuz" aria-label="Prender o apagar la lámpara">on</button>
+<div class="lightbox" id="lb">
+  <figure></figure>
+  <button class="lb-btn lb-ant" aria-label="Anterior"><svg class="flecha" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10H3M9 4l-6 6 6 6"/></svg></button>
+  <button class="lb-btn lb-sig" aria-label="Siguiente"><svg class="flecha" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h14M11 4l6 6-6 6"/></svg></button>
+  <button class="lb-btn lb-cerrar" aria-label="Cerrar">×</button>
+</div>
+
+<script src="assets/js/contenido.js"></script>
+<script src="assets/js/ilustraciones.js"></script>
+<script>
+  const S = window.SITIO, pared = document.getElementById("pared");
+  const FONDOS = ["#e9dfcc", "#d9c7a7", "#efe9df", "#c9b08a", "#e3dccd"];
+  const TONOS = ["#8b7a68", "#b5a58f", "#6c665f", "#a08d74", "#c4b6a2", "#7d7062", "#9a9086"];
+
+  // aleatorio con semilla: la pared queda siempre igual
+  function rng(seed) { return () => (seed = (seed * 16807) % 2147483647) / 2147483647; }
+
+  // piezas: ilustraciones de DeviantArt + lo que sumes en contenido.js
+  const PIEZAS = (S.labsDeviantArt ? (window.ILUSTRACIONES || []) : [])
+    .filter(d => !(S.labsOcultar || []).includes(d.id))
+    .map(d => {
+      const [a, b] = d.titulo.includes("|") ? [d.titulo.split("|").slice(1).join("·").trim(), d.titulo.split("|")[0].trim()] : [d.titulo, ""];
+      return { src: d.chica, grande: d.grande, titulo: a.replace(/\s+/g, " "), tipo: b, w: d.w, h: d.h,
+               url: "https://www.deviantart.com/fiorellasabato/art/" + d.id };
+    })
+    .concat((S.labs || []).map(x => ({ ...x, grande: x.grande || x.src })));
+
+  function armar() {
+    const R = rng(11);
+    const W = Math.min(innerWidth - 24, 1500);
+    const vertical = innerWidth < 760;
+    const n = PIEZAS.length;
+    const u = vertical ? W * .36 : W * .14;          // tamaño base
+    const H = vertical ? 240 + n * u * .62 : Math.max(innerHeight, 260 + n * u * .24);
+    pared.style.width = W + "px"; pared.style.height = H + "px";
+    pared.innerHTML = "";
+    const puestas = [];
+    // zonas reservadas: el cuadro by fioS, el título con su texto y la lámpara
+    const pr = pared.getBoundingClientRect();
+    ["header", ".firma", "#lampara", "#estadoLuz", ".volver"].forEach(sel => {
+      const e = document.querySelector(sel); if (!e) return;
+      const r = e.getBoundingClientRect();
+      puestas.push({ x: r.left - pr.left - 6, y: r.top - pr.top - 6, w: r.width + 12, h: r.height + 12 });
+    });
+    PIEZAS.forEach((it, i) => {
+      const r0 = R();
+      const tam = r0 < .22 ? 1.5 : r0 < .65 ? 1.05 : .72;
+      const f = (it.w || 1) / (it.h || 1);
+      const area = (u * tam) ** 2;
+      const w = Math.sqrt(area * f), h = Math.sqrt(area / f);
+      const t = n > 1 ? i / (n - 1) : .5;
+      // banda que serpentea en diagonal, como la pared de la referencia
+      const cx = vertical ? W * (.5 + .16 * Math.sin(t * 14)) : W * (.66 - .36 * t + .14 * Math.sin(t * 9));
+      const cy = vertical ? 250 + (H - 330) * t : 230 + (H - 330) * t;
+      // busca el lugar libre más cercano al recorrido: ninguna ilustración se pisa con otra
+      const GAP = 18, PASO = 10, top0 = vertical ? 140 : 90;
+      const libre = (x, y) => puestas.every(p => x + w + GAP <= p.x || p.x + p.w + GAP <= x || y + h + GAP <= p.y || p.y + p.h + GAP <= y);
+      let mejor = null, alcance = u * 3;
+      while (!mejor) {
+        for (let y = Math.max(top0, cy - h / 2 - alcance); y <= cy - h / 2 + alcance; y += PASO)
+          for (let x = 4; x <= W - w - 4; x += PASO) {
+            if (!libre(x, y)) continue;
+            const d = Math.hypot((x + w / 2 - cx) * (vertical ? .6 : .32), y + h / 2 - cy);
+            if (!mejor || d < mejor.d) mejor = { x, y, d };
+          }
+        alcance *= 2;
+      }
+      puestas.push({ x: mejor.x, y: mejor.y, w, h });
+
+      const el = document.createElement("button");
+      el.className = "pieza sinborde";
+      Object.assign(el.style, { left: mejor.x + "px", top: mejor.y + "px", width: w + "px", height: h + "px" });
+      el.style.setProperty("--r", ((R() - .5) * 3).toFixed(2) + "deg");
+      el.style.setProperty("--fondo", FONDOS[Math.floor(R() * FONDOS.length)]);
+      el.style.setProperty("--borde", Math.round(5 + R() * 9) + "px");
+      el.setAttribute("aria-label", it.titulo + (it.tipo ? ", " + it.tipo : ""));
+      const im = new Image(); im.alt = ""; im.loading = "lazy"; im.decoding = "async"; im.src = it.src;
+      im.onerror = () => el.remove();
+      el.appendChild(im);
+      el.onclick = () => abrir(it);
+      pared.appendChild(el);
+    });
+    pared.style.height = Math.max(H, ...puestas.map(p => p.y + p.h + 40)) + "px";
+  }
+
+  const lb = document.getElementById("lb"), fig = lb.querySelector("figure");
+  let actual = 0;
+  function abrir(it) { actual = PIEZAS.indexOf(it); mostrarLb(); lb.classList.add("abierta"); }
+  function mostrarLb() {
+    const it = PIEZAS[actual];
+    fig.innerHTML = "";
+    const im = new Image(); im.src = it.grande || it.src; im.alt = it.titulo; fig.appendChild(im);
+    const c = document.createElement("figcaption"), b = document.createElement("b");
+    b.textContent = it.titulo; c.append(b, (it.tipo || "") + `  ·  ${actual + 1} / ${PIEZAS.length}`);
+    if (it.url) { const a = document.createElement("a"); a.href = it.url; a.target = "_blank"; a.rel = "noopener";
+      a.textContent = "  ·  ver en DeviantArt ↗"; a.style.color = "#eee"; a.onclick = e => e.stopPropagation(); c.appendChild(a); }
+    fig.appendChild(c);
+    const sig = PIEZAS[(actual + 1) % PIEZAS.length]; new Image().src = sig.grande || sig.src;   // precarga la siguiente
+  }
+  const cerrar = () => lb.classList.remove("abierta");
+  const mover = d => { actual = (actual + d + PIEZAS.length) % PIEZAS.length; mostrarLb(); };
+  lb.querySelector(".lb-ant").onclick = e => { e.stopPropagation(); mover(-1); };
+  lb.querySelector(".lb-sig").onclick = e => { e.stopPropagation(); mover(1); };
+  lb.querySelector(".lb-cerrar").onclick = e => { e.stopPropagation(); cerrar(); };
+  fig.onclick = e => e.stopPropagation();
+  lb.onclick = cerrar;
+  addEventListener("keydown", e => {
+    if (!lb.classList.contains("abierta")) return;
+    if (e.key === "Escape") cerrar();
+    if (e.key === "ArrowRight" || e.key === "ArrowDown") { e.preventDefault(); mover(1); }
+    if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); mover(-1); }
+  });
+  // rueda del mouse / trackpad: una ilustración por gesto
+  let rueda = 0;
+  lb.addEventListener("wheel", e => {
+    e.preventDefault();
+    const ahora = Date.now(); if (ahora - rueda < 450 || Math.abs(e.deltaY) + Math.abs(e.deltaX) < 8) return;
+    rueda = ahora; mover((e.deltaY || e.deltaX) > 0 ? 1 : -1);
+  }, { passive: false });
+  // deslizar en el celular
+  let x0 = null, y0 = null;
+  lb.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  lb.addEventListener("touchend", e => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    if (Math.max(Math.abs(dx), Math.abs(dy)) > 45) mover((Math.abs(dx) > Math.abs(dy) ? -dx : -dy) > 0 ? 1 : -1);
+    x0 = null;
+  });
+  /* cono del spot: sale de la lámpara y se abre hacia abajo; fuera del cono la sala queda en penumbra */
+  /* cono de luz: sale de la pantalla de la lámpara y se abre hacia abajo, en diagonal hacia el centro */
+  function cono() {
+    const L = document.getElementById("lampara").getBoundingClientRect();
+    const W = innerWidth, H = innerHeight + 4;
+    // ángulo marcado por Fio: el borde izquierdo baja abierto hacia la izquierda y sale de la pantalla,
+    // el derecho cae hasta un poco más allá de la mitad
+    const y0 = L.top + L.height * .42;
+    const pts = [[L.left + L.width * .14, y0], [L.right - L.width * .06, y0], [W * .58, H], [-W * .2, H]];
+    const f = n => n.toFixed(1);
+    document.getElementById("luz").style.clipPath = `polygon(${pts.map(([x, y]) => `${f(x)}px ${f(y)}px`).join(", ")})`;
+    document.getElementById("sombra").style.clipPath = `path(evenodd, "M0 0H${W}V${H}H0Z M${pts.map(([x, y]) => `${f(x)} ${f(y)}`).join(" L")}Z")`;
+    const e = document.getElementById("estadoLuz");
+    e.style.left = (L.left + L.width / 2 - e.offsetWidth / 2) + "px"; e.style.top = (L.bottom + 8) + "px";
+  }
+  function luz() { const ap = document.body.classList.contains("apagada"); document.getElementById("estadoLuz").textContent = ap ? "off" : "on"; cono(); }
+  document.documentElement.style.setProperty("--lw", (innerWidth < 760 ? 70 : 110) + "px");
+  document.getElementById("lampara").onclick = () => { document.body.classList.toggle("apagada"); luz(); };
+  document.getElementById("estadoLuz").onclick = () => { document.body.classList.toggle("apagada"); luz(); };
+  addEventListener("resize", () => { document.documentElement.style.setProperty("--lw", (innerWidth < 760 ? 70 : 110) + "px"); cono(); });
+  document.getElementById("lampara").querySelector("img").onload = cono;
+  luz();
+
+  armar();
+  let t; addEventListener("resize", () => { clearTimeout(t); t = setTimeout(armar, 150); });
+</script>
+</body>
+</html>

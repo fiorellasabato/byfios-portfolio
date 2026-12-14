@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Postfolio — Fiorella Sabato</title>
+<link rel="icon" href="assets/img/room/telefono.webp">
+<link rel="stylesheet" href="assets/css/base.css">
+<style>
+  /* el disco del teléfono visto de cerca: las piezas giran sobre el borde del dial */
+  :root { --dial: #8fb2b3; --dial-osc: #6f9596; --crema: #f1e9d6; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: var(--papel); color: var(--azul); }
+  body { touch-action: none; }
+  .volver { background: rgba(252,251,248,.95); border-color: var(--azul); color: var(--azul); }
+
+  .escena { position: fixed; inset: 0; overflow: hidden; cursor: grab; user-select: none; -webkit-user-select: none; }
+  .escena.arrastrando { cursor: grabbing; }
+  .plato, .crema { position: absolute; border-radius: 50%; left: 0; top: 0; will-change: transform; }
+  /* el disco dibujado en línea azul, como el resto del sitio */
+  .plato { border: 1px solid var(--azul); box-sizing: border-box; }
+  .crema { border: 1px solid var(--azul); box-sizing: border-box; }
+  .marcas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+  .marcas text { font-family: var(--mono); font-size: 12px; fill: var(--azul); opacity: .7; }
+  .marcas text.anio { font-family: var(--serif); font-size: 22px; opacity: 1; letter-spacing: .02em; }
+  .marcas line { stroke: var(--azul); stroke-width: 1; }
+  .marcas circle { fill: var(--azul); opacity: .55; }
+  /* años: secciones del disco; tocar uno gira hasta su primera pieza */
+  .anios { position: fixed; top: 52px; left: 50%; transform: translateX(-50%); z-index: 40; display: flex; gap: 6px; }
+  .anios[hidden] { display: none; }
+  .anios button { font-family: var(--serif); font-size: 15px; color: var(--azul); background: rgba(252,251,248,.95);
+    border: 1px solid var(--azul); padding: 3px 10px 2px; cursor: pointer; }
+  .anios button.activo { background: var(--azul); color: #fff; }
+  .anios button:focus-visible, .filtros button:focus-visible { outline: 2px solid var(--azul); outline-offset: 2px; }
+  .anios button:focus:not(:focus-visible), .filtros button:focus:not(:focus-visible) { outline: none; }
+
+  .pieza { position: absolute; left: 0; top: 0; overflow: visible; background: transparent; padding: 0; border: 0;
+    box-sizing: border-box; cursor: pointer; }
+  .pieza img, .pieza video { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+  /* etiqueta de formato: debajo de la pieza, centrada */
+  .pieza .fmt { position: absolute; left: 50%; top: 100%; margin-top: 7px; font-family: var(--mono); font-size: 9px; color: var(--azul);
+    background: var(--papel); border: 1px solid var(--azul); padding: 3px 5px 2px; line-height: 1;
+    white-space: nowrap; display: inline-block; transform-origin: 50% 0; }
+  /* el tope de metal del dial */
+  .tope { position: absolute; left: 0; top: 0; width: 70px; height: 120px; pointer-events: none; z-index: 30;
+    filter: drop-shadow(0 6px 8px rgba(0,0,0,.3)); }
+
+  /* ficha de la pieza seleccionada, en el centro crema del disco */
+  .ficha { position: absolute; left: 50%; transform: translateX(-50%); text-align: center; z-index: 20; width: min(560px, 86vw); }
+  .ficha .meta { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; opacity: .75; }
+  .ficha .camp { font-family: var(--serif); font-size: clamp(24px, 3.4vw, 42px); line-height: 1.05; margin: 8px 0 16px; letter-spacing: -.02em; }
+  .ficha .acciones { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .boton { font-family: var(--mono); font-size: 13px; color: var(--azul); background: var(--papel); border: 1px solid var(--azul);
+    padding: 8px 14px; text-decoration: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+  .boton:hover { background: var(--azul); color: #fff; }
+  .boton.lleno { background: var(--azul); color: #fff; }
+  .boton.lleno:hover { background: var(--papel); color: var(--azul); }
+
+  .filtros { position: fixed; top: 18px; left: 50%; transform: translateX(-50%); z-index: 40; display: flex; gap: 6px; }
+  .filtros button { font-family: var(--mono); font-size: 12px; color: var(--azul); background: rgba(252,251,248,.95);
+    border: 1px solid var(--azul); padding: 5px 10px; cursor: pointer; }
+  .filtros button.activo { background: var(--azul); color: #fff; }
+  .pista { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); font-family: var(--mono); font-size: 11px;
+    opacity: .6; z-index: 40; transition: opacity .6s; pointer-events: none; }
+  .prueba { position: fixed; right: 14px; bottom: 14px; font-family: var(--mono); font-size: 10px; opacity: .5; z-index: 40; }
+
+  /* visor: el formato real, como se vio publicado */
+  .visor { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: rgba(252,251,248,.88);
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); opacity: 0; pointer-events: none; transition: opacity .3s; }
+  .visor.abierto { opacity: 1; pointer-events: auto; }
+  .visor .caja { user-select: none; -webkit-user-select: none; touch-action: none; }
+  .visor img { -webkit-user-drag: none; }
+  .visor .caja { display: flex; flex-direction: column; align-items: center; gap: 14px; transform: scale(.85); transition: transform .4s cubic-bezier(.2,.8,.2,1); }
+  .visor.abierto .caja { transform: none; }
+  /* un solo contenedor en 9:16, el formato exacto de la historia: no recorta nada */
+  /* el teléfono en línea: un solo contorno con su notch; la pieza entra completa adentro */
+  .cel { position: relative; height: min(80vh, 760px); aspect-ratio: 9 / 19.5; border-radius: 46px; background: var(--papel);
+    box-sizing: border-box; border: 1px solid var(--azul); padding: 58px 14px 40px; display: flex; flex-direction: column; justify-content: center; }
+  .cel::before { content: ""; position: absolute; top: 20px; left: 50%; transform: translateX(-50%); width: 30%; height: 22px;
+    border: 1px solid var(--azul); border-radius: 12px; box-sizing: border-box; }
+  .cel .pantalla { position: relative; width: 100%; aspect-ratio: 9 / 16; overflow: hidden; background: #000; display: grid; place-items: center; flex: none; }
+  .cel .notch { display: none !important; }
+  .cel .notch-viejo { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); width: 34%; height: 20px; background: var(--papel); border: 1px solid var(--azul); border-radius: 12px; z-index: 3; box-sizing: border-box; }
+  .cel .medio { width: 100%; height: 100%; object-fit: cover; }
+  .cel .medio.feed { aspect-ratio: auto; }
+  .cel .barras { position: absolute; top: 10px; left: 12px; right: 12px; display: flex; gap: 4px; z-index: 3; filter: drop-shadow(0 0 1.5px rgba(0,0,0,.45)); }
+  .cel .barras i { flex: 1; height: 2px; background: rgba(255,255,255,.55); border-radius: 2px; }
+  .cel .barras i { position: relative; overflow: hidden; }
+  .cel .barras i span { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: #fff; }
+  .hist { position: absolute; inset: 0; }
+  .sonido { position: absolute; right: 10px; bottom: 10px; z-index: 5; font-family: var(--mono); font-size: 11px; color: var(--azul);
+    background: var(--papel); border: 1px solid var(--azul); padding: 4px 8px; cursor: pointer; }
+  .hist > * { position: absolute; inset: 0; opacity: 0; transition: opacity .25s; }
+  .hist > img { object-fit: contain; background: #000; }
+  .hist > .on { opacity: 1; }
+  .h-ant, .h-sig { position: absolute; top: 50px; bottom: 0; width: 35%; background: none; border: 0; cursor: pointer; z-index: 4; }
+  .h-ant { left: 0; } .h-sig { right: 0; width: 65%; }
+  .cel .cuenta { position: absolute; top: 20px; left: 14px; z-index: 3; display: flex; align-items: center; gap: 8px; color: #fff;
+    font: 600 12px system-ui, sans-serif; text-shadow: 0 0 2px rgba(0,0,0,.55), 0 1px 4px rgba(0,0,0,.35); }
+  .cel .cuenta b { width: 26px; height: 26px; border-radius: 50%; background: #e6007e; display: grid; place-items: center; font-size: 9px; }
+  /* post: se ve en el feed */
+  .cel.feed .pantalla { background: var(--papel); display: block; aspect-ratio: auto; height: auto; overflow: visible; }
+  .cel.feed .cab { display: flex; align-items: center; gap: 8px; padding: 14px 12px 10px; font: 600 12px system-ui, sans-serif; color: var(--azul); }
+  .cel.feed .cab b { width: 26px; height: 26px; border-radius: 50%; background: #e6007e; display: grid; place-items: center; font-size: 9px; color: #fff; }
+  .cel.feed .medio { width: 100%; object-fit: cover; display: block; }
+  .carrusel { position: relative; width: 100%; overflow: hidden; touch-action: none; }
+  .pista-c { display: flex; height: 100%; transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+  .pista-c img, .pista-c video { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+  .c-ant, .c-sig { position: absolute; top: 50%; transform: translateY(-50%); width: 28px; height: 28px; border-radius: 50%;
+    border: 1px solid var(--azul); background: rgba(252,251,248,.92); color: var(--azul); font-size: 18px; line-height: 1; cursor: pointer; padding: 0; }
+  .c-ant { left: 8px; } .c-sig { right: 8px; }
+  .c-ant[hidden], .c-sig[hidden] { display: none; }
+  .c-num { position: absolute; top: 8px; right: 8px; font-family: var(--mono); font-size: 10px; color: var(--azul);
+    background: var(--papel); border: 1px solid var(--azul); padding: 3px 5px 2px; line-height: 1;
+    white-space: nowrap; display: inline-block; transform-origin: 0 100%; }
+  .puntos { display: flex; justify-content: center; gap: 6px; padding-top: 12px; }
+  .puntos i { width: 8px; height: 8px; border-radius: 50%; border: 1px solid var(--azul); box-sizing: border-box; background: transparent; }
+  .puntos i.on { background: var(--azul); }
+  .cel.feed .pie { padding: 10px 12px; font: 12px system-ui, sans-serif; color: var(--azul); }
+  .cel.feed .pie .iconos { display: flex; gap: 12px; font-size: 18px; margin-bottom: 6px; }
+  .visor .ctrl { display: flex; gap: 10px; align-items: center; }
+  .visor .cerrar { position: fixed; top: 16px; right: 16px; }
+  .visor .info { color: var(--azul); font-family: var(--mono); font-size: 12px; text-align: center; letter-spacing: .04em; }
+
+  @media (max-width: 760px) {
+    .filtros { top: auto; bottom: 40px; }
+    .filtros { gap: 4px; width: max-content; max-width: calc(100vw - 28px); flex-wrap: wrap; justify-content: center; }
+    .filtros button { font-size: 10px; padding: 5px 6px; letter-spacing: -.01em; }
+    .ficha .camp { font-size: 22px; margin: 6px 0 12px; }
+    .boton { font-size: 12px; padding: 7px 11px; }
+    .pista { bottom: 12px; white-space: nowrap; font-size: 10px; }
+    .filtros { bottom: 36px; }
+    .anios button { font-size: 13px; padding: 3px 8px 2px; }
+    .prueba { display: none; }
+    .cel { height: min(72vh, 640px); padding: 48px 10px 30px; border-radius: 38px; }
+    .cel::before { top: 16px; height: 18px; }
+  }
+</style>
+</head>
+<body>
+<div class="barra"><a class="volver" href="index.html"><svg class="flecha" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10H3M9 4l-6 6 6 6"/></svg> volver al estudio</a><a class="firma" href="https://www.linkedin.com/in/fiorella-sabato/" target="_blank" rel="noopener" aria-label="LinkedIn de Fiorella Sabato"><img src="assets/img/room/marco-fios.webp" alt=""></a></div>
+<h1 class="sr-only">Postfolio — historias, reels y posts de campañas</h1>
+
+<nav class="filtros" aria-label="Filtrar por formato">
+  <button class="activo" data-f="todo">#todo</button>
+  <button data-f="historia">#historias</button>
+  <button data-f="reel">#reels</button>
+  <button data-f="tiktok">#tiktoks</button>
+  <button data-f="post">#posts</button>
+</nav>
+
+<nav class="anios" id="anios" aria-label="Ir a un año" hidden></nav>
+
+<div class="escena" id="escena">
+  <div class="plato" id="plato"></div>
+  <div class="crema" id="crema"></div>
+  <div id="piezas"></div>
+  <svg class="marcas" id="marcas" aria-hidden="true"></svg>
+  <div class="ficha" id="ficha">
+    <div class="meta" id="fMeta"></div>
+    <div class="camp" id="fCamp"></div>
+    <div class="acciones">
+      <button class="boton lleno" id="fVer" type="button">ver pieza</button>
+      <a class="boton" id="fIr" href="#">ir a la campaña <svg class="flecha" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h14M11 4l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</div>
+<div class="pista" id="pista">girá el disco · tocá una pieza para verla</div>
+
+
+<div class="visor" id="visor" role="dialog" aria-modal="true" aria-label="Pieza">
+  <button class="boton cerrar" id="vCerrar" type="button">cerrar ✕</button>
+  <div class="caja">
+    <div class="cel" id="vCel"><div class="pantalla" id="vPantalla"></div></div>
+    <div class="info" id="vInfo"></div>
+    <div class="ctrl">
+      <button class="boton" id="vAnt" type="button" aria-label="Anterior"><svg class="flecha" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10H3M9 4l-6 6 6 6"/></svg></button>
+      <a class="boton lleno" id="vIr" href="#">ir a la campaña <svg class="flecha" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h14M11 4l6 6-6 6"/></svg></a>
+      <button class="boton" id="vSig" type="button" aria-label="Siguiente"><svg class="flecha" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h14M11 4l6 6-6 6"/></svg></button>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/contenido.js"></script>
+<script>
+(() => {
+  const TODAS = window.SITIO.postfolio.map((it, k) => ({ ...it, _k: k, src: it.src || (it.imagenes && it.imagenes[0]) }))
+    .sort((a, b) => (b.anio || 0) - (a.anio || 0) || (b.llegada || 0) - (a.llegada || 0) || (b.mes || 0) - (a.mes || 0) || (b.dia || 0) - (a.dia || 0) || a._k - b._k);   // por año; adentro, lo último que llegó va primero (llegada)
+  const $ = id => document.getElementById(id);
+  const escena = $("escena"), plato = $("plato"), crema = $("crema"), cont = $("piezas"), marcas = $("marcas");
+  const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const NOMBRE = { historia: "historia", reel: "reel", tiktok: "tiktok", post: "post" };
+  const RATIO = { historia: 9 / 16, reel: 9 / 16, tiktok: 9 / 16, post: 4 / 5 };
+  // los posts usan la proporción original de su primera imagen (se mide al cargar)
+  const ratio = it => it.tipo === "post" ? (it._r || 4 / 5) : RATIO[it.tipo];
+  const fotos = it => it.imagenes && it.imagenes.length ? it.imagenes : [it.src];
+  const esVideo = s => /\.(mp4|webm|mov)$/i.test(s);
+
+  let lista = TODAS.slice(), els = [];
+  let rot = 0, vel = 0, objetivo = null, sel = 0;     // rot: cuántas piezas giró el disco (puede ser fracción)
+
+  let ANIOS = [];
+  function armarAnios() {
+    ANIOS = [...new Set(lista.map(it => it.anio))].filter(Boolean);
+    const nav = $("anios"); nav.hidden = ANIOS.length < 2;
+    nav.innerHTML = ANIOS.map(a => `<button type="button" data-a="${a}">${a}</button>`).join("");
+    nav.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+      const i = lista.findIndex(it => it.anio === +b.dataset.a); if (i >= 0) objetivo = rot + desfase(i);
+    }));
+  }
+  function armar() {
+    armarAnios();
+    cont.innerHTML = "";
+    els = lista.map((it, i) => {
+      const d = document.createElement("button");
+      d.className = "pieza " + it.tipo; etqPend = true; d.type = "button";
+      d.setAttribute("aria-label", `${NOMBRE[it.tipo]} — ${it.marca}, ${it.campania}`);
+      const src = it.portada || it.src;
+      d.innerHTML = esVideo(src) ? `<video src="${src}" muted playsinline preload="metadata"></video>` : `<img src="${src}" alt="" loading="lazy">`;
+      const cant = fotos(it).length;
+      d.insertAdjacentHTML("beforeend", `<span class="fmt">${NOMBRE[it.tipo]}${cant > 1 ? `<span class="n">${it.tipo === "post" ? ` · 1/${cant}` : ` · ${cant}`}</span>` : ""}</span>`);
+      if (it.tipo === "post" && !it._r && !esVideo(src)) { const im = new Image(); im.onload = () => { it._r = im.naturalWidth / im.naturalHeight; }; im.src = src; }
+      d.addEventListener("click", e => { if (movido) return; const k = cercano(i); if (k === sel && Math.abs(rot - Math.round(rot)) < .05) abrir(); else objetivo = rot + desfase(i); });
+      cont.appendChild(d); return d;
+    });
+    rot = 0; objetivo = 0; sel = -1;
+  }
+  const n = () => lista.length;
+  const mod = (a, m) => ((a % m) + m) % m;
+  function desfase(i) { let d = i - rot; d = mod(d + n() / 2, n()) - n() / 2; return d; }   // camino más corto hasta la pieza i
+  function cercano() { return mod(Math.round(rot), n()); }
+
+  // geometría: el centro del disco queda abajo, fuera de pantalla; arriba se ve el borde con las piezas
+  let G = {}, G0 = { slot: 100 };
+  function medir() {
+    const W = innerWidth, H = innerHeight, movil = W < 760;
+    const hC = movil ? Math.min(H * .27, 230) : Math.min(H * .34, 330);
+    const R = movil ? Math.max(W * 1.05, 420) : Math.max(W * .62, 760);
+    const cy = (movil ? H * (H < 760 ? .46 : .47) : H * .4) + R;          // la pieza seleccionada queda a esta altura
+    // piezas chicas y bien separadas; la del centro crece. El espacio alcanza para la grande + la chica de al lado
+    const base = hC * .5, CRECE = 1.75;
+    const paso = (base * (CRECE + 1) / 2 + (movil ? 26 : 40)) / R;
+    G0 = { slot: base, crece: CRECE };
+    G = { W, H, movil, hC, R, cx: W / 2, cy, paso };
+    const Rp = R + hC * .66, Rc = R - hC * (movil ? .84 : .78);
+    Object.assign(plato.style, { width: Rp * 2 + "px", height: Rp * 2 + "px", transform: `translate(${G.cx - Rp}px, ${cy - Rp}px)` });
+    Object.assign(crema.style, { width: Rc * 2 + "px", height: Rc * 2 + "px", transform: `translate(${G.cx - Rc}px, ${cy - Rc}px)` });
+    // en celular, los años van justo arriba de los filtros (que pueden ocupar una o dos filas)
+    // los años van arriba del disco, centrados, en el espacio libre sobre el borde del plato
+    const firma = document.querySelector(".firma");
+    $("anios").style.top = Math.max(movil && firma ? firma.getBoundingClientRect().bottom + 6 : 58, cy - Rp - (movil ? 44 : 50)) + "px";
+    $("ficha").style.top = (cy - Rc + (movil ? 48 : Math.max(48, H * .07))) + "px";
+    // números del dial en línea, entre el anillo y el centro (giran con el disco)
+    // va por debajo de la etiqueta de la pieza del centro (que es la más grande)
+    const Rc2 = R - hC * (movil ? .84 : .78);
+    G.Rn = Math.max(Rc2 + 16, R - base * CRECE / 2 - 52);
+  }
+
+  // si la etiqueta no entra en la pieza, se queda sólo con el formato
+  function ajustarEtiquetas() {
+    els.forEach(d => { d.classList.remove("chico", "corto"); const f = d.querySelector(".fmt"); if (!f) return;
+      if (f.offsetWidth + 10 > d.offsetWidth) d.classList.add("chico");
+      if (f.offsetWidth + 10 > d.offsetWidth) d.classList.add("corto"); });
+  }
+
+  function pintar() {
+    const N = n();
+    els.forEach((d, i) => {
+      const it = lista[i], off = desfase(i), ang = off * G.paso;
+      if (Math.abs(ang) > 1.25) { d.style.visibility = "hidden"; return; }
+      d.style.visibility = "visible";
+      // cada pieza entra en su lugar: no más ancha que el espacio entre piezas ni más alta que la franja
+      const r = ratio(it), h = Math.min(G0.slot, G0.slot / r), w = h * r;
+      const x = G.cx + Math.sin(ang) * G.R - w / 2, y = G.cy - Math.cos(ang) * G.R - h / 2;
+      const cerca = Math.max(0, 1 - Math.abs(off));
+      const suaveC = cerca * cerca * (3 - 2 * cerca), esc = 1 + (G0.crece - 1) * suaveC;
+      d.style.width = w + "px"; d.style.height = h + "px";
+      d.style.transform = `translate(${x}px, ${y}px) rotate(${ang}rad) scale(${esc})`;
+      d.style.zIndex = 10 + Math.round(cerca * 10);
+      const et = d.querySelector(".fmt"); if (et) { et.style.transform = `translateX(-50%) scale(${1 / esc})`; et.style.marginTop = (7 / esc) + "px"; }
+      d.style.filter = cerca > .5 ? "none" : `saturate(${.75 + cerca * .5})`;
+    });
+    let svg = "";
+    for (let j = Math.floor(rot) - 8; j <= Math.ceil(rot) + 8; j++) {
+      const ang = (j - rot) * G.paso; if (Math.abs(ang) > 1.3) continue;
+      const x = G.cx + Math.sin(ang) * G.Rn, y = G.cy - Math.cos(ang) * G.Rn;
+      const a = lista[mod(j, n())].anio, antes = lista[mod(j - 1, n())].anio, nuevo = a !== antes || (n() === 1);
+      const unSoloAnio = ANIOS.length < 2;
+      if (unSoloAnio ? (n() > 1 ? mod(j, n()) === 0 : j === 0) : nuevo) svg += `<text class="anio" x="${x}" y="${y}" transform="rotate(${ang * 57.3} ${x} ${y})" text-anchor="middle" dominant-baseline="middle">${a || ""}</text>`;
+      else svg += `<circle cx="${x}" cy="${y}" r="2"/>`;
+      if (!unSoloAnio && nuevo) {   // divisor radial entre un año y otro, a mitad de camino entre las dos piezas
+        const ad = (j - .5 - rot) * G.paso, r1 = G.Rn - 20, r2 = G.R + G.hC * .66;
+        svg += `<line x1="${G.cx + Math.sin(ad) * r1}" y1="${G.cy - Math.cos(ad) * r1}" x2="${G.cx + Math.sin(ad) * r2}" y2="${G.cy - Math.cos(ad) * r2}"/>`;
+      }
+    }
+    marcas.innerHTML = svg;
+    els.forEach((d, i) => d.classList.toggle("sel", i === cercano()));
+    if (lista[cercano()]) document.querySelectorAll("#anios button").forEach(b => b.classList.toggle("activo", +b.dataset.a === lista[cercano()].anio));
+    const k = cercano();
+    if (k !== sel) { sel = k; ficha(); }
+  }
+  function ficha() {
+    const it = lista[sel]; if (!it) return;
+    $("fMeta").textContent = `${it.marca} · ${NOMBRE[it.tipo]} · ${it.anio}${it.nota ? " · " + it.nota : ""}`;
+    $("fCamp").textContent = it.campania;
+    $("fIr").href = it.url || "#";
+    $("fIr").style.display = it.url && it.url !== "#" ? "" : "none";
+    if (it.url && /^https?:/.test(it.url)) { $("fIr").target = "_blank"; $("fIr").rel = "noopener"; } else $("fIr").removeAttribute("target");
+  }
+
+  // giro: rueda, arrastre (con inercia) y teclado; al soltar se acomoda en la pieza más cercana
+  let arrastre = null, movido = false;
+  escena.addEventListener("pointerdown", e => {
+    arrastre = { x: e.clientX, y: e.clientY, a0: Math.atan2(e.clientX - G.cx, G.cy - e.clientY), r0: rot, t: performance.now(), u: 0 };
+    movido = false; objetivo = null; vel = 0; escena.classList.add("arrastrando");
+  });
+  addEventListener("pointermove", e => {
+    if (!arrastre) return;
+    const a = Math.atan2(e.clientX - G.cx, G.cy - e.clientY);
+    const nuevo = arrastre.r0 - (a - arrastre.a0) / G.paso;
+    if (Math.hypot(e.clientX - arrastre.x, e.clientY - arrastre.y) > 6) movido = true;
+    const t = performance.now(); vel = (nuevo - rot) / Math.max(16, t - arrastre.t) * 16; arrastre.t = t;
+    rot = nuevo; ocultarPista();
+  });
+  addEventListener("pointerup", () => {
+    if (!arrastre) return; arrastre = null; escena.classList.remove("arrastrando");
+    if (movido) objetivo = Math.round(rot + vel * 8);
+    setTimeout(() => movido = false, 0);
+  });
+  let acum = 0;
+  escena.addEventListener("wheel", e => {
+    e.preventDefault(); ocultarPista();
+    acum += (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY);
+    const pasos = Math.trunc(acum / 60); if (!pasos) return; acum -= pasos * 60;
+    objetivo = Math.round(objetivo ?? rot) + pasos;
+  }, { passive: false });
+  addEventListener("keydown", e => {
+    if ($("visor").classList.contains("abierto")) {
+      if (e.key === "Escape") cerrar();
+      // en un carrusel las flechas recorren sus imágenes; al llegar al borde pasan a la pieza siguiente
+      if (hPan && !$("vCel").classList.contains("feed")) {
+        if (e.key === "ArrowRight") { if (hIdx < hTotal - 1) mostrarH(hIdx + 1); else mover(1); }
+        if (e.key === "ArrowLeft") { if (hIdx > 0) mostrarH(hIdx - 1); else mover(-1); }
+        return;
+      }
+      if (e.key === "ArrowRight") { if (cTotal > 1 && cIdx < cTotal - 1) irA(cIdx + 1); else mover(1); }
+      if (e.key === "ArrowLeft") { if (cTotal > 1 && cIdx > 0) irA(cIdx - 1); else mover(-1); }
+      return;
+    }
+    if (e.key === "ArrowRight" || e.key === "ArrowDown") objetivo = Math.round(objetivo ?? rot) + 1;
+    if (e.key === "ArrowLeft" || e.key === "ArrowUp") objetivo = Math.round(objetivo ?? rot) - 1;
+    if (e.key === "Enter") abrir();
+  });
+
+  function bucle() {
+    if (!arrastre && objetivo !== null) {
+      const d = objetivo - rot;
+      rot += d * (quieto ? 1 : .14);
+      if (Math.abs(d) < .002) { rot = objetivo; }
+    }
+    pintar();
+    requestAnimationFrame(bucle);
+  }
+
+  // filtros por formato
+  document.querySelectorAll(".filtros button").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll(".filtros button").forEach(x => x.classList.toggle("activo", x === b));
+    const f = b.dataset.f;
+    lista = f === "todo" ? TODAS.slice() : TODAS.filter(it => it.tipo === f);
+    armar(); medir();
+  }));
+
+  // visor
+  const visor = $("visor");
+  function abrir() {
+    const it = lista[sel]; if (!it) return;
+    const cel = $("vCel"), pan = $("vPantalla"), vid = esVideo(it.src);
+    const medio = vid ? `<video class="medio" src="${it.src}" autoplay muted loop playsinline></video>` : `<img class="medio" src="${it.src}" alt="">`;
+    if (it.tipo === "post") {
+      cel.classList.add("feed");
+      const fs = fotos(it), r = it._r || 4 / 5;
+      // carrusel: misma proporción que la primera imagen, como en Instagram
+      pan.innerHTML = `<div class="notch"></div><div class="cab"><b>tune</b>tune.arg</div>
+        <div class="carrusel" style="aspect-ratio:${Math.max(.8, Math.min(1.91, r))}">
+          <div class="pista-c">${fs.map(f => esVideo(f) ? `<video src="${f}" autoplay muted loop playsinline></video>` : `<img src="${f}" alt="">`).join("")}</div>
+          ${fs.length > 1 ? `<button class="c-ant" type="button" aria-label="Imagen anterior">‹</button><button class="c-sig" type="button" aria-label="Imagen siguiente">›</button><span class="c-num"></span>` : ""}
+        </div>
+        ${fs.length > 1 ? `<div class="puntos">${fs.map(() => "<i></i>").join("")}</div>` : ""}
+        <div class="pie"><div class="iconos">♡ ◯ ➤</div><b>tune.arg</b> ${it.campania}</div>`;
+      carrusel(pan, fs.length);
+    } else {
+      cel.classList.remove("feed"); cTotal = 1; cPan = null;
+      const fs = fotos(it);
+      pan.innerHTML = `<div class="notch"></div><div class="barras">${fs.map(() => "<i><span></span></i>").join("")}</div><div class="cuenta"><b>tune</b>tune.arg</div>
+        <div class="hist">${fs.map(f => esVideo(f) ? `<video class="medio" src="${f}"${it.src && !esVideo(it.src) ? ` poster="${it.src}"` : ""} muted playsinline></video>` : `<img class="medio" src="${f}" alt="">`).join("")}</div>
+        ${fs.some(esVideo) && !it.mudo ? `<button class="sonido" type="button" aria-label="Activar sonido">sonido off</button>` : ""}
+        <button class="h-ant" type="button" aria-label="Historia anterior"></button><button class="h-sig" type="button" aria-label="Historia siguiente"></button>`;
+      historias(pan, fs.length);
+      const son = pan.querySelector(".sonido");
+      if (son) son.addEventListener("click", e => { e.stopPropagation();
+        const vids = pan.querySelectorAll("video"), on = vids[0].muted;
+        vids.forEach(v => v.muted = !on); son.textContent = on ? "sonido on" : "sonido off"; });
+    }
+    $("vInfo").textContent = `${it.marca} · ${it.campania} · ${NOMBRE[it.tipo]} · ${it.anio}${it.nota ? " · " + it.nota : ""}`;
+    $("vIr").href = it.url || "#";
+    $("vIr").style.display = it.url && it.url !== "#" ? "" : "none";
+    visor.classList.add("abierto");
+  }
+  // carrusel del post: flechas, puntos, deslizar con el dedo y teclado
+  let cIdx = 0, cTotal = 1, cPan = null;
+  function carrusel(pan, total) {
+    cIdx = 0; cTotal = total; cPan = pan; irA(0);
+    if (total < 2) return;
+    pan.querySelector(".c-ant").addEventListener("click", e => { e.stopPropagation(); irA(cIdx - 1); });
+    pan.querySelector(".c-sig").addEventListener("click", e => { e.stopPropagation(); irA(cIdx + 1); });
+    const c = pan.querySelector(".carrusel"); let x0 = null;
+    c.addEventListener("pointerdown", e => { x0 = e.clientX; });
+    c.addEventListener("pointerup", e => { if (x0 === null) return; const d = e.clientX - x0; x0 = null; if (Math.abs(d) > 30) irA(cIdx + (d < 0 ? 1 : -1)); });
+  }
+  function irA(k) {
+    if (!cPan) return;
+    cIdx = Math.max(0, Math.min(cTotal - 1, k));
+    const p = cPan.querySelector(".pista-c"); if (p) p.style.transform = `translateX(${-cIdx * 100}%)`;
+    cPan.querySelectorAll(".puntos i").forEach((d, i) => d.classList.toggle("on", i === cIdx));
+    const num = cPan.querySelector(".c-num"); if (num) num.textContent = `${cIdx + 1}/${cTotal}`;
+    const a = cPan.querySelector(".c-ant"), b = cPan.querySelector(".c-sig");
+    if (a) a.hidden = cIdx === 0; if (b) b.hidden = cIdx === cTotal - 1;
+  }
+  // seguidilla de historias: se pasan solas (5 s, o lo que dure el video); tocar a la izquierda/derecha retrocede/avanza
+  let hIdx = 0, hTotal = 0, hPan = null, hT0 = 0, hDur = 5000, hPausa = false;
+  function historias(pan, total) {
+    hPan = pan; hTotal = total; mostrarH(0);
+    pan.querySelector(".h-ant").addEventListener("click", e => { e.stopPropagation(); mostrarH(hIdx - 1); });
+    pan.querySelector(".h-sig").addEventListener("click", e => { e.stopPropagation(); if (hIdx < hTotal - 1) mostrarH(hIdx + 1); else mover(1); });
+    pan.addEventListener("pointerdown", () => hPausa = true); pan.addEventListener("pointerup", () => hPausa = false); pan.addEventListener("pointerleave", () => hPausa = false);
+  }
+  function mostrarH(k) {
+    if (!hPan) return;
+    hIdx = Math.max(0, Math.min(hTotal - 1, k)); hT0 = performance.now(); hDur = 5000;
+    hPan.querySelectorAll(".hist > *").forEach((m, i) => {
+      m.classList.toggle("on", i === hIdx);
+      if (m.tagName === "VIDEO") { m.loop = false; if (i === hIdx) { m.currentTime = 0; m.play().catch(() => {}); } else m.pause(); }
+    });
+  }
+  (function tic(t) {
+    if (hPan && visor.classList.contains("abierto") && !$("vCel").classList.contains("feed")) {
+      // si la historia es un video, manda el video: la barra sigue su tiempo real y pasa recién cuando termina
+      const v = hPan.querySelectorAll(".hist > *")[hIdx], esV = v && v.tagName === "VIDEO";
+      if (esV) { if (hPausa && !v.paused) v.pause(); else if (!hPausa && v.paused && !v.ended) v.play().catch(() => {}); }
+      if (hPausa) hT0 += 16;
+      const k = esV ? (v.duration ? Math.min(1, v.currentTime / v.duration) : 0) : Math.min(1, (t - hT0) / hDur);
+      hPan.querySelectorAll(".barras i span").forEach((b, i) => b.style.width = (i < hIdx ? 100 : i === hIdx ? k * 100 : 0) + "%");
+      if (k >= 1 && (!esV || v.ended)) { if (hIdx < hTotal - 1) mostrarH(hIdx + 1); else mostrarH(hIdx); }
+    }
+    requestAnimationFrame(tic);
+  })(performance.now());
+  function cerrar() { visor.classList.remove("abierto"); hPan = null; $("vPantalla").querySelectorAll("video").forEach(v => v.pause()); }
+  function mover(d) { objetivo = Math.round(objetivo ?? rot) + d; rot = objetivo; pintar(); abrir(); }
+  $("fVer").addEventListener("click", abrir);
+  $("vCerrar").addEventListener("click", cerrar);
+  $("vAnt").addEventListener("click", () => mover(-1));
+  $("vSig").addEventListener("click", () => mover(1));
+  visor.addEventListener("click", e => { if (e.target === visor) cerrar(); });
+
+  // deslizar hacia abajo para sacar la pieza, como una historia de Instagram
+  (function () {
+    const caja = visor.querySelector(".caja");
+    let y0 = null, x0 = 0, t0 = 0, dy = 0, arrastrando = false, recienArrastro = false;
+    caja.addEventListener("pointerdown", e => {
+      if (e.target.closest("button, a")) { if (!e.target.closest(".h-ant, .h-sig")) return; }
+      y0 = e.clientY; x0 = e.clientX; t0 = performance.now(); dy = 0; arrastrando = false;
+    });
+    addEventListener("pointermove", e => {
+      if (y0 === null || !visor.classList.contains("abierto")) return;
+      const d = e.clientY - y0, dx = e.clientX - x0;
+      if (!arrastrando) {
+        if (d > 12 && d > Math.abs(dx) * 1.2) { arrastrando = true; caja.style.transition = "none"; visor.style.transition = "none"; }
+        else if (Math.abs(dx) > 12 || d < -12) { y0 = null; return; }
+        else return;
+      }
+      dy = Math.max(0, d);
+      caja.style.transform = `translateY(${dy}px) scale(${1 - Math.min(dy, 400) / 1600})`;
+      visor.style.opacity = String(1 - Math.min(dy, 400) / 600);
+    });
+    function soltar() {
+      if (y0 === null) return;
+      y0 = null;
+      if (!arrastrando) return;
+      arrastrando = false; recienArrastro = true; setTimeout(() => recienArrastro = false, 50);
+      hPausa = false;
+      const vel = dy / Math.max(1, performance.now() - t0);
+      caja.style.transition = "transform .3s cubic-bezier(.2,.8,.2,1)"; visor.style.transition = "";
+      if (dy > 110 || vel > .6) {
+        caja.style.transform = `translateY(${innerHeight}px) scale(.8)`;
+        visor.style.opacity = ""; cerrar();
+        setTimeout(() => { caja.style.transition = ""; caja.style.transform = ""; }, 320);
+      } else {
+        caja.style.transform = ""; visor.style.opacity = "";
+        setTimeout(() => { caja.style.transition = ""; }, 320);
+      }
+    }
+    addEventListener("pointerup", soltar); addEventListener("pointercancel", soltar);
+    // que el toque que termina el arrastre no avance ni retroceda la historia
+    caja.addEventListener("click", e => { if (recienArrastro) { e.stopPropagation(); e.preventDefault(); } }, true);
+  })();
+
+  // pista: un pequeño giro al entrar, y desaparece al primer movimiento
+  const pista = $("pista");
+  function ocultarPista() { pista.style.opacity = 0; }
+  addEventListener("resize", () => { medir(); etqPend = true; });
+  armar(); medir();
+  if (!quieto) { rot = -1.6; objetivo = 0; }
+  requestAnimationFrame(bucle);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,945 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hot Sale 25 · TUNE en las nubes — Fiorella Sabato</title>
+<link rel="icon" href="assets/img/room/cuaderno.webp">
+<link rel="stylesheet" href="assets/css/base.css">
+<style>
+  /* tipografías de la campaña, solo para esta página */
+  @font-face { font-family: "Default Lingo"; src: url("assets/fonts/default-lingo-regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Rubik"; src: url("assets/fonts/rubik-variable.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
+
+  /* tamaños de texto de todo el proyecto (referencia: módulo 2) */
+  :root { --tit: clamp(22px, 2.6vw, 42px); --txt: clamp(12px, 1.05vw, 16px); }
+  @media (max-width: 760px) { :root { --tit: clamp(22px, 6.6vw, 28px); --txt: 13px; } }
+  html, body { margin: 0; background: #2f2f2f; }
+  body { overflow-x: hidden; }
+  .volver { background: rgba(252,251,248,.95); border-color: var(--azul); color: var(--azul); }
+
+  /* cada módulo: el escenario queda fijo mientras se scrollea su tramo */
+  .modulo { position: relative; }
+  .escenario { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+
+  /* ——— módulo 1: cielo ——— */
+  #m1 { height: 100vh; height: 100svh; }
+  #m1 .escenario { position: relative; }
+  #m1 .escenario { background: #6f9fc8; }
+  .cielo { position: absolute; left: 0; top: -12%; width: 100%; height: 124%; object-fit: cover; will-change: transform; }
+  .el { position: absolute; left: 0; top: 0; will-change: transform, opacity; opacity: 0; }
+  .el img { width: 100%; height: auto; display: block; filter: drop-shadow(0 14px 22px rgba(20,50,90,.22)); }
+
+  /* ——— módulo 2: concepto, sobre pizarra ——— */
+  #m2 { height: auto; }
+  #m2 .escenario { position: relative; height: auto; min-height: 0; background: #2f2f2f; color: #f3f1ec;
+    display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; padding: clamp(36px, 6vh, 64px) 6vw; row-gap: clamp(18px, 3vh, 34px); }
+  #m2 .escenario { background: #333 url("assets/img/works/hot-sale-25/gris.webp") center / cover; }
+  #m2 .escenario::before { content: none; display: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"); }
+  .bloque { position: absolute; max-width: none; }
+  .bloque .grande { white-space: pre-line; }
+  .bloque .grande { font-family: "Default Lingo", var(--serif); font-weight: 400; line-height: 1.12;
+    font-size: var(--tit); letter-spacing: -.01em; }
+  .bloque .chica { font-family: "Rubik", system-ui, sans-serif; font-weight: 400; line-height: 1.3;
+    font-size: var(--txt); display: inline-block; vertical-align: top; margin-top: .5em; max-width: 22em; margin-left: .7em; }
+  #b1 { position: relative; grid-column: 2; grid-row: 1; margin: 0; }
+  #b2 { position: relative; grid-column: 1; grid-row: 2; margin: 0; }
+  .cursor { display: inline-block; width: .06em; height: .9em; background: currentColor; margin-left: .04em; vertical-align: -.08em;
+    animation: tit 1s steps(1) infinite; }
+  @keyframes tit { 50% { opacity: 0; } }
+
+  /* ——— módulo 3: el banner se desprende de la notebook ——— */
+  #m3 { height: 230vh; }
+  #m3 .escenario { background: #6f9fc8; }
+  #m3 .cielo { top: -8%; height: 116%; }
+  .lap { position: absolute; left: 50%; top: 56%; width: min(94vw, 150vh); aspect-ratio: 2400 / 1218; will-change: transform; }
+  .lap img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  /* la notebook con la parte del banner que está dentro de la pantalla */
+  .lap .fija { clip-path: polygon(58.62% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 57.5%, 55.4% 68.6%, 55.65% 67.3%, 57.5% 54%); }
+  /* lo que sale de la pantalla: se despliega desde el borde, como una hoja que se abre */
+  /* la "ventana" de afuera de la pantalla queda quieta; adentro, el banner se desliza saliendo por el borde */
+  .lap .sombras { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  .lap .hoja { position: absolute; left: 0; top: 0; width: 4645px; height: 1364px; transform-origin: 0 0; will-change: transform; }
+  .lap .hoja img { position: static !important; transform: none !important; }
+  /* dobleces del papel cerca del comienzo del banner, y una luz que cae de arriba */
+  .lap .dobleces, .tira3 .dobleces { position: absolute; inset: 0; pointer-events: none;
+    background:
+      linear-gradient(90deg, rgba(255,255,255,.10) 0, rgba(255,255,255,.18) 3.2%, rgba(20,35,55,.42) 3.9%, rgba(20,35,55,.16) 4.3%,
+        rgba(255,255,255,.30) 5%, rgba(255,255,255,.08) 7%, rgba(20,35,55,.30) 9.6%, rgba(20,35,55,.06) 13%, rgba(0,0,0,0) 17%),
+      linear-gradient(180deg, rgba(255,255,255,.10), rgba(0,0,0,0) 40%, rgba(15,30,50,.12)); }
+  .lap .marco-izq { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .lap .plano { position: absolute; inset: 0; overflow: hidden; filter: saturate(.9) brightness(.98); }
+  .lap .plano img { position: absolute; left: 0; top: 0; width: 4645px; height: 1364px; max-width: none; transform-origin: 0 0; will-change: transform; }
+  .lap .todo { opacity: 0; }
+  /* celular: tablet apaisada y el banner que baja */
+  .tab3, .tira3, .boca3 { display: none; position: absolute; left: 0; top: 0; }
+  .tab3 { border-radius: 22px; background: linear-gradient(150deg, #3d3d3d, #161616 55%, #222);
+    box-shadow: 0 28px 44px rgba(20,48,77,.36), 0 6px 12px rgba(20,48,77,.22), inset 0 0 0 1.5px #4a4a4a; }
+  .tab3 .pant3 { position: absolute; overflow: hidden; border-radius: 7px; background: #7aa6cc; }
+  .tab3 .pant3 img { width: 100%; height: 100%; object-fit: cover; display: block; filter: brightness(.94) saturate(.9); }
+  .tab3 .pant3::after { content: ""; position: absolute; inset: 0; background: linear-gradient(125deg, rgba(255,255,255,.16), rgba(255,255,255,0) 38%); }
+  .tab3 .cam { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: #0c0c0c; box-shadow: inset 0 0 0 1px #333; }
+  .tira3 { inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .tira3 .hoja3 { position: absolute; left: 0; top: 0; width: 4645px; height: 1364px; transform-origin: 0 0; will-change: transform; filter: drop-shadow(-110px 60px 120px rgba(20,48,77,.42)); }
+  .tira3 .hoja3 img { width: 100%; height: 100%; display: block; }
+  .boca3 { height: 12px; pointer-events: none; background: linear-gradient(rgba(10,20,35,.38), rgba(10,20,35,0)); }
+
+  /* ——— módulo 4: paleta y tipografías, sobre papel ——— */
+  #m4 { height: 190vh; }
+  #m4 .escenario { background: #efeeea url("assets/img/works/hot-sale-25/papel.webp") center / cover; }
+  .lam { position: absolute; left: 0; top: 0; width: 1201px; height: 704px; transform-origin: 0 0; }
+  .lam > * { position: absolute; opacity: 0; will-change: transform, opacity; }
+  .lam .nota { font-family: "Rubik", system-ui, sans-serif; font-style: italic; font-size: calc(var(--txt) / var(--esc, 1)); line-height: 1.32; color: #1a1a1a; margin: 0; }
+  .lam .hash { font-family: "Default Lingo", var(--serif); font-size: calc(var(--tit) / var(--esc, 1)); color: #1a1a1a; margin: 0; white-space: nowrap; }
+  .lam .der { text-align: right; }
+  .lam .nube { width: 580px; }
+  .lam .nube svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .lam .hex { font-family: "Rubik", system-ui, sans-serif; font-weight: 400; font-size: 66px; letter-spacing: .02em; color: #1a1a1a; white-space: nowrap; transform-origin: 50% 50%; }
+  .lam img { width: 100%; height: auto; display: block; }
+  .lam .muestra { width: 165px; height: 46px; box-sizing: border-box; padding: 8px 11px; font-family: "Rubik", system-ui, sans-serif; font-size: 10.5px; line-height: 1.35;
+    box-shadow: 0 2px 4px rgba(0,0,0,.18); }
+  .lam .tipo1 { font-family: "Default Lingo", var(--serif); font-size: 47px; color: #1a1a1a; margin: 0; white-space: nowrap; letter-spacing: -.01em; }
+  .lam .tipo2 { font-family: "Rubik", system-ui, sans-serif; font-size: 25px; color: #1a1a1a; margin: 0; letter-spacing: .02em; }
+  /* celular: otra composición, vertical */
+  /* ——— módulo 5: historias #Tendencias ——— */
+  #m5 { height: 200vh; }
+  #m5 .escenario { background: #efeeea url("assets/img/works/hot-sale-25/papel.webp") center / cover; }
+  .his { position: absolute; left: 0; top: 0; will-change: transform, opacity; filter: drop-shadow(0 18px 22px rgba(30,30,30,.22)); }
+  .his img { width: 100%; height: auto; display: block; }
+  .tag5 { position: absolute; right: 6vw; bottom: 6vh; margin: 0; font-family: "Default Lingo", var(--serif); font-size: var(--tit); color: #1a1a1a; opacity: 0; }
+
+  /* ——— módulo 6: franja gris ——— */
+  #m6 { background: #333 url("assets/img/works/hot-sale-25/gris.webp") center / cover; color: #efeeea;
+    padding: clamp(40px, 7vh, 72px) 8vw; display: grid; grid-template-columns: 1fr auto; align-items: end; }
+  #m6 .bloque6 { grid-column: 2; position: relative; margin: 0; min-width: 34em; text-align: right; }
+  #m6 .caps { font-family: "Rubik", system-ui, sans-serif; font-size: var(--txt); line-height: 1.3; letter-spacing: .01em; text-transform: uppercase; white-space: pre; display: block; }
+  #m6 .hash6 { font-family: "Default Lingo", var(--serif); font-style: italic; font-size: var(--tit); display: block; margin-top: .55em; }
+  /* ——— módulo 7: noche; el banner aletea a los lados del celular ——— */
+  #m7 { height: 150vh; }
+  #m7 .escenario { background: #0a1426 url("assets/img/works/hot-sale-25/cielo-noche.webp") center bottom / cover; }
+  .tit7 { position: absolute; left: 6vw; top: 12vh; margin: 0; font-family: "Default Lingo", var(--serif); font-style: italic; font-size: var(--tit); letter-spacing: .04em; color: #efeeea; z-index: 3; }
+  .celu { position: absolute; left: 50%; top: 52%; width: min(108vw, 158vh); aspect-ratio: 2400 / 1680; transform: translate(-50%, -50%); perspective: 1900px; }
+  .celu .parte { position: absolute; inset: 0; transform-style: preserve-3d; will-change: transform; }
+  .celu .parte img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .celu .sombra7 { position: absolute; inset: 0; pointer-events: none; }
+  /* ——— módulo 8: la plantilla completa atraviesa una pantalla de compu y una de celu ——— */
+  #m8 { height: 340vh; }
+  #m8 .escenario { background: #6f9fc8 url("assets/img/works/hot-sale-25/cielo.webp") center / cover; }
+  .disp { position: absolute; }
+  .disp .fantasma, .disp .pantalla8 img { position: absolute; left: 0; top: 0; width: 100%; height: auto; display: block; will-change: transform; }
+  .disp .fantasma { opacity: .38; filter: saturate(.85); box-shadow: 0 30px 60px rgba(20,50,90,.25); }
+  /* marco estilo ventana, como en el proyecto: blanco, contorno fino, botones cuadrados arriba a la derecha */
+  .disp .marco8 { position: absolute; box-sizing: border-box; background: #fff; border: 2px solid #111;
+    inset: calc(-1 * var(--tb)) -2px calc(-1 * var(--bm)) -2px; border-radius: var(--r); filter: drop-shadow(0 22px 30px rgba(15,35,65,.28)); }
+  .disp .botones { position: absolute; right: calc(var(--tb) * .32); top: calc(var(--tb) * .24); height: calc(var(--tb) * .46); display: flex; gap: calc(var(--tb) * .1); }
+  .disp .botones svg { height: 100%; width: auto; display: block; }
+  .disp .pantalla8 { position: absolute; inset: 0; overflow: hidden; background: #fff; }
+  /* ——— módulo 9: banners en ventanas, en carrusel ——— */
+  #m9 { position: relative; background: #efeeea url("assets/img/works/hot-sale-25/papel.webp") center / cover; padding: 14vh 0 16vh; }
+  #m9 .col { width: min(64vw, 1120px); margin: 0 auto; display: grid; gap: 7vh; position: relative; }
+  #m9 .tit9 { position: absolute; left: calc(100% + 2.2vw); top: 0; margin: 0; writing-mode: vertical-rl; font-family: "Default Lingo", var(--serif); font-size: var(--tit); letter-spacing: .02em; color: #111; line-height: 1; }
+  .ven { container-type: inline-size; position: relative; background: #fff; border: 2px solid #111; border-radius: min(3.3vw, 36px); overflow: hidden;
+    box-shadow: 0 18px 30px rgba(30,30,30,.12); opacity: 0; transform: translateY(60px); transition: opacity .9s ease, transform 1.1s cubic-bezier(.2,.8,.2,1); }
+  .ven.visto { opacity: 1; transform: none; }
+  .ven .tb { position: relative; height: 4.97cqw; }
+  .ven .tb .botones { position: absolute; right: 1.75cqw; top: 1.75cqw; height: 2.17cqw; display: flex; gap: .55cqw; }
+  .ven .tb .botones svg { height: 100%; width: auto; display: block; }
+  .ven .rosa { height: 1.63cqw; background: #e50a7d; } .ven .negra { height: 2.4cqw; background: #000; }
+  .carr { position: relative; overflow: hidden; touch-action: pan-y; cursor: grab; }
+  .carr .pista9 { display: flex; transition: transform .8s cubic-bezier(.65,0,.25,1); }
+  .carr img { flex: 0 0 100%; width: 100%; height: auto; display: block; user-select: none; -webkit-user-drag: none; }
+  .puntos9 { display: flex; gap: .9cqw; justify-content: center; }
+  .puntos9 button { width: 1.05cqw; height: 1.05cqw; min-width: 8px; min-height: 8px; border-radius: 50%; border: 1px solid #777; background: #d8d8d8; padding: 0; cursor: pointer; }
+  .puntos9 button.on { background: #fff; border-color: #333; }
+  .ven1 .puntos9 { height: 8.2cqw; align-items: center; }
+  /* ventana explorar */
+  .ven2 .in2 { display: grid; grid-template-columns: 65.6cqw 1fr; column-gap: 2.5cqw; padding: 4.4cqw 4.5cqw 4.2cqw 3.1cqw; }
+  .ven2 .carr { border-radius: 0; }
+  .ven2 .puntos9 { position: absolute; left: 0; right: 0; bottom: 1.6cqw; }
+  .ven2 .txt { font-family: "Rubik", system-ui, sans-serif; font-size: 1.25cqw; line-height: 1.32; color: #1a1a1a; margin: 0; }
+  .ven2 .lado { display: flex; flex-direction: column; justify-content: space-between; }
+  .ven2 .col9 { font-family: "Default Lingo", var(--serif); font-style: italic; font-size: 3.6cqw; line-height: .9; margin: 0 0 -.12em; color: #1a1a1a; }
+  .ven2 .expl { display: block; border: 1px solid #333; background: #fff; text-align: center; font-family: "Rubik", system-ui, sans-serif; font-size: 1.45cqw; padding: 1.1cqw 0; color: #1a1a1a; }
+  /* ——— módulo 10: plantillas con referencias que se dibujan con el scroll ——— */
+  #m10 { background: #efeeea url("assets/img/works/hot-sale-25/papel.webp") center / cover; padding: 8vh 0 10vh; overflow: hidden; }
+  .lam10 { position: relative; margin: 0 auto; transform-origin: 0 0; }
+  .lam10 > * { position: absolute; }
+  .lam10 .his10 { will-change: transform, opacity; z-index: 1; }
+  .lam10 .his10 img { width: 100%; height: auto; display: block; }
+  .lam10 svg.rayas { left: 0; top: 0; overflow: visible; pointer-events: none; z-index: 3; }
+  .lam10 .raya { fill: none; stroke: #222; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .lam10 .ref { margin: -.62em 0 0; font-family: "Rubik", system-ui, sans-serif; font-weight: 400; font-size: calc(var(--txt) / var(--esc, 1)); line-height: 1.2; letter-spacing: .02em; text-transform: uppercase; color: #1a1a1a; white-space: nowrap; z-index: 3; }
+  .lam10 .ref.izq { text-align: right; }
+  .lam10 .tit10 { margin: 0; font-family: "Default Lingo", var(--serif); font-weight: 400; font-size: calc(var(--tit) / var(--esc, 1)); letter-spacing: .01em; color: #1a1a1a; }
+  .lam10 .cuerpo10 { font-family: "Rubik", system-ui, sans-serif; font-size: calc(var(--txt) / var(--esc, 1)); line-height: 1.16; color: #1a1a1a; }
+  .lam10 .cuerpo10 p { margin: 0 0 .9em; }
+  @media (max-width: 760px) { .lam10 .cuerpo10 { line-height: 1.38; } .lam10 .cuerpo10 p { margin-bottom: 1.25em; } .lam10 .ref { margin-top: -.7em; line-height: 1.22; } }
+  @media (max-width: 760px) { .lam10 .cuerpo10 br.sm { display: none; } }
+  /* ——— módulo 11: historias sobre el cielo, misma entrada que el módulo 5 ——— */
+  #m11 { height: 190vh; }
+  #m11 .escenario { background: #6f9fc8 url("assets/img/works/hot-sale-25/cielo.webp") center / cover; }
+  .tag11 { position: absolute; left: 7vw; top: 14vh; margin: 0; font-family: "Default Lingo", var(--serif); font-size: var(--tit); color: #fff; opacity: 0; z-index: 2; }
+  /* ——— módulo 12: cierre ——— */
+  #m12 { position: relative; height: clamp(260px, 42vh, 460px); background: #0a1426 url("assets/img/works/hot-sale-25/cielo-noche.webp") center 62% / cover;
+    display: flex; align-items: flex-start; justify-content: center; padding-top: clamp(70px, 13vh, 130px); box-sizing: border-box; overflow: hidden; }
+  #m12 .gracias { margin: 0; font-family: "Default Lingo", var(--serif); font-weight: 400; font-size: var(--tit); letter-spacing: .04em; color: #efeeea; white-space: nowrap; }
+  /* celular: tres renglones grandes */
+  @media (max-width: 760px) {
+    #m12 { height: auto; min-height: 78svh; padding: 13svh 6vw 30svh; background-position: center bottom; justify-content: flex-start; }
+    #m12 .gracias { white-space: pre-line; text-align: left; font-size: min(17vw, 84px); line-height: .98; letter-spacing: .02em; }
+  }
+
+  @media (max-width: 760px) { #m11, #m5 { height: auto; } #m11 .escenario, #m5 .escenario { position: relative; height: auto; } .tag11 { top: 7svh; } }
+
+  @media (max-width: 760px) {
+    .lam10 .ref { white-space: normal; width: 160px; }
+    
+  }
+
+  @media (max-width: 760px) {
+    #m9 { padding: 9vh 0 11vh; }
+    #m9 .col { width: 90vw; gap: 5vh; padding-top: 52px; }
+    #m9 .tit9 { writing-mode: horizontal-tb; left: 0; top: 0; }
+    .ven { border-width: 1.5px; border-radius: 22px; }
+    .ven .tb { height: 9cqw; } .ven .tb .botones { height: 4.6cqw; top: 2.2cqw; right: 3cqw; }
+    .ven .rosa { height: 2.6cqw; } .ven .negra { height: 3.8cqw; }
+    .ven1 .puntos9 { height: 11cqw; } .puntos9 button { width: 2.4cqw; height: 2.4cqw; }
+    .ven2 .in2 { grid-template-columns: 1fr; padding: 5cqw; row-gap: 6cqw; }
+    .ven2 .txt { font-size: 13px; } .ven2 .col9 { font-size: 34px; } .ven2 .expl { font-size: 14px; padding: 10px 0; }
+    .ven2 .lado { gap: 26px; }
+  }
+
+  @media (max-width: 760px) { #m8 { height: 260vh; } .disp .marco8 { border-width: 1.5px; } .disp .fantasma { display: none; } }
+
+  @media (max-width: 760px) {
+    #m7 { height: auto; }
+    #m7 .escenario { position: relative; height: 74svh; }
+    .celu { width: 124vw; top: 58%; }
+    .tit7 { top: 9svh; }
+  }
+
+  @media (max-width: 760px) {
+    .tag5 { right: 6vw; bottom: auto; }
+    #m6 { grid-template-columns: 1fr; padding: 36px 7vw; }
+    #m6 .bloque6 { grid-column: 1; min-width: 0; text-align: right; } #m6 .caps { margin-left: 0; white-space: pre-line; }
+  }
+
+  @media (max-width: 760px) {
+    #m4 { height: auto; }
+    #m4 .escenario { position: relative; height: auto; }
+    .lam { width: 400px; height: 1040px; }
+    .lam .nube { width: 352px; } .lam .hex { font-size: 40px; }
+    .lam .muestra { width: 112px; height: 44px; font-size: 9.5px; padding: 7px 8px; }
+    .lam .tipo1 { font-size: 34px; } .lam .tipo2 { font-size: 19px; }
+  }
+
+  @media (max-width: 760px) {
+    #m3 { height: 200vh; }
+    .lap { display: none; }
+    .tab3, .tira3 { display: block !important; }
+    .bloque { max-width: none; }
+    #m2 .escenario { grid-template-columns: 1fr; padding: 64px 8vw 72px; row-gap: 58px; } #b1, #b2 { grid-column: 1; }
+    .bloque .chica { display: block; margin: .55em 0 0; max-width: none; line-height: 1.45; text-wrap: pretty; }
+  }
+</style>
+</head>
+<body>
+<div class="barra"><a class="volver" href="works.html"><svg class="flecha" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10H3M9 4l-6 6 6 6"/></svg> volver a proyectos</a><a class="firma" href="https://www.linkedin.com/in/fiorella-sabato/" target="_blank" rel="noopener" aria-label="LinkedIn de Fiorella Sabato"><img src="assets/img/room/marco-fios.webp" alt=""></a></div>
+
+<h1 class="sr-only">Hot Sale 25 — TUNE en las nubes</h1>
+
+<!-- módulo 1: los elementos del título suben como si se elevaran -->
+<section class="modulo" id="m1">
+  <div class="escenario">
+    <img class="cielo" src="assets/img/works/hot-sale-25/cielo.webp" alt="">
+    <div class="el" id="eHot"><img src="assets/img/works/hot-sale-25/hotsale.webp" alt="hotsale.com.ar"></div>
+    <div class="el" id="eEn"><img src="assets/img/works/hot-sale-25/en.webp" alt="en"></div>
+    <div class="el" id="eLas"><img src="assets/img/works/hot-sale-25/las.webp" alt="las"></div>
+    <div class="el" id="eNubes"><img src="assets/img/works/hot-sale-25/nubes.webp" alt="nubes"></div>
+  </div>
+</section>
+
+<!-- módulo 2: el concepto se escribe con el scroll -->
+<section class="modulo" id="m2">
+  <div class="escenario">
+    <p class="bloque" id="b1"><span class="grande" data-t="Para TUNE se pensó el concepto&#10;“EN LAS NUBES”." data-tm="Para TUNE se pensó&#10;el concepto&#10;“EN LAS NUBES”."></span><span class="chica" data-t="Idea de deseo, tentación, placer inmediato."></span></p>
+    <p class="bloque" id="b2"><span class="grande" data-t="En mayo del 2025,&#10;se celebró el evento virtual&#10;Hot Sale." data-tm="En mayo del 2025,&#10;se celebró el evento&#10;virtual Hot Sale."></span><span class="chica" data-t="En estas fechas, las marcas realizan grandes descuentos y el tráfico hacia las plataformas de venta online crece significativamente."></span></p>
+  </div>
+</section>
+
+<!-- módulo 3: el banner sale de la pantalla de la notebook -->
+<section class="modulo" id="m3">
+  <div class="escenario">
+    <img class="cielo" src="assets/img/works/hot-sale-25/cielo.webp" alt="">
+    <div class="lap" role="img" aria-label="Banner del Hot Sale que se despliega desde la pantalla de una notebook: 12, 13 y 14 de mayo, hot sale en las nubes, hasta 50% off">
+      <svg class="sombras" viewBox="330 780 4770 2420" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <filter id="dif0" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="26"/></filter>
+          <filter id="difB" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="55"/></filter>
+          <filter id="dif1" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="60"/></filter>
+          <filter id="dif2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="140"/></filter>
+          <linearGradient id="haciaDer" x1="0" x2="1"><stop offset="0" stop-color="#14304d" stop-opacity=".55"/><stop offset="1" stop-color="#14304d" stop-opacity="0"/></linearGradient>
+        </defs>
+        <!-- compu: la pantalla tira sombra hacia la derecha, sobre el cielo -->
+        <path d="M5000 1330 L5600 1500 L5700 3000 L4860 2690 Z" fill="url(#haciaDer)" filter="url(#dif2)"/>
+        <path d="M5005 1320 L5200 1380 L5130 2760 L4865 2685 Z" fill="#14304d" opacity=".35" filter="url(#dif1)"/>
+        <!-- compu: la base apoya; sombra corta bajo el frente y más larga a la derecha -->
+        <!-- base: la sombra abraza el frente y el costado derecho, y se une con la de la pantalla -->
+        <path d="M2470 2935 L4300 3205 L4560 3250 L5380 2980 L5480 2300 L5200 1700 L4930 2600 L4860 2760 L4300 3165 L2500 2905 Z" fill="#14304d" opacity=".38" filter="url(#dif1)"/>
+        <path d="M2470 2915 L4300 3178 L4880 2760 L4930 2790 L4330 3225 L2480 2960 Z" fill="#0e2340" opacity=".45" filter="url(#dif0)"/>
+        <!-- banner: banda oscura pegada debajo del borde, como en la pieza -->
+        <polygon class="sombra-banner" points="" fill="#14304d" opacity="0" filter="url(#difB)"/>
+        <polygon class="sombra-banner2" points="" fill="#14304d" opacity="0" filter="url(#dif2)"/>
+      </svg>
+      <img class="fija" src="assets/img/works/hot-sale-25/laptop-banner.webp" alt="">
+      <svg class="marco-izq" viewBox="330 780 4770 2420" preserveAspectRatio="none" aria-hidden="true">
+        <defs><linearGradient id="mz" x1="0" x2="1"><stop offset="0" stop-color="#3a3a3a"/><stop offset=".55" stop-color="#1c1c1c"/><stop offset="1" stop-color="#262626"/></linearGradient></defs>
+        <path d="M3112 1074 L3074 1080 Q3046 1086 3043 1118 L2944 2398 Q2943 2418 2962 2420 L2992 2418 L2984 2404 L3090 1097 L3120 1092 Z" fill="url(#mz)"/>
+      </svg>
+      <div class="plano"><div class="hoja"><img src="assets/img/works/hot-sale-25/banner.webp" alt=""><i class="dobleces"></i></div></div>
+    </div>
+    <div class="tab3" role="img" aria-label="Banner del Hot Sale que baja desde la pantalla de una tablet: 12, 13 y 14 de mayo, hot sale en las nubes, hasta 50% off"><div class="pant3"><img src="assets/img/works/hot-sale-25/cielo.webp" alt=""></div><i class="cam"></i></div>
+    <div class="tira3" aria-hidden="true"><div class="hoja3"><img src="assets/img/works/hot-sale-25/banner.webp" alt=""><i class="dobleces"></i></div></div>
+    <i class="boca3" aria-hidden="true"></i>
+  </div>
+</section>
+
+<!-- módulo 4: paleta y tipografías; los elementos se elevan con el scroll -->
+<section class="modulo" id="m4">
+  <div class="escenario">
+    <div class="lam" id="lam">
+      <p class="nota" data-p="178,174,175|24,40,236">Las nubes y el cielo como representación del deseo, lo aspiracional.</p>
+      <p class="hash" data-p="196,236|24,130">#Nubes</p>
+      <div class="nube" data-p="296,84|24,180" aria-hidden="true">
+        <svg viewBox="0 0 580 360">
+          <defs><filter id="pulso"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter></defs>
+          <g filter="url(#pulso)">
+            <g fill="#1a1a1a"><circle cx="138" cy="205" r="104"/><circle cx="238" cy="118" r="98"/><circle cx="352" cy="96" r="92"/><circle cx="456" cy="160" r="96"/><circle cx="470" cy="262" r="80"/><circle cx="300" cy="248" r="118"/><circle cx="168" cy="282" r="74"/><circle cx="398" cy="282" r="82"/></g>
+            <g fill="#efeeea"><circle cx="138" cy="205" r="101"/><circle cx="238" cy="118" r="95"/><circle cx="352" cy="96" r="89"/><circle cx="456" cy="160" r="93"/><circle cx="470" cy="262" r="77"/><circle cx="300" cy="248" r="115"/><circle cx="168" cy="282" r="71"/><circle cx="398" cy="282" r="79"/></g>
+            <g fill="#1a1a1a"><circle cx="138" cy="205" r="94"/><circle cx="238" cy="118" r="88"/><circle cx="352" cy="96" r="82"/><circle cx="456" cy="160" r="86"/><circle cx="470" cy="262" r="70"/><circle cx="300" cy="248" r="108"/><circle cx="168" cy="282" r="64"/><circle cx="398" cy="282" r="72"/></g>
+            <g fill="#efeeea"><circle cx="138" cy="205" r="92.5"/><circle cx="238" cy="118" r="86.5"/><circle cx="352" cy="96" r="80.5"/><circle cx="456" cy="160" r="84.5"/><circle cx="470" cy="262" r="68.5"/><circle cx="300" cy="248" r="106.5"/><circle cx="168" cy="282" r="62.5"/><circle cx="398" cy="282" r="70.5"/></g>
+          </g>
+        </svg>
+      </div>
+      <div class="hex" data-p="448,186|112,252" data-g="-14">#EFEEEA</div>
+      <img class="dlg-n" src="assets/img/works/hot-sale-25/dialogo-naranja.webp" alt="Cuadro de diálogo naranja #FC5226" data-p="719,264,226|226,320,150">
+      <img class="dlg-c" src="assets/img/works/hot-sale-25/dialogo-celeste.webp" alt="Cuadro de diálogo celeste #6CA3C1" data-p="540,330,322|108,368,214">
+      <img class="estr" src="assets/img/works/hot-sale-25/estrella.webp" alt="Estrella azul #07254F" data-p="636,258,106|196,310,72">
+      <p class="hash der" data-p="900,140|24,480,352">#Cuadros de diálogo</p>
+      <p class="nota der" data-p="902,186,156|166,530,210">La tipografía elegida, busca comunicar la exlcusividad, la elevación de la percepción del producto.</p>
+      <p class="nota der" data-p="868,370,180|24,654,180">Misceláneas de estrellas para la comunicació nocturna.</p>
+      <p class="hash der" data-p="884,414|24,718">#Estrellas</p>
+      <div class="muestra" style="background:#fc5226;color:#1a1a1a" data-p="64,521|24,812">R=252 G=82 B=38<br>#FC5226</div>
+      <div class="muestra" style="background:#6ca3c1;color:#1a1a1a" data-p="240,521|144,812">R=108 G=163 B=193<br>#6CA3C1</div>
+      <div class="muestra" style="background:#07254f;color:#efeeea" data-p="415,521|264,812">R=7 G=37 B=79<br>#07254F</div>
+      <div class="muestra" style="background:#1a1a1a;color:#efeeea" data-p="64,581|24,868">R=26 G=26 B=26<br>#1A1A1A</div>
+      <div class="muestra" style="background:#efeeea;color:#1a1a1a" data-p="240,581|144,868">R=239 G=238 B=234<br>#EFEEEA</div>
+      <p class="tipo1" data-p="713,512|24,952">DEFAULT LINGO</p>
+      <p class="tipo2" data-p="714,568|26,998">RUBIK</p>
+    </div>
+  </div>
+</section>
+
+<!-- módulo 5: historias que entran derechas y se acomodan inclinadas -->
+<section class="modulo" id="m5">
+  <div class="escenario">
+    <div class="his" data-n="0"><img src="assets/img/works/hot-sale-25/his-1.webp" alt="Historia: funda Bear, tune girl"></div>
+    <div class="his" data-n="1"><img src="assets/img/works/hot-sale-25/his-2.webp" alt="Historia: auricular Harmony, antes $125.000, ahora $75.000"></div>
+    <div class="his" data-n="2"><img src="assets/img/works/hot-sale-25/his-3.webp" alt="Historia: starter pack tune girl, 12, 13 y 14 de mayo"></div>
+    <div class="his" data-n="3"><img src="assets/img/works/hot-sale-25/his-4.webp" alt="Historia: hot sale en las nubes, palo selfie Q12"></div>
+    <div class="his" data-n="4"><img src="assets/img/works/hot-sale-25/his-6.webp" alt="Historia: fundas 50% off, funda chrome corazón"></div>
+    <p class="tag5">#Tendencias</p>
+  </div>
+</section>
+
+<!-- módulo 6: franja gris -->
+<section id="m6">
+  <p class="bloque6"><span class="caps" data-t="Se estableció en la estrategia&#10;el uso de dos formas de comunicar."></span><span class="hash6" data-t="#Noche en las Nubes"></span></p>
+</section>
+
+<!-- módulo 7: ofertas de medianoche -->
+<section class="modulo" id="m7">
+  <div class="escenario">
+    <p class="tit7" data-t="OFERTAS DE MEDIANOCHE"></p>
+    <div class="celu" role="img" aria-label="Celular con el banner Noches en las nubes y las estrellas, que se despliega a los costados como alas">
+      <svg class="sombra7" viewBox="0 0 2400 1680" preserveAspectRatio="none" aria-hidden="true">
+        <defs><filter id="d7" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="38"/></filter></defs>
+        <polygon class="s7" points="" fill="#01050f" opacity=".55" filter="url(#d7)"/>
+      </svg>
+      <div class="parte ala-izq"><img src="assets/img/works/hot-sale-25/noche-celu.webp" alt=""></div>
+      <div class="parte ala-der"><img src="assets/img/works/hot-sale-25/noche-celu.webp" alt=""></div>
+      <div class="parte centro"><img src="assets/img/works/hot-sale-25/noche-celu.webp" alt=""></div>
+    </div>
+  </div>
+</section>
+
+<!-- módulo 8: la plantilla web y mobile atraviesan sus pantallas -->
+<section class="modulo" id="m8">
+  <div class="escenario">
+    <div class="disp compu" role="img" aria-label="Plantilla web del Hot Sale de TUNE recorrida completa dentro de una pantalla de computadora">
+      <img class="fantasma" src="assets/img/works/hot-sale-25/sabana-web.webp" alt="">
+      <div class="marco8"><div class="botones" aria-hidden="true">
+        <svg viewBox="0 0 56 56"><rect x="1" y="1" width="54" height="54" fill="#fff" stroke="#111" stroke-width="2"/><path d="M12 28h32" stroke="#111" stroke-width="2"/></svg>
+        <svg viewBox="0 0 56 56"><rect x="1" y="1" width="54" height="54" fill="#fff" stroke="#111" stroke-width="2"/><rect x="12" y="22" width="20" height="20" fill="#fff" stroke="#111" stroke-width="2"/><path d="M22 22v-8h20v20h-10" fill="none" stroke="#111" stroke-width="2"/></svg>
+        <svg viewBox="0 0 56 56"><rect x="1" y="1" width="54" height="54" fill="#fff" stroke="#111" stroke-width="2"/><path d="M15 15l26 26M41 15L15 41" stroke="#111" stroke-width="2"/></svg>
+      </div></div>
+      <div class="pantalla8"><img src="assets/img/works/hot-sale-25/sabana-web.webp" alt=""></div>
+    </div>
+    <div class="disp celu8" role="img" aria-label="Plantilla mobile del Hot Sale de TUNE recorrida completa dentro de un celular">
+      <img class="fantasma" src="assets/img/works/hot-sale-25/sabana-celu.webp" alt="">
+      <div class="marco8"><div class="botones" aria-hidden="true">
+        <svg viewBox="0 0 56 56"><rect x="1" y="1" width="54" height="54" fill="#fff" stroke="#111" stroke-width="2"/><path d="M12 28h32" stroke="#111" stroke-width="2"/></svg>
+        <svg viewBox="0 0 56 56"><rect x="1" y="1" width="54" height="54" fill="#fff" stroke="#111" stroke-width="2"/><rect x="12" y="22" width="20" height="20" fill="#fff" stroke="#111" stroke-width="2"/><path d="M22 22v-8h20v20h-10" fill="none" stroke="#111" stroke-width="2"/></svg>
+        <svg viewBox="0 0 56 56"><rect x="1" y="1" width="54" height="54" fill="#fff" stroke="#111" stroke-width="2"/><path d="M15 15l26 26M41 15L15 41" stroke="#111" stroke-width="2"/></svg>
+      </div></div>
+      <div class="pantalla8"><img src="assets/img/works/hot-sale-25/sabana-celu.webp" alt=""></div>
+    </div>
+  </div>
+</section>
+
+<!-- módulo 9: banners del proyecto, en carrusel dentro de ventanas -->
+<section id="m9">
+  <div class="col">
+    <h2 class="tit9">BANNERS</h2>
+    <div class="ven ven1">
+      <div class="tb"><div class="botones" aria-hidden="true">
+        <svg viewBox="0 0 56 56"><rect x="1" y="1" width="54" height="54" fill="#fff" stroke="#111" stroke-width="2"/><path d="M12 28h32" stroke="#111" stroke-width="2"/></svg>
+        <svg viewBox="0 0 56 56"><rect x="1" y="1" width="54" height="54" fill="#fff" stroke="#111" stroke-width="2"/><rect x="12" y="22" width="20" height="20" fill="#fff" stroke="#111" stroke-width="2"/><path d="M22 22v-8h20v20h-10" fill="none" stroke="#111" stroke-width="2"/></svg>
+        <svg viewBox="0 0 56 56"><rect x="1" y="1" width="54" height="54" fill="#fff" stroke="#111" stroke-width="2"/><path d="M15 15l26 26M41 15L15 41" stroke="#111" stroke-width="2"/></svg>
+      </div></div>
+      <div class="rosa"></div><div class="negra"></div>
+      <div class="carr" aria-roledescription="carrusel" aria-label="Banners del home">
+        <div class="pista9">
+          <img src="assets/img/works/hot-sale-25/banner-1.webp" alt="Banner: combo teclado + mouse Sweet, mouse Mofii G018 y auricular inalámbrico Aura, con precio antes y ahora">
+          <img src="assets/img/works/hot-sale-25/banner-2.webp" alt="Banner: fundas 50% off">
+          <img src="assets/img/works/hot-sale-25/banner-3.webp" alt="Banner: hot sale en las nubes, 12, 13 y 14 de mayo, hasta 50% off">
+        </div>
+      </div>
+      <div class="puntos9"></div>
+    </div>
+    <div class="ven ven2"><div class="in2">
+      <div class="carr" aria-roledescription="carrusel" aria-label="Banners de la sección explorar">
+        <div class="pista9">
+          <img src="assets/img/works/hot-sale-25/banner-4.webp" alt="Banner: funda Chrome Art">
+          <img src="assets/img/works/hot-sale-25/banner-5.webp" alt="Banner: fundas Glossy">
+        </div>
+        <div class="puntos9"></div>
+      </div>
+      <div class="lado">
+        <p class="txt">La colección Chrome combina diseño contemporáneo y alto impacto visual en una propuesta pensada para quienes buscan destacar. Cada pieza refleja la luz y transforma el accesorio en un objeto protagonista. El brillo cromado no es solo un acabado, sino una declaración de estilo. Chrome es tecnología convertida en diseño, ideal para elevar el look diario con un toque audaz y actual.</p>
+        <div><p class="col9">COLECCIÓN</p><span class="expl">EXPLORAR</span></div>
+      </div>
+    </div></div>
+  </div>
+</section>
+
+<!-- módulo 10: plantillas de historias -->
+<section id="m10">
+  <div class="lam10" id="lam10">
+    <svg class="rayas" aria-hidden="true"><defs><filter id="mano10"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="1" seed="3"/><feDisplacementMap in="SourceGraphic" scale="1.6"/></filter></defs><g filter="url(#mano10)"></g></svg>
+    <div class="his10" data-k="dia"><img src="assets/img/works/hot-sale-25/plantilla-dia.webp" alt="Plantilla de historia de día: marca hot sale, nube con el descuento, precio antes/ahora, imagen del producto, nombre y refuerzo del concepto"></div>
+    <div class="his10" data-k="noche"><img src="assets/img/works/hot-sale-25/plantilla-noche.webp" alt="Plantilla de historia de noche: ofertas de medianoche"></div>
+    <h3 class="tit10">PLANTILLAS</h3>
+    <div class="cuerpo10">
+      <p>A partir de la necesidad<br class="sm"> de subir contenido a media noche,<br class="sm"> se crean plantillas para poder<br class="sm"> programar el contenido.</p>
+      <p><em>El “antes/después” se<br class="sm"> utilizó como herramienta<br class="sm"> de tentación.</em></p>
+      <p>También se decidió la<br class="sm"> comunicación nocturna,<br class="sm"> donde las ofertas serían<br class="sm"> mayores.</p>
+    </div>
+  </div>
+</section>
+
+<!-- módulo 11: más historias #Tendencias -->
+<section class="modulo" id="m11">
+  <div class="escenario">
+    <p class="tag11">#Tendencias</p>
+    <div class="his"><img src="assets/img/works/hot-sale-25/his-7.webp" alt="Historia: luz portátil, antes $38.000, ahora $22.800"></div>
+    <div class="his"><img src="assets/img/works/hot-sale-25/his-8.webp" alt="Historia: funda Rainbow"></div>
+    <div class="his"><img src="assets/img/works/hot-sale-25/his-9.webp" alt="Historia: las nubes, auricular Harmony"></div>
+    <div class="his"><img src="assets/img/works/hot-sale-25/his-10.webp" alt="Historia: fundas 50% off, funda chrome corazón"></div>
+  </div>
+</section>
+
+<!-- módulo 12: cierre -->
+<section id="m12"><h2 class="gracias" data-t="¡GRACIAS POR LEER!" data-tm="¡GRACIAS&#10;POR&#10;LEER!" aria-label="¡Gracias por leer!"></h2></section>
+
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const tramo = (p, a, b) => Math.min(1, Math.max(0, (p - a) / (b - a)));
+  const suave = t => t * t * (3 - 2 * t);
+  const entrada = s => { const r = s.getBoundingClientRect(); return Math.min(1, Math.max(0, (innerHeight - r.top) / r.height)); };
+  const progreso = s => { const r = s.getBoundingClientRect(); return Math.min(1, Math.max(0, -r.top / (r.height - innerHeight))); };
+
+  /* ——— módulo 1 ———
+     posiciones tomadas de la lámina (905 × 535): x, y = esquina sup. izq., w = ancho, todo en fracciones */
+  const LAMINA = { hot: [.055, .385, .245], en: [.285, .585, .135], las: [.398, .425, .145], nubes: [.556, .262, .39] };
+  const VERT   = { hot: [.14, .16, .56], en: [.12, .44, .34], las: [.48, .40, .38], nubes: [.08, .56, .86] };   // celular: en escalera
+  // orden y momento en que sube cada uno (fracción del tramo del módulo)
+  const SUBE = { hot: null, en: [.04, .28], las: [.16, .40], nubes: [.28, .54] };   // hot: sube solo al abrir la página
+  const T0 = performance.now();
+  const EL = { hot: $("eHot"), en: $("eEn"), las: $("eLas"), nubes: $("eNubes") };
+  const cielo = document.querySelector("#m1 .cielo"), firma = document.querySelector(".firma");
+
+  function modulo1(t) {
+    const W = innerWidth, H = innerHeight, movil = W < 760;
+    // la lámina entra completa en pantalla (como "contain") y se centra
+    let bw, bh, bx, by;
+    if (movil) { bw = W; bh = H; bx = 0; by = 0; }
+    else { const r = 905 / 535; bw = Math.min(W, H * r) * .94; bh = bw / r; bx = (W - bw) / 2; by = (H - bh) / 2; }
+    const pos = movil ? VERT : LAMINA;
+    for (const k in EL) {
+      const [fx, fy, fw] = pos[k];
+      const flota = Math.sin(performance.now() / 900 + fx * 9) * 6;              // flotan apenas
+      const VEL = { hot: .55, en: .85, las: 1.05, nubes: .7 };                   // cada uno se eleva a su ritmo
+      const sube = -t * H * VEL[k] * .55;
+      const gira = Math.min(1, t) * (k === "en" ? -7 : k === "las" ? 6 : k === "hot" ? -4 : 3);
+      const e = 1;
+      const n = EL[k];
+      let x = bx + bw * fx, y = by + bh * fy;
+      // que el logo no quede debajo del marco by fioS: si lo toca, baja lo justo
+      if (k === "hot" && firma) { const f = firma.getBoundingClientRect(); if (x < f.right && y < f.bottom + 14) y = f.bottom + 14; }
+      n.style.width = bw * fw + "px";
+      n.style.transform = `translate(${x}px, ${y + sube + flota}px) rotate(${gira}deg)`;
+      n.style.opacity = 1;
+    }
+    cielo.style.transform = `translateY(${-t * 8}%)`;                            // el cielo baja: subimos nosotros
+  }
+
+  /* ——— módulo 2: se tipea al ritmo del scroll ——— */
+  const piezas = [...document.querySelectorAll("#m2 [data-t]")];
+  const txt2 = p => (innerWidth < 760 && p.dataset.tm) || p.dataset.t;
+  const cursor = document.createElement("span"); cursor.className = "cursor";
+  function modulo2(t) {
+    const total = piezas.reduce((s, p) => s + txt2(p).length, 0);
+    let quedan = Math.round(tramo(t, .15, 1) * total), ultimo = null;
+    for (const p of piezas) {
+      const T = txt2(p), n = Math.min(T.length, Math.max(0, quedan));
+      if (p.firstChild?.nodeType !== 3 ? n > 0 : p.firstChild.data !== T.slice(0, n)) p.textContent = T.slice(0, n);
+      if (n > 0) ultimo = p;
+      quedan -= T.length;
+    }
+    // accesible y para buscadores: el texto completo siempre está
+    (ultimo || piezas[0]).appendChild(cursor);
+  }
+  piezas.forEach(p => p.closest(".bloque").setAttribute("aria-label", p.closest(".bloque").textContent || ""));
+  document.querySelectorAll("#m2 .bloque").forEach(b => b.setAttribute("aria-label", [...b.querySelectorAll("[data-t]")].map(x => x.dataset.t).join(" ")));
+
+  /* ——— módulo 3 ——— */
+  const lap = document.querySelector("#m3 .lap"), plano = lap.querySelector(".plano"), banner = plano.querySelector(".hoja"), sombraB = lap.querySelector(".sombra-banner"), sombraB2 = lap.querySelector(".sombra-banner2"), cielo3 = document.querySelector("#m3 .cielo");
+  // homografía de 4 puntos (u,v) → (x,y): devuelve [a,b,c,d,e,f,g,h] con x=(au+bv+c)/(gu+hv+1)
+  function homografia(src, dst) {
+    const A = [], B = [];
+    for (let i = 0; i < 4; i++) {
+      const [u, v] = src[i], [x, y] = dst[i];
+      A.push([u, v, 1, 0, 0, 0, -u * x, -v * x]); B.push(x);
+      A.push([0, 0, 0, u, v, 1, -u * y, -v * y]); B.push(y);
+    }
+    for (let i = 0; i < 8; i++) {            // eliminación gaussiana
+      let m = i; for (let r = i + 1; r < 8; r++) if (Math.abs(A[r][i]) > Math.abs(A[m][i])) m = r;
+      [A[i], A[m]] = [A[m], A[i]]; [B[i], B[m]] = [B[m], B[i]];
+      for (let r = 0; r < 8; r++) if (r !== i) { const q = A[r][i] / A[i][i]; for (let c = i; c < 8; c++) A[r][c] -= q * A[i][c]; B[r] -= q * B[i]; }
+    }
+    return B.map((v, i) => v / A[i][i]);
+  }
+  const tab3 = document.querySelector("#m3 .tab3"), pant3 = tab3.querySelector(".pant3"), cam3 = tab3.querySelector(".cam"),
+        tira3 = document.querySelector("#m3 .tira3"), hoja3 = tira3.querySelector(".hoja3"), boca3 = document.querySelector("#m3 .boca3");
+  function modulo3Celu(t) {
+    // tablet apaisada arriba; el banner, girado, baja desde el borde inferior de la pantalla
+    const W = innerWidth, H = innerHeight;
+    // el banner ocupa todo el ancho de la pantalla de la tablet; la tablet se dimensiona para que el banner entero quepa al desplegarse
+    const ty = Math.max(54, H * .065), libre = H - ty - H * .035;
+    const fb = .045, fr = 1 / 1.43;                       // bisel y proporción de la tablet
+    let tw = Math.min(W * .88, libre * 1364 / 4645 / (1 - 2 * fb) + 0);
+    const th = tw * fr, tx = (W - tw) / 2;
+    const b = tw * fb, sx = tx + b, sy = ty + b, sw = tw - 2 * b, sh = th - 2 * b;
+    const pon = (el, x, y, w, h) => Object.assign(el.style, { left: x + "px", top: y + "px", width: w + "px", height: h + "px" });
+    pon(tab3, tx, ty, tw, th); pon(pant3, b, b, sw, sh);
+    pon(cam3, b * .5 - 3, th / 2 - 3, 6, 6);
+    const ancho = sw, largo = ancho * 4645 / 1364, k = ancho / 1364;
+    const abre = .1 + .9 * suave(tramo(t, .04, .8));
+    const arriba = sy + sh - largo + (largo - sh) * abre;     // al final, el tramo de arriba (NUBES / 50% off) queda en la pantalla
+    const x = (W - ancho) / 2;
+    tira3.style.clipPath = `polygon(${sx}px ${sy}px, ${sx + sw}px ${sy}px, ${sx + sw}px ${H * 3}px, ${sx}px ${H * 3}px)`;
+    hoja3.style.transform = `translate(${x}px, ${arriba}px) scale(${k}) translateY(4645px) rotate(-90deg)`;
+    pon(boca3, x, sy + sh - 1, ancho, 12);
+    cielo3.style.transform = `translateY(${-t * 6}%)`;
+  }
+  function modulo3(t) {
+    const movil = innerWidth < 760;
+    if (movil) return modulo3Celu(t);
+    const entra = 1;
+    const abre = .085 + .915 * suave(tramo(t, .04, .8));               // el banner se despliega
+    const flota = Math.sin(performance.now() / 1100) * 5;
+    const corre = movil ? (1 - abre) * -16 : (1 - abre) * -9;   // al abrirse, el conjunto se centra
+    lap.style.transform = `translate(calc(-50% + ${corre}%), calc(-50% + ${(1 - entra) * 40 + flota * .2}vh)) scale(${.92 + .08 * entra})`;
+    lap.style.opacity = Math.min(1, entra * 1.5);
+    // el banner vive en el plano de la pantalla (medido sobre el mockup, en px del original 4770 de ancho):
+    // empieza con su comienzo (fecha + hot sale) dentro de la pantalla y se extiende hacia la izquierda
+    const k = lap.offsetWidth / 4770, X0 = 330, Y0 = 780;
+    // pantalla del mockup (esquinas internas, px del original) y cuánto del banner (px del banner) entra en ella
+    const Q = [[3090, 1097], [5016, 1302], [4876, 2661], [2984, 2404]].map(([x, y]) => [(x - X0) * k, (y - Y0) * k]);
+    const SW = 1974, BH = 1364, desliz = (4645 - SW) * abre;
+    const Hm = homografia([[0, 0], [SW, 0], [SW, BH], [0, BH]], Q);
+    // matrix3d (columna por columna) = H · traslación(-desliz)
+    const [a, b, c, d, e, f, g, h] = Hm;
+    const c2 = c - a * desliz, f2 = f - d * desliz, i2 = 1 - g * desliz;
+    banner.style.transform = `matrix3d(${a / i2},${d / i2},0,${g / i2}, ${b / i2},${e / i2},0,${h / i2}, 0,0,1,0, ${c2 / i2},${f2 / i2},0,1)`;
+    // a la derecha se corta en el borde de la pantalla
+    const P = (x, y) => `${(x - X0) / 4770 * 100}% ${(y - Y0) / 2420 * 100}%`;
+    plano.style.clipPath = `polygon(0 0, ${P(5009, 1290)}, ${P(4869, 2668)}, 0 100%)`;
+    // al terminar, pasa al mockup final (con su perspectiva y el doblez)
+
+    // sombra del banner: su contorno visible, corrido hacia abajo (en px del original)
+    const H0 = homografia([[0, 0], [SW, 0], [SW, BH], [0, BH]], [[3090, 1097], [5016, 1302], [4876, 2661], [2984, 2404]]);
+    const map = (u, v) => { const w = H0[6] * u + H0[7] * v + 1; return [(H0[0] * u + H0[1] * v + H0[2]) / w, (H0[3] * u + H0[4] * v + H0[5]) / w]; };
+    const banda = (v1, v2, u2) => [[-desliz + 40, v1], [u2, v1], [u2, v2], [-desliz + 40, v2]].map(([u, v]) => map(u, v));
+    const cerca = banda(BH * .96, BH * 1.28, 250), lejos = banda(BH * .9, BH * 1.6, 500);
+    sombraB.setAttribute("points", cerca.map(([x, y]) => `${x},${y + 30}`).join(" "));
+    sombraB2.setAttribute("points", lejos.map(([x, y]) => `${x},${y + 60}`).join(" "));
+    const vis = suave(tramo(abre, 0, .2));
+    sombraB.style.opacity = .36 * vis; sombraB2.style.opacity = .26 * vis;
+    cielo3.style.transform = `translateY(${-t * 6}%)`;
+  }
+
+
+  /* ——— módulo 4: la lámina entra completa y sus piezas se elevan, de a una ——— */
+  const lam = $("lam"), piezas4 = [...lam.children];
+  function ubicar4() {
+    const movil = innerWidth < 760;
+    piezas4.forEach(n => {
+      const [d, m] = n.dataset.p.split("|"), [x, y, w] = (movil ? m : d).split(",").map(Number);
+      n.style.left = x + "px"; n.style.top = y + "px"; n.style.width = w ? w + "px" : "";
+      // en el celular, lo que queda sobre el margen izquierdo se alinea a la izquierda
+      n.style.textAlign = movil && n.classList.contains("der") ? ((x < 100 && !(w > 300)) ? "left" : "right") : "";
+    });
+  }
+  ubicar4(); addEventListener("resize", () => { ubicar4(); esc4 = 0; });
+  // pares [arriba, abajo]: si el de arriba crece (texto más grande en pantallas chicas), el de abajo se corre
+  const PARES4 = [[0, 1], [7, 8], [9, 10]];
+  let esc4 = 0;
+  function acomodar4() {
+    const movil = innerWidth < 760;
+    PARES4.forEach(([a, b]) => {
+      const A = piezas4[a], B = piezas4[b], base = +B.dataset.p.split("|")[movil ? 1 : 0].split(",")[1];
+      B.style.top = Math.max(base, parseFloat(A.style.top) + A.offsetHeight + (movil ? 8 : 10)) + "px";
+    });
+  }
+  function modulo4(t) {
+    const movil = innerWidth < 760, fw = movil ? 400 : 1201, fh = movil ? 1040 : 704;
+    if (movil) {   // en el celular la lámina se recorre: cada pieza se eleva al entrar en pantalla
+      const esc = document.documentElement.clientWidth / fw;
+      lam.style.setProperty("--esc", esc);
+      acomodar4();
+      lam.style.transform = `scale(${esc})`;
+      lam.parentElement.style.height = fh * esc + "px";
+      const top0 = lam.getBoundingClientRect().top;
+      piezas4.forEach((p, i) => {
+        const y = top0 + parseFloat(p.style.top) * esc;
+        const e = suave(Math.min(1, Math.max(0, (innerHeight * .96 - y) / (innerHeight * .28))));
+        const g = +(p.dataset.g || 0);
+        p.style.opacity = Math.min(1, e * 1.4);
+        p.style.transform = `translateY(${(1 - e) * 90}px) rotate(${g + (1 - e) * (i % 2 ? 5 : -5)}deg)`;
+      });
+      return;
+    }
+    lam.parentElement.style.height = "";
+    const esc = Math.min(innerWidth / fw, innerHeight / fh) * .96;
+    lam.style.setProperty("--esc", esc);
+    acomodar4();
+    lam.style.transform = `translate(${(innerWidth - fw * esc) / 2}px, ${(innerHeight - fh * esc) / 2}px) scale(${esc})`;
+    const n = piezas4.length;
+    piezas4.forEach((p, i) => {
+      const a = .02 + i / n * .5, e = suave(tramo(t, a, a + .22));
+      const g = +(p.dataset.g || 0), flota = Math.sin(performance.now() / 1000 + i) * 2.5 * e;
+      p.style.opacity = Math.min(1, e * 1.4);
+      p.style.transform = `translateY(${(1 - e) * 140 + flota}px) rotate(${g + (1 - e) * (i % 2 ? 6 : -6)}deg)`;
+    });
+  }
+
+
+  /* ——— módulo 5 ——— */
+  const HIS = [...document.querySelectorAll("#m5 .his")], tag5 = document.querySelector("#m5 .tag5");
+  const INCL = 9.5;   // las historias vienen inclinadas en el archivo; se compensa para que entren derechas
+  function modulo5(t) {
+    const W = innerWidth, H = innerHeight, movil = W < 760;
+    HIS.forEach((n, i) => {
+      let w, x, y;
+      if (movil) {   // una grande y dos filas de dos medianas; el módulo se recorre
+        const Wc = document.documentElement.clientWidth, R = 1793 / 1199, G = Wc * .6, M = Wc * .42, g = Wc * .05, gy = Wc * .07, y0 = Wc * .2;
+        const fila = i === 0 ? 0 : Math.ceil(i / 2);
+        w = i === 0 ? G : M;
+        x = i === 0 ? (Wc - G) / 2 : (i % 2 ? Wc / 2 - g / 2 - M : Wc / 2 + g / 2);
+        y = i === 0 ? y0 : y0 + G * R + gy + (fila - 1) * (M * R + gy);
+        if (i === 4) { const fin = y + M * R; n.closest(".escenario").style.height = fin + Wc * .3 + "px"; tag5.style.top = fin + Wc * .1 + "px"; }
+        const e = suave(Math.min(1, Math.max(0, (innerHeight * .96 - (n.closest(".escenario").getBoundingClientRect().top + y)) / (innerHeight * .32))));
+        n.style.width = w + "px"; n.style.opacity = 1;
+        n.style.transform = `translate(${x + (1 - e) * (W - x + w * .2)}px, ${y}px) rotate(${INCL * (1 - e)}deg)`;
+        if (i === 4) tag5.style.opacity = e;
+        return;
+      } else {
+        w = Math.min(W * .19, H * .5 * (1199 / 1793) * 1.15); const paso = (W * .9 - w) / 4;
+        x = W * .05 + i * paso; y = (H - w * 1793 / 1199) / 2 - H * .02;
+      }
+      const a = movil ? .1 + i * .085 : .03 + i * .1, e = suave(tramo(movil ? entrada($("m5")) : t, a, a + (movil ? .2 : .34)));
+      n.style.width = w + "px";
+      n.style.opacity = 1;
+      n.style.transform = `translate(${x + (1 - e) * (W - x + w * .2)}px, ${y}px) rotate(${INCL * (1 - e)}deg)`;
+    });
+    if (!movil) { tag5.style.opacity = suave(tramo(t, .6, .8)); tag5.style.top = ""; HIS[0].closest(".escenario").style.height = ""; }
+  }
+
+  /* ——— módulo 6: mismo tipeo que el módulo 2 ——— */
+  const p6 = [...document.querySelectorAll("#m6 [data-t]")], tot6 = p6.reduce((s, p) => s + p.dataset.t.length, 0);
+  document.querySelector("#m6 .bloque6").setAttribute("aria-label", p6.map(x => x.dataset.t).join(" "));
+  const cursor6 = document.createElement("span"); cursor6.className = "cursor";
+  // se escribe solo cuando la franja entra en pantalla (al final de la página no hay más scroll)
+  let t6 = null;
+  function modulo6() {
+    const r = $("m6").getBoundingClientRect(), visible = r.top < innerHeight - 40 && r.bottom > 0;
+    if (visible && t6 === null) t6 = performance.now();
+    if (!visible && r.top > innerHeight) t6 = null;
+    const t = t6 === null ? 0 : Math.min(1, (performance.now() - t6) / 2200);
+    let q = Math.round(t * tot6), ult = null;
+    for (const p of p6) { const n = Math.min(p.dataset.t.length, Math.max(0, q)); if (p.textContent.length !== n) p.textContent = p.dataset.t.slice(0, n); if (n > 0) ult = p; q -= p.dataset.t.length; }
+    (ult || p6[0]).appendChild(cursor6);
+  }
+
+
+  /* ——— módulo 7: aleteo ———
+     bordes del celular en la imagen (2400 × 1680): las alas giran sobre esas líneas */
+  const IZQ = [[756, 422], [814, 1410]], DER = [[1500, 328], [1572, 1332]];
+  const extiende = ([a, b], y) => a[0] + (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]);
+  const pc = (x, y) => `${x / 24}% ${y / 16.8}%`;
+  const celu = document.querySelector("#m7 .celu"), alaI = celu.querySelector(".ala-izq"), alaD = celu.querySelector(".ala-der"), centro = celu.querySelector(".centro"), s7 = celu.querySelector(".s7");
+  alaI.style.clipPath = `polygon(0 0, ${pc(extiende(IZQ, 0), 0)}, ${pc(extiende(IZQ, 1680), 1680)}, 0 100%)`;
+  alaD.style.clipPath = `polygon(${pc(extiende(DER, 0), 0)}, 100% 0, 100% 100%, ${pc(extiende(DER, 1680), 1680)})`;
+  centro.style.clipPath = `polygon(${pc(extiende(IZQ, 0), 0)}, ${pc(extiende(DER, 0), 0)}, ${pc(extiende(DER, 1680), 1680)}, ${pc(extiende(IZQ, 1680), 1680)})`;
+  const tit7 = document.querySelector("#m7 .tit7");
+  function bisagra(el, [a, b], ang) {
+    const k = celu.offsetWidth / 2400, mx = (a[0] + b[0]) / 2 * k, my = (a[1] + b[1]) / 2 * k;
+    const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy);
+    el.style.transformOrigin = `${mx}px ${my}px`;
+    el.style.transform = `rotate3d(${dx / L}, ${dy / L}, 0, ${ang}deg)`;
+    el.querySelector("img").style.filter = `brightness(${1 - Math.abs(Math.sin(ang * Math.PI / 180)) * .45})`;
+  }
+  let t7 = null;
+  function modulo7(t) {
+    const seg = performance.now() / 1000;
+    // ya está extendido: aletea suave (con el tiempo y con el scroll) y con cada batida sube y baja
+    // el aleteo va a su ritmo (no lo acelera el scroll, así no da tirones);
+    // el scroll solo lo hace ganar altura de a poco mientras se recorre el módulo
+    const fase = seg * 1.9;
+    const bat = 8 * Math.sin(fase);
+    const sube = -Math.cos(fase) * Math.min(innerHeight * .03, 22);   // al bajar las alas, se eleva
+    const movil = innerWidth < 760;
+    const deriva = movil ? 0 : (.5 - suave(t)) * innerHeight * .08;
+    celu.style.transform = `translate(-50%, calc(-50% + ${sube + deriva}px))`;
+    bisagra(alaI, IZQ, bat);
+    bisagra(alaD, DER, -bat);
+    // sombra en el cielo: el contorno de lo que está desplegado, corrido hacia abajo
+    const abre = Math.cos(Math.min(80, Math.abs(bat)) * Math.PI / 180);
+    const xi = 790 - (790 - 30) * abre, xd = 1540 + (2380 - 1540) * abre;
+    s7.setAttribute("points", `${xi},${700} ${xd},${560} ${xd + 30},${1500} ${xi + 40},${1620}`);
+    s7.style.opacity = .5;
+    let q = tramo(t, .05, .45);
+    if (movil) {   // en el celular el módulo es corto: el título se escribe solo al aparecer
+      const r = $("m7").getBoundingClientRect();
+      if (r.top < innerHeight * .55 && t7 === null) t7 = performance.now();
+      if (r.top > innerHeight) t7 = null;
+      q = t7 === null ? 0 : Math.min(1, (performance.now() - t7) / 1500);
+    }
+    const n = Math.round(q * tit7.dataset.t.length);
+    if (tit7.textContent.length !== n) tit7.textContent = tit7.dataset.t.slice(0, n);
+  }
+  tit7.setAttribute("aria-label", tit7.dataset.t);
+
+
+  /* ——— módulo 8 ——— */
+  const compu = document.querySelector("#m8 .compu"), celu8 = document.querySelector("#m8 .celu8");
+  const RWEB = 3699 / 1440, RCEL = 5117 / 600;
+  function modulo8(t) {
+    const W = innerWidth, H = innerHeight, movil = W < 760;
+    // tamaños: la compu 16:10, el celu 9:19.5; los dos de pie sobre la misma línea
+    // compu grande y alta; celu de tamaño real al lado, más abajo (composición escalonada)
+    let cw = movil ? W * .7 : Math.min(W * .54, H * .6 * 1.6), ch = cw / 1.6;
+    let pw = cw * (movil ? .27 : .22), ph = pw * 2.05;
+    const gap = movil ? W * .03 : W * .035, total = cw + gap + pw;
+    const x0 = (W - total) / 2;
+    const pon8 = (el, x, y, w, h) => { el.style.left = x + "px"; el.style.top = y + "px"; el.style.width = w + "px"; el.style.height = h + "px"; };
+    const marco = (el, w, tb, bm, r) => { el.style.setProperty("--tb", w * tb + "px"); el.style.setProperty("--bm", w * bm + "px"); el.style.setProperty("--r", w * r + "px"); };
+    marco(compu, cw, .052, .045, .034); marco(celu8, pw, .14, .1, .11);
+    if (movil) {   // compu arriba y celu abajo, cada uno grande y con los márgenes de la grilla; la plantilla corre al pasar
+      const Wc = document.documentElement.clientWidth, m = Wc * .06;
+      cw = Wc - 2 * m; ch = cw / 1.6;
+      const yc = Math.max(62, H * .075) + cw * .052, libre = H * .965 - (yc + ch + cw * .045) - H * .035;
+      pw = Math.min(Wc * .72, libre / (1.75 + .17)); ph = pw * 1.75;
+      marco(compu, cw, .052, .045, .034); marco(celu8, pw, .1, .07, .08);
+      pon8(compu, m, yc, cw, ch); pon8(celu8, (Wc - pw) / 2, yc + ch + cw * .045 + H * .035 + pw * .1, pw, ph);
+    } else {
+      const arriba = H * .12;
+      pon8(compu, x0, arriba + cw * .052, cw, ch);
+      pon8(celu8, x0 + cw + gap, Math.min(H * .88 - ph - pw * .1, arriba + ch * .55), pw, ph);
+    }
+    // la sábana recorre de arriba a abajo; afuera de la pantalla se ve como un fantasma
+    const e = suave(tramo(t, .04, .96));
+    [[compu, cw * RWEB - ch], [celu8, pw * RCEL - ph]].forEach(([el, rec]) => {
+      const y = -rec * e;
+      el.querySelectorAll(".fantasma, .pantalla8 img").forEach(im => im.style.transform = `translateY(${y}px)`);
+    });
+  }
+
+
+  /* ——— módulo 9: carruseles (pasan solos, con puntos y arrastre) ——— */
+  document.querySelectorAll("#m9 .ven").forEach(ven => {
+    const carr = ven.querySelector(".carr"), pista = carr.querySelector(".pista9"), n = pista.children.length;
+    const puntos = ven.querySelector(".puntos9"); let i = 0, quieto = false, x0 = null;
+    puntos.innerHTML = Array.from({ length: n }, (_, k) => `<button type="button" aria-label="Banner ${k + 1}"></button>`).join("");
+    const ir = k => { i = (k + n) % n; pista.style.transform = `translateX(${-i * 100}%)`; puntos.querySelectorAll("button").forEach((b, j) => b.classList.toggle("on", j === i)); };
+    puntos.querySelectorAll("button").forEach((b, k) => b.addEventListener("click", () => ir(k)));
+    carr.addEventListener("pointerdown", e => { x0 = e.clientX; });
+    addEventListener("pointerup", e => { if (x0 === null) return; const d = e.clientX - x0; x0 = null; if (Math.abs(d) > 40) ir(i + (d < 0 ? 1 : -1)); });
+    ven.addEventListener("mouseenter", () => quieto = true); ven.addEventListener("mouseleave", () => quieto = false);
+    ir(0); setInterval(() => { if (!quieto && ven.classList.contains("visto")) ir(i + 1); }, 3800);
+  });
+  const vens = [...document.querySelectorAll("#m9 .ven")];
+  function modulo9() { vens.forEach(v => { if (v.getBoundingClientRect().top < innerHeight * .88) v.classList.add("visto"); }); }
+
+
+  /* ——— módulo 10 ———
+     posiciones en unidades de la lámina; [escritorio, celular] */
+  const lam10 = $("lam10"), g10 = lam10.querySelector("svg.rayas g"), svg10 = lam10.querySelector("svg.rayas");
+  const L10 = {
+    ancho: [1792, 400], alto: [2066, 1210],
+    dia:   [[456, 249, 437], [16, 64, 190]],
+    noche: [[1026, 1127, 437], [194, 800, 190]],
+    tit:   [[330, 1170], [16, 478]],
+    cuerpo:[[451, 1240, 340], [16, 528, 368]],
+    // x: borde izquierdo (der) o derecho (izq) del texto; y: centro de la línea de texto
+    refs: [
+      { t: "Marca oficial “Hot Sale”", lado: "der", d: { x: 630, y: 195, raya: [[626, 209], [571, 209], [571, 330]] }, m: { x: 226, y: 78, raya: [[220, 78], [64, 78], [64, 92]] } },
+      { t: "Nube para encerrar el descuento", lado: "der", d: { x: 973, y: 331, raya: [[970, 345], [828, 343]] }, m: { x: 226, y: 116, raya: [[220, 116], [166, 116]] } },
+      { t: "Precio “antes/ahora”", lado: "izq", ladoM: "der", d: { x: 414, y: 453, raya: [[395, 466], [508, 466]] }, m: { x: 96, y: 28, uno: 1, raya: [[42, 148], [42, 28], [90, 28]] } },
+      { t: "Imagen de referencia del producto", lado: "der", d: { x: 973, y: 565, raya: [[970, 578], [806, 577]] }, m: { x: 226, y: 273, raya: [[220, 273], [170, 273]] } },
+      { t: "Nombre del producto", lado: "der", d: { x: 973, y: 906, raya: [[970, 918], [829, 918]] }, m: { x: 226, y: 344, raya: [[220, 344], [204, 358], [166, 358]] } },
+      { t: "Refuerzo del concepto", lado: "izq", ladoM: "der", d: { x: 414, y: 959, raya: [[395, 971], [580, 970]] }, m: { x: 226, y: 394, raya: [[220, 394], [204, 380], [145, 380]] } },
+      { t: "Estrellas para la comunicación nocturna", lado: "izq", unoD: 1, d: { x: 954, y: 1100, raya: [[1199, 1195], [1199, 1100], [960, 1100]] }, m: { x: 178, y: 780, raya: [[269, 826], [269, 780], [184, 780]] } },
+      { t: "Nube naranja para el descuento", lado: "izq", uno: 1, unoD: 1, d: { x: 1460, y: 1046, raya: [[1336, 1170], [1336, 1062]] }, m: { x: 384, y: 746, raya: [[329, 818], [329, 760]] } },
+      { t: "Ofertas de medianoche", lado: "izq", d: { x: 941, y: 1721, raya: [[932, 1735], [1055, 1735]] }, m: { x: 178, y: 1064, raya: [[184, 1064], [207, 1064]] } }
+    ]
+  };
+  const refs10 = L10.refs.map(r => {
+    const p = document.createElement("p"); p.className = "ref"; p.textContent = r.t; lam10.appendChild(p);
+    const l = document.createElementNS("http://www.w3.org/2000/svg", "polyline"); l.setAttribute("class", "raya"); g10.appendChild(l);
+    return { r, p, l };
+  });
+  const dia10 = lam10.querySelector('[data-k="dia"]'), noche10 = lam10.querySelector('[data-k="noche"]');
+  const tit10 = lam10.querySelector(".tit10"), cuerpo10 = [...lam10.querySelectorAll(".cuerpo10 p")];
+  function ubicar10() {
+    const m = innerWidth < 760 ? 1 : 0, A = L10.ancho[m], H10 = L10.alto[m];
+    const esc = Math.min((m ? document.documentElement.clientWidth : innerWidth * .9), m ? 9999 : 1150) / A;
+    lam10.style.width = A + "px"; lam10.style.height = H10 + "px";
+    lam10.style.transform = `scale(${esc})`; lam10.style.setProperty("--esc", esc); lam10.style.marginLeft = (document.documentElement.clientWidth - A * esc) / 2 + "px";
+    lam10.parentElement.style.height = H10 * esc + innerHeight * .16 + "px";
+    svg10.setAttribute("width", A); svg10.setAttribute("height", H10);
+    const pon = (el, [x, y, w]) => { el.style.left = x + "px"; el.style.top = y + "px"; if (w) el.style.width = w + "px"; };
+    pon(dia10, L10.dia[m]); pon(noche10, L10.noche[m]); pon(tit10, L10.tit[m]); pon(lam10.querySelector(".cuerpo10"), L10.cuerpo[m]);
+    refs10.forEach(({ r, p, l }) => {
+      const d = m ? r.m : r.d, lado = m ? (r.ladoM || r.lado) : r.lado;
+      p.classList.toggle("izq", lado === "izq");
+      const uno = m ? (r.uno || d.uno) : r.unoD;
+      p.style.whiteSpace = uno ? "nowrap" : ""; p.style.width = m && uno ? "auto" : "";
+      r._y = d.y; r._raya = d.raya.map(q => q.slice());
+      p.style.top = d.y + "px";
+      if (lado === "izq") { p.style.left = "auto"; p.style.right = (A - d.x) + "px"; } else { p.style.left = d.x + "px"; p.style.right = "auto"; }
+    });
+    L10._noche = L10.noche[m][1]; let alto = H10;
+    if (m) {
+      // celular: las referencias de la columna no se tocan entre sí (se mide el texto real)
+      const mover = (it, dy) => { if (!dy) return; it.r._y += dy; it.p.style.top = it.r._y + "px"; };
+      const col = refs10.filter(({ r }) => (r.ladoM || r.lado) === "der" && r.m.x > 200).sort((a, b) => a.r.m.y - b.r.m.y);
+      let fondo = -1e9;
+      col.forEach(it => {
+        const y0 = it.r._y, top = it.p.offsetTop;
+        if (top < fondo + 14) { mover(it, fondo + 14 - top); it.r._raya.forEach(q => { if (q[1] === y0 && q[0] >= 200) q[1] = it.r._y; }); }
+        fondo = it.p.offsetTop + it.p.offsetHeight;
+      });
+      // la historia de noche baja: siempre con buen aire después de los párrafos
+      const cuerpo = lam10.querySelector(".cuerpo10"), finTexto = cuerpo.offsetTop + cuerpo.offsetHeight;
+      const dy = Math.max(70, finTexto + 140 - 746);
+      L10._noche += dy; noche10.style.top = L10._noche + "px"; alto += dy;
+      refs10.filter(({ r }) => r.m.y > 700).forEach(it => { mover(it, dy); it.r._raya.forEach(q => q[1] += dy); });
+      lam10.style.height = alto + "px"; svg10.setAttribute("height", alto);
+      lam10.parentElement.style.height = alto * esc + innerHeight * .16 + "px";
+    }
+    refs10.forEach(({ r, l }) => {
+      l.setAttribute("points", r._raya.map(q => q.join(",")).join(" "));
+      const largo = r._raya.reduce((s, q, i) => i ? s + Math.hypot(q[0] - r._raya[i - 1][0], q[1] - r._raya[i - 1][1]) : 0, 0);
+      l.style.strokeDasharray = largo; l.dataset.largo = largo;
+    });
+  }
+  ubicar10(); addEventListener("resize", ubicar10);
+  document.fonts && document.fonts.ready.then(ubicar10);
+  const entra10 = y => { const r = lam10.getBoundingClientRect(), k = r.height / parseFloat(lam10.style.height); return Math.min(1, Math.max(0, (innerHeight * .92 - (r.top + y * k)) / (innerHeight * .3))); };
+  function modulo10() {
+    const m = innerWidth < 760 ? 1 : 0;
+    [[dia10, L10.dia[m]], [noche10, [0, L10._noche]]].forEach(([el, [x, y]]) => {
+      const e = suave(entra10(y + 120)); el.style.opacity = e; el.style.transform = `translateY(${(1 - e) * 50}px)`;
+    });
+    refs10.forEach(({ r, p, l }) => {
+      const e = entra10(r._y + 40);
+      const raya = suave(tramo(e, .15, .75)), txt = suave(tramo(e, .55, 1));
+      l.style.strokeDashoffset = l.dataset.largo * (1 - raya);
+      p.style.opacity = txt; p.style.transform = `translateX(${(1 - txt) * (p.classList.contains("izq") ? -10 : 10)}px)`;
+    });
+    const et = suave(entra10(L10.tit[m][1] + 20)); tit10.style.opacity = et; tit10.style.transform = `translateY(${(1 - et) * 16}px)`;
+    cuerpo10.forEach((p, i) => { const e = suave(tramo(entra10(L10.cuerpo[m][1] + 40 + i * 110), .2, 1)); p.style.opacity = e; p.style.transform = `translateY(${(1 - e) * 12}px)`; });
+  }
+
+
+  /* ——— módulo 11: entran derechas desde la derecha y quedan en su inclinación ——— */
+  const HIS11 = [...document.querySelectorAll("#m11 .his")], tag11 = document.querySelector("#m11 .tag11"), R11 = 1921 / 1330;
+  function modulo11(t) {
+    const W = innerWidth, H = innerHeight, movil = W < 760;
+    HIS11.forEach((n, i) => {
+      let w, x, y;
+      if (movil) {   // grande, dos medianas escalonadas, grande; el módulo se recorre
+        const Wc = document.documentElement.clientWidth, G = Wc * .58, M = Wc * .41, g = Wc * .06, gy = Wc * .08, y0 = Wc * .3;
+        w = i === 0 || i === 3 ? G : M;
+        const yM = y0 + G * R11 + gy;
+        x = i === 0 ? Wc * .52 - G / 2 : i === 3 ? Wc * .46 - G / 2 : i === 1 ? Wc / 2 - g / 2 - M : Wc / 2 + g / 2;
+        y = i === 0 ? y0 : i === 1 ? yM : i === 2 ? yM + Wc * .16 : yM + Wc * .16 + M * R11 + gy;
+        const esc11 = n.closest(".escenario");
+        if (i === 3) esc11.style.height = y + G * R11 + Wc * .18 + "px";
+        const e = suave(Math.min(1, Math.max(0, (innerHeight * .96 - (esc11.getBoundingClientRect().top + y)) / (innerHeight * .32))));
+        n.style.width = w + "px";
+        n.style.transform = `translate(${x + (1 - e) * (W - x + w * .2)}px, ${y}px) rotate(${INCL * (1 - e)}deg)`;
+        return;
+      }
+      else { w = Math.min(W * .205, H * .62 / R11); const paso = (W * .84 - w) / 3; x = W * .08 + i * paso; y = (H - w * R11) / 2 + H * .04; }
+      const a = movil ? .08 + i * .1 : .03 + i * .12, e = suave(tramo(movil ? entrada($("m11")) : t, a, a + (movil ? .2 : .36)));
+      n.style.width = w + "px";
+      n.style.transform = `translate(${x + (1 - e) * (W - x + w * .2)}px, ${y}px) rotate(${INCL * (1 - e)}deg)`;
+    });
+    tag11.style.opacity = movil ? suave(tramo(entrada($("m11")), .02, .1)) : suave(tramo(t, .02, .2));
+    if (!movil) HIS11[0].closest(".escenario").style.height = "";
+  }
+
+
+  /* ——— módulo 12: se escribe al llegar al final ——— */
+  const gr = document.querySelector("#m12 .gracias"), cursor12 = document.createElement("span"); cursor12.className = "cursor";
+  let t12 = null;
+  function modulo12() {
+    const r = $("m12").getBoundingClientRect(), vis = r.top < innerHeight - 60;
+    if (vis && t12 === null) t12 = performance.now(); if (r.top > innerHeight) t12 = null;
+    const txt = innerWidth < 760 ? gr.dataset.tm : gr.dataset.t;
+    const n = t12 === null ? 0 : Math.round(Math.min(1, (performance.now() - t12) / 1600) * txt.length);
+    if (gr.firstChild?.nodeType !== 3 || gr.firstChild.data !== txt.slice(0, n)) { gr.textContent = txt.slice(0, n); gr.appendChild(cursor12); }
+  }
+
+  function cuadro() { modulo1(Math.min(1.4, scrollY / innerHeight)); modulo2(Math.min(1, Math.max(0, (innerHeight - $("m2").getBoundingClientRect().top) / (innerHeight * .85)))); modulo3(progreso($("m3"))); modulo4(progreso($("m4"))); modulo5(progreso($("m5"))); modulo7(progreso($("m7"))); modulo8(progreso($("m8"))); modulo9(); modulo10(); modulo11(progreso($("m11"))); modulo12(); modulo6(); requestAnimationFrame(cuadro); }
+  requestAnimationFrame(cuadro);
+})();
+</script>
+</body>
+</html>

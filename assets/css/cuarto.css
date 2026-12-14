@@ -1,0 +1,148 @@
+html, body { height: 100%; overflow: hidden; background: #c9d9cd; }
+
+/* ---------- fondo infinito: pared + zócalo + piso ---------- */
+.fondo { position: fixed; inset: 0; }
+.pared, .zocalo, .piso { position: absolute; left: 0; right: 0; background-repeat: repeat; }
+.pared {
+  top: 0; height: var(--horizonte, 55vh);
+  background-image: url("../img/room/pared.webp");
+  background-size: calc(1920px * var(--s, 1)) calc(590px * var(--s, 1));
+  background-position: var(--ox, 0) bottom;
+}
+.zocalo {
+  top: var(--horizonte, 55vh); height: calc(14px * var(--s, 1));
+  background-image: url("../img/room/zocalo.webp");
+  background-size: calc(1700px * var(--s, 1)) 100%;
+  background-repeat: repeat-x;
+}
+.piso {
+  top: calc(var(--horizonte, 55vh) + 14px * var(--s, 1)); bottom: 0;
+  background-image: url("../img/room/piso.webp");
+  background-size: calc(1920px * var(--s, 1)) calc(476px * var(--s, 1));
+  background-position: var(--ox, 0) top;
+}
+
+/* ---------- escena escalada ---------- */
+.escena { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.obj {
+  position: absolute; display: block; pointer-events: none;
+  transition: transform .35s cubic-bezier(.3,1.6,.5,1), filter .35s;
+  filter: drop-shadow(0 4px 3px rgba(40,30,20,.18));
+}
+.obj img { width: 100%; height: 100%; user-select: none; -webkit-user-drag: none; }
+.obj.activo, .obj:focus-visible {
+  transform: translateY(-8px) rotate(var(--giro, -1.5deg)) scale(1.03);
+  filter: drop-shadow(0 16px 12px rgba(40,30,20,.28));
+  outline: none;
+}
+.obj.estatico { filter: drop-shadow(0 4px 3px rgba(40,30,20,.18)); }
+.escena.puntero { cursor: pointer; }
+
+/* marco de la galería: foto + marco juntos */
+.obj .foto-marco { position: absolute; }
+.rotador { overflow: hidden; background: #222; }
+.rotador img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity 1.4s ease; }
+.rotador img.oculta { opacity: 0; }
+
+/* etiqueta que aparece al pasar el mouse */
+.etiqueta {
+  position: fixed; z-index: 60; pointer-events: none;
+  font-family: var(--maquina); font-size: 17px; letter-spacing: .04em;
+  background: #fbf8f0; color: #1b1b1b; padding: 4px 14px 2px;
+  box-shadow: 0 3px 6px rgba(0,0,0,.18);
+  transform: translate(-50%, -100%) rotate(-3deg) scale(.6);
+  opacity: 0; transition: opacity .2s, transform .25s cubic-bezier(.3,1.6,.5,1);
+  white-space: nowrap;
+}
+.etiqueta::before { /* cinta */
+  content: ""; position: absolute; left: 50%; top: -9px; width: 46px; height: 16px;
+  transform: translateX(-50%) rotate(4deg); background: rgba(235,225,190,.75);
+}
+.etiqueta.visible { opacity: 1; transform: translate(-50%, -100%) rotate(-3deg) scale(1); }
+
+/* ---------- gata ---------- */
+.gata { position: absolute; pointer-events: none; will-change: transform; }
+.gata.dormida { animation: respirar 3.2s ease-in-out infinite; transform-origin: 50% 100%; }
+@keyframes respirar { 50% { transform: scaleY(1.025) scaleX(.995); } }
+
+/* ---------- pista ---------- */
+.pista {
+  position: fixed; left: 50%; bottom: 18px; margin: 0; transform: translateX(-50%);
+  font-family: var(--maquina); font-size: 14px; color: #3b2a1a;
+  background: rgba(251,248,240,.9); padding: 6px 12px;
+  transition: opacity 1s; z-index: 6;
+}
+.pista.oculta { opacity: 0; }
+
+/* ---------- nota a máquina ---------- */
+.nota-velo {
+  position: fixed; inset: 0; z-index: 100; display: grid; place-items: center;
+  background: rgba(30,25,20,.35); padding: 20px;
+  animation: aparecer .25s ease;
+}
+.nota-velo[hidden] { display: none; }
+.nota {
+  position: relative; width: min(520px, 92vw); min-height: 220px;
+  padding: 44px 40px 40px; transform: rotate(-1.2deg);
+  box-shadow: 0 18px 40px rgba(0,0,0,.28);
+  animation: caer .45s cubic-bezier(.3,1.4,.5,1);
+}
+.nota::before { /* cinta */
+  content: ""; position: absolute; top: -14px; left: 50%; width: 110px; height: 28px;
+  transform: translateX(-50%) rotate(-3deg); background: rgba(230,220,180,.8);
+}
+.nota-texto {
+  margin: 0; font-family: var(--maquina); font-size: 21px; line-height: 1.55;
+  color: #222; white-space: pre-line; min-height: 3em;
+}
+.nota-texto .cursor { display: inline-block; width: .55em; height: 1.05em; background: #222;
+  vertical-align: -.15em; margin-left: 2px; animation: titilar 1s steps(1) infinite; }
+.nota-cerrar { position: absolute; top: 8px; right: 14px; font-size: 28px; line-height: 1; font-family: var(--mono); }
+@keyframes titilar { 50% { opacity: 0; } }
+@keyframes aparecer { from { opacity: 0; } }
+@keyframes caer { from { transform: translateY(-30px) rotate(4deg); opacity: 0; } }
+
+/* ---------- luz: día y noche ---------- */
+.luz-sol, .penumbra, .resplandor { position: fixed; inset: 0; pointer-events: none; transition: opacity 1.6s ease; }
+/* día: luz de ventana tibia que entra en diagonal */
+.luz-sol { z-index: 3; mix-blend-mode: soft-light; opacity: 1;
+  background:
+    linear-gradient(115deg, rgba(255,236,190,.0) 8%, rgba(255,236,190,.55) 22%, rgba(255,236,190,.0) 34%,
+                            rgba(255,236,190,.0) 40%, rgba(255,236,190,.4) 50%, rgba(255,236,190,.0) 60%),
+    radial-gradient(ellipse at 15% 0%, rgba(255,240,200,.5), transparent 60%); }
+/* noche: duotono. Todo pasa a azul monocromo y la lámpara proyecta un cono de luz cálida */
+:root { --azul-noche: var(--azul); --luz-noche: #ffc86e; }
+.escena, .fondo { transition: filter 1.2s ease; }
+.noche .escena, .noche .fondo { filter: grayscale(1) contrast(1.15) brightness(1.08); }
+.penumbra   { z-index: 4; mix-blend-mode: multiply; opacity: 0; background: var(--azul-noche); }
+.resplandor { z-index: 5; mix-blend-mode: multiply; opacity: 0; background: var(--luz-noche); }
+.noche .luz-sol { opacity: 0; }
+.noche .penumbra { opacity: 1; }
+.noche .resplandor { opacity: 1; }
+.noche body, html.noche { background: #1a1c34; }
+.noche .pista { background: rgba(40,36,50,.85); color: #f1e6d0; }
+
+/* etiqueta fija "on" mientras la lámpara está prendida */
+.etiqueta-on { z-index: 7; pointer-events: auto; cursor: pointer; font: inherit; font-family: var(--maquina); font-size: 17px; border: 0; }
+.etiqueta-on.visible:hover { transform: translate(-50%, -100%) rotate(2deg) scale(1.1); }
+.etiqueta-on:not(.visible) { pointer-events: none; }
+
+/* tinta invisible: se revela con la luz de la lámpara */
+.tinta-invisible {
+  position: fixed; z-index: 7; display: flex; flex-direction: column; gap: .35em;
+  font-family: var(--maquina); letter-spacing: .05em; transform: rotate(-2deg);
+  opacity: 0; filter: blur(6px); pointer-events: none;
+  transition: opacity 1.8s ease .6s, filter 1.8s ease .6s;
+}
+.tinta-invisible.visible { opacity: 1; filter: blur(0); pointer-events: auto; }
+.tinta-invisible a {
+  color: #c9f7ff; text-decoration: none; width: fit-content;
+  text-shadow: 0 0 6px rgba(140,240,255,.9), 0 0 18px rgba(120,220,255,.55);
+}
+.tinta-invisible a:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.tinta-invisible a:nth-child(2) { margin-left: 1.2em; }
+.tinta-invisible a:nth-child(3) { margin-left: .4em; }
+
+
+.tinta-invisible.centrada { align-items: center; transform: rotate(-1.5deg); }
+.tinta-invisible.centrada a:nth-child(n) { margin-left: 0; }

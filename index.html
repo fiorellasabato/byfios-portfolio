@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fiorella Sabato — Diseñadora gráfica</title>
+<meta name="description" content="Portfolio de Fiorella Sabato, diseñadora gráfica. Works, labs, fotografía y CV.">
+<link rel="icon" href="assets/img/room/lampara.webp">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/cuarto.css">
+</head>
+<body>
+<h1 class="sr-only">Fiorella Sabato — Diseñadora gráfica</h1>
+
+<div class="fondo" aria-hidden="true">
+  <div class="pared"></div>
+  <div class="zocalo"></div>
+  <div class="piso"></div>
+</div>
+
+<main class="escena" id="escena" aria-label="Estudio de trabajo. Hacé clic en los objetos.">
+  <!-- Los objetos se generan desde assets/js/cuarto.js -->
+</main>
+
+<div class="luz-sol" aria-hidden="true"></div>
+<div class="penumbra" aria-hidden="true"></div>
+<div class="resplandor" aria-hidden="true"></div>
+
+<p class="pista" id="pista">hacé clic en los objetos</p>
+
+<div class="nota-velo" id="nota" role="dialog" aria-modal="true" aria-label="Nota" hidden>
+  <div class="nota papel">
+    <button class="nota-cerrar" aria-label="Cerrar nota">×</button>
+    <p class="nota-texto" id="nota-texto"></p>
+  </div>
+</div>
+
+<script src="assets/js/contenido.js"></script>
+<script src="assets/js/cuarto.js"></script>
+</body>
+</html>

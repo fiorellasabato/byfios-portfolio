@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CV — Fiorella Sabato</title>
+<link rel="icon" href="assets/img/room/maquina.webp">
+<link rel="stylesheet" href="assets/css/base.css">
+<style>
+  /* la hoja sale de la máquina: la máquina queda fija abajo y el papel sube al scrollear */
+  :root {
+    --firma: clamp(110px, 13vw, 210px);
+    --hoja: min(640px, 90vw);
+    --M: calc(var(--hoja) / .633);        /* ancho de la máquina: el rodillo mide el 63,3% */
+    --V: calc(var(--M) * .27);            /* alto visible de la máquina */
+    --entrada: calc(var(--M) * .125);     /* hasta dónde baja el papel: queda escondido detrás de la barra y el rodillo */
+    --barra: calc(var(--M) * .039);       /* borde superior de la barra que sujeta el papel */
+  }
+  /* fondo: la madera del escritorio, vista de cerca */
+  html { background: #3f7458; }
+  body { height: 100vh; overflow: hidden;
+    background:
+      radial-gradient(ellipse at 50% 35%, rgba(255,235,200,.18) 0%, rgba(0,0,0,0) 55%, rgba(30,15,5,.35) 100%),
+      url("assets/img/room/madera-escritorio-verde.webp") center top / 1600px auto repeat; }
+  /* el papel se desplaza dentro de esta franja, que termina justo en el rodillo */
+  .rollo { position: fixed; left: 0; right: 0; top: 0; bottom: calc(var(--V) - var(--entrada)); z-index: 4;
+    overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; }
+  .carta {
+    position: relative; width: var(--hoja); margin: 70px auto 0; color: var(--azul); min-height: calc(100% - 70px);
+    padding: 30px clamp(18px, 4.5vw, 46px) calc(120px + var(--M) * .055); z-index: 1;
+    background-color: var(--papel);
+    box-shadow: 0 18px 40px rgba(30,15,5,.35), 0 1px 3px rgba(30,15,5,.25), 6px 10px 22px -6px rgba(20,10,0,.28);
+    border-radius: 2px 2px 0 0;
+    animation: entra .9s cubic-bezier(.2,.8,.2,1) both;
+  }
+  .membrete { display: flex; justify-content: space-between; gap: 12px; font-family: var(--mono); font-size: 12.5px; letter-spacing: .02em;
+    padding-bottom: 7px; border-bottom: 1.5px solid currentColor; color: #2a2723; }
+  .maquina-frente { position: fixed; left: 50%; bottom: calc(var(--V) - var(--M) * .7986); width: var(--M); z-index: 3; pointer-events: none;
+    transform: translateX(-53.25%); filter: drop-shadow(0 -2px 5px rgba(20,10,0,.28)) drop-shadow(0 -14px 30px rgba(20,10,0,.22)); animation: sube .9s cubic-bezier(.2,.8,.2,1) both; }
+  .maquina-frente img { width: 100%; height: auto; display: block; }
+  /* la barra y el rodillo van por delante del papel: así la hoja entra en la máquina */
+  .maquina-riel { z-index: 6; filter: none; }
+  .maquina-riel img { clip-path: inset(4.9% 0 83.7% 0); }
+  /* sombrita de la barra sobre la hoja, justo donde entra */
+  .sombra-riel { position: fixed; left: 50%; width: var(--hoja); transform: translateX(-50%); z-index: 5; pointer-events: none;
+    bottom: calc(var(--V) - var(--barra) - 2px); height: 26px;
+    background: linear-gradient(to top, rgba(30,20,10,.32), rgba(30,20,10,.1) 45%, rgba(30,20,10,0));
+    animation: entra .9s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes entra { from { transform: translateY(60px) scale(.94); opacity: 0; } }
+  @keyframes sube { from { transform: translate(-53.25%, 40%); } }
+  .saliendo .carta { transition: transform .55s ease-in, opacity .55s; transform: translateY(80px) scale(.9); opacity: 0; }
+  .saliendo .maquina-frente { transition: transform .55s ease-in; transform: translate(-53.25%, 100%); }
+  .saliendo .sombra-riel { opacity: 0; transition: opacity .3s; }
+  .volver { color: var(--azul); border-color: var(--azul); background: rgba(255,255,255,.92); }
+
+  /* tipeo: cada bloque aparece como si lo escribiera la máquina */
+  .tipear { clip-path: inset(0 100% 0 0); }
+  .tipear.escrito { clip-path: inset(0 0 0 0); transition: clip-path .9s steps(28, end); }
+  .centro { text-align: center; margin-top: 38px; }
+  .tachado { font-family: var(--maquina); font-size: 13px; position: relative; display: inline-block; letter-spacing: .06em; }
+  .tachado::after { content: ""; position: absolute; left: -4px; right: -4px; top: 30%; height: 8px;
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 8' preserveAspectRatio='none'><path d='M1 5 L 30 3 L 12 6 L 60 2 L 40 6 L 99 3' fill='none' stroke='%232c3fc4' stroke-width='1.4'/></svg>") no-repeat center / 100% 100%; }
+  .saludo { font-family: var(--maquina); font-size: clamp(15px, 1.8vw, 20px); letter-spacing: .1em; text-transform: uppercase; margin: 4px 0 0; }
+  .quien { font-family: var(--maquina); font-size: clamp(13px, 1.4vw, 16px); letter-spacing: .1em; text-transform: uppercase; display: inline-block; position: relative; margin-left: 30%; }
+  .quien::after { content: ""; position: absolute; left: -6px; right: -10px; bottom: -6px; height: 8px;
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 8' preserveAspectRatio='none'><path d='M1 3 C 30 6, 60 1, 99 5 M 4 6 C 40 4, 70 7, 96 6' fill='none' stroke='%232c3fc4' stroke-width='1.2'/></svg>") no-repeat center / 100% 100%; }
+
+  .collage { position: relative; width: 100%; aspect-ratio: 640 / 520; margin: 22px auto 10px; }
+  .polaroid { position: absolute; background: #fff; padding: 5px 5px 16px; box-shadow: 0 2px 5px rgba(0,0,0,.18); transition: transform .3s; }
+  .polaroid:hover { transform: rotate(0) scale(1.08) !important; z-index: 9; }
+  .polaroid .f { width: 100%; height: 100%; background: linear-gradient(160deg, #9fb0dd, #3a55a8); }
+  .polaroid .tinta { position: relative; width: 100%; height: 100%; overflow: hidden; }
+  .polaroid img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.08); display: block; }
+  .polaroid .tinta::after { content: ""; position: absolute; inset: 0; background: var(--azul); mix-blend-mode: screen; }
+  .collage svg { position: absolute; overflow: visible; }
+  .fios-collage { position: absolute; left: 39%; top: 60%; width: 19%; z-index: 6; transform: rotate(3deg);
+    filter: drop-shadow(0 3px 5px rgba(0,0,0,.2)); transition: transform .3s cubic-bezier(.3,1.6,.5,1); }
+  .fios-collage img { width: 100%; height: auto; display: block; }
+  .fios-collage:hover { transform: rotate(-2deg) scale(1.06); }
+  .sello text { font-family: var(--maquina); font-size: 8.6px; letter-spacing: .6px; fill: var(--azul); }
+
+  .donde { font-family: var(--maquina); text-transform: uppercase; letter-spacing: .1em; margin-top: 20px; }
+  .donde small { display: inline-block; font-size: 11px; border-bottom: 1.5px solid; margin-bottom: 6px; }
+  .donde p { margin: 0; font-size: clamp(16px, 2vw, 22px); }
+
+  .cv { display: flex; flex-direction: column; gap: 40px; margin: 54px auto 0; font-family: var(--maquina); }
+  .cv h2 { font-weight: 400; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; margin: 0 0 16px; display: inline-block; border-bottom: 1.5px solid; }
+  .cv ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px; }
+  .cv li { font-size: 15px; line-height: 1.35; }
+  .cv li small { display: block; font-family: var(--mono); font-size: 12px; opacity: .8; margin-top: 2px; }
+  .resumen { margin: 44px auto 0; text-align: left; font-family: var(--mono); font-size: 15px; line-height: 1.6; color: #2c3fc4; }
+  .cv .sep { margin-top: 30px; }
+  .cv li ul.puntos { gap: 6px; margin-top: 10px; padding-left: 14px; list-style: none; }
+  .cv li ul.puntos li { font-family: var(--mono); font-size: 13px; line-height: 1.45; color: #2c3fc4; position: relative; }
+  .cv li ul.puntos li::before { content: "—"; position: absolute; left: -16px; }
+  .cv li ul.puntos li.sub { font-family: var(--serif); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--azul); margin-top: 10px; }
+  .cv li ul.puntos li.sub::before { content: none; }
+  .cv .ig { display: inline-block; margin-top: 6px; font-family: var(--mono); font-size: 12.5px; text-decoration: none; border-bottom: 1px dashed; }
+  .cv .ig:hover { border-bottom-style: solid; }
+  .contacto { font-family: var(--mono); font-size: 14px; margin: 0; line-height: 2; }
+  .contacto a { text-decoration: none; border-bottom: 1px solid; }
+  .cv li p { margin: 4px 0 0; font-family: var(--mono); font-size: 13px; line-height: 1.45; color: #2c3fc4; }
+  .herr { display: flex; flex-wrap: wrap; gap: 8px; }
+  .herr span { border: 1px solid; padding: 3px 8px; font-size: 13px; }
+  .descargar { display: inline-block; margin-top: 28px; text-decoration: none; font-family: var(--maquina); font-size: 14px; letter-spacing: .08em; text-transform: uppercase;
+    border: 1.5px solid; padding: 10px 16px; transform: rotate(-2deg); transition: transform .25s; }
+  .descargar:hover { transform: rotate(1deg) scale(1.04); background: var(--azul); color: #f8f7f3; }
+  .pie-firma { text-align: center; font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; margin-top: 70px; color: #2a2723; opacity: .7; }
+
+  @media (max-width: 760px) {
+    .carta { margin-top: 64px; }
+    .quien { margin-left: 0; }
+    .cv { gap: 34px; }
+  }
+</style>
+</head>
+<body>
+<div class="rollo" id="rollo">
+<div class="barra"><a class="volver" href="index.html"><svg class="flecha" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10H3M9 4l-6 6 6 6"/></svg> volver al estudio</a></div>
+<div class="carta">
+
+  <section class="centro">
+    <span class="tachado">hola, soy fio</span>
+    <p class="saludo" id="saludo"></p>
+    <div class="collage" id="collage" aria-hidden="true"></div>
+    <span class="quien">Fiorella Sabato, diseñadora gráfica</span>
+    <div class="donde"><small>ubicación:</small><p id="ubicacion"></p></div>
+  </section>
+
+  <p class="resumen" id="resumen"></p>
+  <section class="cv">
+    <div><h2>Experiencia</h2><ul id="exp"></ul></div>
+    <div><h2>Formación</h2><ul id="form"></ul>
+      <h2 class="sep">Idiomas</h2><ul id="idiomas"></ul></div>
+    <div><h2>Habilidades</h2><div class="herr" id="hab"></div>
+      <h2 class="sep">Herramientas</h2><div class="herr" id="herr"></div>
+      <h2 class="sep">Contacto</h2><p class="contacto"><a id="mail"></a><br><a id="cel" target="_blank" rel="noopener"></a><br><a id="lin" target="_blank" rel="noopener">linkedin.com/in/fiorella-sabato</a></p>
+      <a class="descargar" id="pdf" download>descargar cv (pdf) ↓</a></div>
+  </section>
+
+</div>
+</div>
+<div class="maquina-frente" aria-hidden="true"><img src="assets/img/room/maquina-frente.webp" alt=""></div>
+<div class="sombra-riel" aria-hidden="true"></div>
+<div class="maquina-frente maquina-riel" aria-hidden="true"><img src="assets/img/room/maquina-frente.webp" alt=""></div>
+
+<script src="assets/js/contenido.js"></script>
+<script>
+  const S = window.SITIO, cv = S.cv;
+  const $ = id => document.getElementById(id);
+  $("saludo").textContent = cv.saludo;
+  $("ubicacion").textContent = cv.ubicacion;
+  $("pdf").href = cv.pdf;
+  $("resumen").textContent = cv.resumen;
+  $("mail").textContent = cv.email; $("mail").href = "mailto:" + cv.email;
+  const cel = (S.contacto || {}).celular || "";
+  if (cel) { $("cel").textContent = cel; $("cel").href = "https://wa.me/" + cel.replace(/\D/g, ""); } else $("cel").remove();
+  $("lin").href = S.links.linkedin;
+
+  const li = (titulo, sub, det) => {
+    const l = document.createElement("li"); l.textContent = titulo;
+    if (sub) { const s = document.createElement("small"); s.textContent = sub; l.appendChild(s); }
+    if (det) { const p = document.createElement("p"); p.textContent = det; l.appendChild(p); }
+    return l;
+  };
+  cv.experiencia.forEach(e => {
+    const l = li(e.rol, [e.lugar, e.periodo].filter(Boolean).join(" · "), e.detalle);
+    if (e.puntos && e.puntos.length) {
+      const ul = document.createElement("ul"); ul.className = "puntos";
+      e.puntos.forEach(t => { const x = document.createElement("li");
+        if (t.startsWith("# ")) { x.className = "sub"; x.textContent = t.slice(2); } else x.textContent = t;
+        ul.appendChild(x); });
+      l.appendChild(ul);
+    }
+    (e.enlaces || []).forEach(en => {
+      const a = document.createElement("a"); a.className = "ig"; a.href = en.url; a.target = "_blank"; a.rel = "noopener";
+      a.textContent = "ver " + en.texto + " en Instagram ↗"; l.appendChild(a); l.appendChild(document.createElement("br"));
+    });
+    $("exp").appendChild(l);
+  });
+  cv.idiomas.forEach(t => $("idiomas").appendChild(li(t)));
+  cv.habilidades.forEach(h => { const x = document.createElement("span"); x.textContent = h; $("hab").appendChild(x); });
+  cv.formacion.forEach(f => $("form").appendChild(li(f.titulo, [f.lugar, f.periodo].filter(Boolean).join(" · "))));
+  cv.herramientas.forEach(h => { const s = document.createElement("span"); s.textContent = h; $("herr").appendChild(s); });
+
+  /* ---- collage ---- */
+  const col = $("collage");
+  const fios = document.createElement("a");
+  fios.className = "fios-collage"; fios.href = S.links.linkedin; fios.target = "_blank"; fios.rel = "noopener";
+  fios.setAttribute("aria-label", "LinkedIn de Fiorella Sabato");
+  fios.innerHTML = '<img src="assets/img/room/marco-fios.webp" alt="">';
+  col.appendChild(fios);
+  const POL = [ // x, y, ancho, alto, giro, capa  (en % del collage) — la primera es la central
+    [33, 4, 34, 52, -1.5, 5], [9, 2, 19, 38, -6, 2], [72, 0, 18, 37, 5, 2], [13, 46, 18, 37, 4, 3], [63, 52, 27, 28, -4, 4]
+  ];
+  POL.forEach(([x, y, w, h, r, z], i) => {
+    const p = document.createElement("div"); p.className = "polaroid";
+    Object.assign(p.style, { left: x + "%", top: y + "%", width: w + "%", height: h + "%", transform: `rotate(${r}deg)`, zIndex: z });
+    const src = (cv.fotos || [])[i];
+    if (src) { const t = document.createElement("div"); t.className = "tinta"; const im = new Image(); im.src = src; im.alt = ""; t.appendChild(im); p.appendChild(t); }
+    else { const f = document.createElement("div"); f.className = "f"; p.appendChild(f); }
+    col.appendChild(p);
+  });
+  const sello = (texto, x, y, r, giro) => `
+    <svg class="sello" style="left:${x}%;top:${y}%;width:${(r * 2 / 5.6).toFixed(1)}%;height:auto;transform:rotate(${giro}deg)" viewBox="0 0 ${r * 2} ${r * 2}">
+      <defs><path id="c${x}" d="M ${r},${r} m -${r - 12},0 a ${r - 12},${r - 12} 0 1,1 ${2 * (r - 12)},0 a ${r - 12},${r - 12} 0 1,1 -${2 * (r - 12)},0"/></defs>
+      <circle cx="${r}" cy="${r}" r="${r - 2}" fill="none" stroke="#2c3fc4" stroke-width="1.6" opacity=".85"/>
+      <circle cx="${r}" cy="${r}" r="${r - 22}" fill="none" stroke="#2c3fc4" stroke-width="1" opacity=".7"/>
+      <text><textPath href="#c${x}">${texto}</textPath></text>
+    </svg>`;
+  col.insertAdjacentHTML("beforeend",
+    sello("FADU · UBA · DISEÑO GRÁFICO · 2017 — 2022 · ", 0, 78, 58, -12) +
+    sello("TUNE · DISEÑO &amp; VIDEO · DESDE 2022 · ", 81, 30, 50, 14) +
+    // clip
+    `<svg style="left:44%;top:-2%;width:22px;height:58px;transform:rotate(12deg)" viewBox="0 0 22 58"><path d="M7 14 V44 a5 5 0 0 0 10 0 V8 a8 8 0 0 0 -16 0 V46 a10 10 0 0 0 20 0 V16" fill="none" stroke="#2c3fc4" stroke-width="1.8" stroke-linecap="round"/></svg>` +
+    // estrellas y flor
+    `<svg style="left:84%;top:10%;width:34px;height:34px" viewBox="0 0 34 34"><path d="M17 2 L19 15 L32 17 L19 19 L17 32 L15 19 L2 17 L15 15 Z" fill="none" stroke="#2c3fc4" stroke-width="1.4"/></svg>` +
+    `<svg style="left:12%;top:76%;width:22px;height:22px" viewBox="0 0 34 34"><path d="M17 2 L19 15 L32 17 L19 19 L17 32 L15 19 L2 17 L15 15 Z" fill="none" stroke="#2c3fc4" stroke-width="1.6"/></svg>` +
+    `<svg style="left:68%;top:2%;width:46px;height:46px" viewBox="0 0 46 46"><g fill="none" stroke="#2c3fc4" stroke-width="1.3"><circle cx="23" cy="23" r="4"/><ellipse cx="23" cy="11" rx="5" ry="8"/><ellipse cx="23" cy="35" rx="5" ry="8"/><ellipse cx="11" cy="23" rx="8" ry="5"/><ellipse cx="35" cy="23" rx="8" ry="5"/></g></svg>` +
+    // flecha a mano
+    `<svg style="left:2%;top:58%;width:90px;height:50px" viewBox="0 0 90 50"><path d="M4 8 C 20 40, 50 46, 82 30 M 70 26 L 83 30 L 74 40" fill="none" stroke="#2c3fc4" stroke-width="1.5" stroke-linecap="round"/></svg>`
+  );
+
+  /* bloques que se "escriben" al aparecer */
+  const reducido = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const bloques = document.querySelectorAll(".resumen, .cv h2, .cv > div > ul > li, .cv li ul.puntos li, .herr, .contacto, .idiomas li, .donde, .quien, .saludo, .tachado");
+  if (!reducido && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add("escrito"); io.unobserve(e.target); }
+    }), { rootMargin: "0px 0px -8% 0px" });
+    bloques.forEach(b => { b.classList.add("tipear"); io.observe(b); });
+  }
+
+  const rollo = document.getElementById("rollo");
+  document.querySelectorAll(".maquina-frente").forEach(m => m.style.pointerEvents = "none");
+  addEventListener("wheel", e => { if (!rollo.contains(e.target)) rollo.scrollBy(0, e.deltaY); }, { passive: true });
+  addEventListener("keydown", e => {
+    const paso = { ArrowDown: 60, ArrowUp: -60, PageDown: rollo.clientHeight * .9, PageUp: -rollo.clientHeight * .9, " ": rollo.clientHeight * .9 }[e.key];
+    if (paso && document.activeElement === document.body) { e.preventDefault(); rollo.scrollBy({ top: paso, behavior: "smooth" }); }
+  });
+
+</script>
+</body>
+</html>

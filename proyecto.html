@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proyecto — Fiorella Sabato</title>
+<link rel="icon" href="assets/img/room/cuaderno.webp">
+<link rel="stylesheet" href="assets/css/base.css">
+<style>
+  body { background: var(--papel); color: #1a1714; }
+  .volver { background: rgba(255,255,255,.92); border-color: #1a1714; color: #1a1714; font-family: var(--serif); font-size: 13px; }
+  .hoja { max-width: 1180px; margin: 0 auto; padding: calc(var(--firma) * 1.18 + 70px) clamp(18px, 4vw, 48px) 80px; }
+  .detalle { font-family: var(--serif); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; opacity: .7; margin: 0 0 10px; }
+  h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(44px, 8vw, 128px); letter-spacing: -.035em; line-height: 1; margin: 0 0 40px; }
+  .portada { width: 100%; max-height: 80vh; object-fit: cover; display: block; background: #f1f1f1; }
+  .texto { max-width: 62ch; margin: 44px 0; font-family: var(--serif); font-size: 18px; line-height: 1.7; }
+  .texto p { margin: 0 0 1em; }
+  .texto .pendiente { font-style: italic; opacity: .55; }
+  .imgs { display: flex; flex-direction: column; gap: 22px; }
+  .imgs img { width: 100%; height: auto; display: block; }
+  nav.pie { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-top: 60px; padding-top: 22px; border-top: 1px solid #1a171422;
+    font-family: var(--serif); font-size: 15px; }
+  nav.pie a { text-decoration: none; }
+  nav.pie a:hover { font-style: italic; }
+</style>
+</head>
+<body>
+<div class="barra"><a class="volver" href="index.html"><svg class="flecha" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10H3M9 4l-6 6 6 6"/></svg> volver al estudio</a><a class="firma" href="https://www.linkedin.com/in/fiorella-sabato/" target="_blank" rel="noopener" aria-label="LinkedIn de Fiorella Sabato"><img src="assets/img/room/marco-fios.webp" alt=""></a></div>
+<main class="hoja" id="hoja"></main>
+<script src="assets/js/contenido.js"></script>
+<script>
+  const S = window.SITIO, hoja = document.getElementById("hoja");
+  const esc = t => { const d = document.createElement("div"); d.textContent = t; return d.innerHTML; };
+  function mostrar() {
+    const slug = decodeURIComponent(location.hash.slice(1));
+    let i = S.works.findIndex(w => w.slug === slug); if (i < 0) i = 0;
+    const w = S.works[i];
+    const prev = S.works[(i - 1 + S.works.length) % S.works.length], next = S.works[(i + 1) % S.works.length];
+    document.title = `${w.titulo} — Fiorella Sabato`;
+    const texto = (w.texto && w.texto.length) ? w.texto.map(p => `<p>${esc(p)}</p>`).join("")
+      : (w.url ? `<p class="pendiente">Proyecto en desarrollo. Mientras tanto, podés verlo completo en Behance.</p>` : `<p class="pendiente">Proyecto en desarrollo.</p>`);
+    hoja.innerHTML = `
+      <p class="detalle">${esc(w.detalle)}</p>
+      <h1>${esc(w.titulo)}</h1>
+      <img class="portada" src="${esc(w.portada.replace("/projects/404/", "/projects/808/"))}" alt="${esc(w.titulo)}">
+      <div class="texto">${texto}</div>
+      <div class="imgs">${(w.imagenes || []).map(src => `<img src="${esc(src)}" alt="${esc(w.titulo)}" loading="lazy">`).join("")}</div>
+      <nav class="pie">
+        <a href="proyecto.html#${esc(prev.slug)}"><svg class="flecha" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10H3M9 4l-6 6 6 6"/></svg> ${esc(prev.titulo)}</a>
+        <a href="works.html">todos los proyectos</a>
+        ${w.url ? `<a href="${esc(w.url)}" target="_blank" rel="noopener">ver en Behance ↗</a>` : ""}
+        <a href="proyecto.html#${esc(next.slug)}">${esc(next.titulo)} <svg class="flecha" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h14M11 4l6 6-6 6"/></svg></a>
+      </nav>`;
+    scrollTo(0, 0);
+  }
+  addEventListener("hashchange", mostrar);
+  mostrar();
+</script>
+</body>
+</html>

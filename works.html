@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proyectos — Fiorella Sabato</title>
+<link rel="icon" href="assets/img/room/cuaderno.webp">
+<link rel="stylesheet" href="assets/css/base.css">
+<style>
+  /* mismo papel que la hoja del CV */
+  :root { --linea: color-mix(in srgb, var(--azul) 45%, transparent); --t: .32s; }
+  body { margin: 0; background: var(--papel); color: var(--azul); }
+  .volver { background: rgba(252,251,248,.95); border-color: var(--azul); color: var(--azul); }
+
+  /* el scroll vertical mueve la grilla de costado, de a una celda */
+  .recorrido { position: relative; }
+  .ventana { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+  .reticula { position: absolute; left: 0; top: var(--arriba); height: calc(var(--c) * var(--filas) + 1px); width: var(--ancho);
+    transition: transform var(--t) cubic-bezier(.3,.7,.3,1); will-change: transform;
+    background-image: linear-gradient(to right, var(--linea) 1px, transparent 1px), linear-gradient(to bottom, var(--linea) 1px, transparent 1px);
+    background-size: var(--c) var(--c); }
+
+  /* cada pieza ocupa celdas enteras y se mueve o crece de a una celda */
+  .pieza { position: absolute; transition: left var(--t) cubic-bezier(.3,.7,.3,1), top var(--t) cubic-bezier(.3,.7,.3,1),
+    width var(--t) cubic-bezier(.3,.7,.3,1), height var(--t) cubic-bezier(.3,.7,.3,1), opacity .8s; }
+
+  /* nombre del proyecto: tapa las líneas de la grilla, como en la referencia */
+  .nombre { background: var(--papel); overflow: hidden; display: flex; flex-direction: column; justify-content: center;
+    padding: 0 calc(var(--c) * .25); text-decoration: none; color: inherit; box-sizing: border-box; }
+  .nombre .tt { font-family: var(--serif); line-height: 1; letter-spacing: -.02em; text-transform: uppercase; }
+  .nombre .d { font-family: var(--mono); font-size: 11px; letter-spacing: .04em; margin-top: 8px; opacity: .6; line-height: 1.3; }
+  .nombre.der { align-items: flex-end; text-align: right; }
+  .nombre:hover .tt { font-style: italic; }
+
+  .portada { display: block; overflow: hidden; background: #ece8df; }
+  .portada img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .portada:focus-visible, .nombre:focus-visible { outline: 2px solid var(--azul); outline-offset: 3px; }
+
+  .fios-celda { display: grid; place-items: center; padding: calc(var(--c) * .1); background: var(--papel); box-sizing: border-box; }
+  .fios-celda img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 3px 5px rgba(0,0,0,.18)); transition: transform .3s; }
+  .fios-celda:hover img { transform: rotate(-2deg) scale(1.03); }
+  .rotulo { background: var(--papel); display: flex; flex-direction: column; justify-content: center; padding: 0 calc(var(--c) * .25); box-sizing: border-box; }
+  .rotulo .tt { font-family: var(--serif); font-size: calc(var(--c) * .8); line-height: .95; letter-spacing: -.03em; }
+  .rotulo .d { font-family: var(--mono); font-size: 11px; letter-spacing: .04em; margin-top: 10px; opacity: .6; }
+  .rotulo a { color: inherit; }
+
+  /* línea de puntos: un punto por proyecto, el actual más grande */
+  .puntos { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); width: min(820px, calc(100vw - 40px)); height: 24px;
+    display: flex; justify-content: space-between; align-items: center; z-index: 5; }
+  .puntos::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1.5px; background: var(--azul); transform: translateY(-50%); }
+  .punto { position: relative; width: 24px; height: 24px; display: grid; place-items: center; padding: 0; border: 0; background: none; cursor: pointer; }
+  .punto::after { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--papel); border: 1.5px solid var(--azul);
+    transition: width .3s, height .3s, background .3s; }
+  .punto.actual::after { width: 16px; height: 16px; background: var(--azul); }
+  .punto.actual { cursor: grab; }
+  .puntos.arrastrando, .puntos.arrastrando .punto { cursor: grabbing; }
+  .puntos.arrastrando .punto::after { transition: none; }
+  .puntos { touch-action: none; }
+  .punto:hover::after { background: var(--azul); }
+  .punto .tip { position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-family: var(--mono); font-size: 11px;
+    background: var(--papel); padding: 2px 6px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+  .punto:hover .tip, .punto:focus-visible .tip { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) { :root { --t: 0s; } }
+</style>
+</head>
+<body>
+<div class="barra"><a class="volver" href="index.html"><svg class="flecha" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10H3M9 4l-6 6 6 6"/></svg> volver al estudio</a></div>
+<h1 class="sr-only">Proyectos de Fiorella Sabato</h1>
+<div class="recorrido" id="recorrido">
+  <div class="ventana"><div class="reticula" id="reticula"></div></div>
+</div>
+<nav class="puntos" id="puntos" aria-label="Proyectos"></nav>
+
+<script src="assets/js/contenido.js"></script>
+<script>
+  const S = window.SITIO, W = S.works, ret = document.getElementById("reticula"), rec = document.getElementById("recorrido");
+  const grande = u => u.replace("/projects/404/", "/projects/808/");
+  const esc = t => { const d = document.createElement("div"); d.textContent = t ?? ""; return d.innerHTML; };
+
+  /* Medidas en celdas */
+  const CHICA = [6, 4], CRECE = 3;          // la portada pasa de 6×4 a 9×7, de a una celda
+  const NOM_H = 2, SEP = 2;                 // alto del nombre · columnas libres entre proyectos
+  const APERTURA = 9;                       // columnas del bloque inicial (by fioS + Works)
+  const PX_PASO = 100;                      // píxeles de scroll por paso (≈ un movimiento de la rueda)
+
+  let c, filas, frente = 2, el = {}, tAnterior = -1;
+
+  function crear() {
+    ret.innerHTML = "";
+    const f = document.createElement("a"); f.className = "pieza fios-celda"; f.href = S.links.linkedin; f.target = "_blank"; f.rel = "noopener";
+    f.setAttribute("aria-label", "LinkedIn de Fiorella Sabato"); f.innerHTML = '<img src="assets/img/room/marco-fios.webp" alt="">';
+    const r = document.createElement("div"); r.className = "pieza rotulo";
+    r.innerHTML = `<span class="tt">Proyectos</span><span class="d">${W.length} proyectos</span>`;
+    const b = document.createElement("div"); b.className = "pieza rotulo";
+    b.innerHTML = `<span class="d" style="opacity:1;margin:0">Más en <a href="${esc(S.links.behance)}" target="_blank" rel="noopener">behance.net/fiorellasabato ↗</a></span>`;
+    ret.append(f, r, b);
+    el = { fios: f, rotulo: r, behance: b, proy: [] };
+    W.forEach((p, i) => {
+      const a = document.createElement("a"); a.className = "pieza portada"; a.href = (p.pagina || "proyecto.html#" + p.slug);
+      a.setAttribute("aria-label", `${p.titulo}, ${p.detalle}`);
+      a.innerHTML = `<img alt="" loading="${i < 3 ? "eager" : "lazy"}">`;
+      const im = a.querySelector("img"); im.src = grande(p.portada);
+      im.onerror = () => { if (im.src.includes("/808/")) im.src = p.portada; };
+      const n = document.createElement("a"); n.className = "pieza nombre" + (i % 2 ? " der" : ""); n.href = (p.pagina || "proyecto.html#" + p.slug);
+      n.innerHTML = `<span class="tt">${esc(p.titulo)}</span><span class="d">${String(i + 1).padStart(2, "0")} — ${esc(p.detalle)}</span>`;
+      ret.append(a, n);
+      el.proy.push({ portada: a, nombre: n });
+    });
+  }
+
+  const ubicar = (node, x, y, w, h, tapa) => {
+    const o = tapa ? 1 : 0;                       // las piezas de texto tapan las líneas
+    Object.assign(node.style, { left: x * c + o + "px", top: y * c + o + "px", width: w * c - o + "px", height: h * c - o + "px" });
+  };
+
+  /* Recorrido paso a paso: cada paso de scroll es un cambio de UNA celda.
+     1) la grilla avanza de a una celda hasta que el proyecto llega al frente;
+     2) la portada crece de a una celda (6×4 → 7×5 → 8×6 → 9×7) mientras la anterior se achica;
+     3) recién ahí la grilla sigue hacia el siguiente.                                         */
+  let pasos = [], inicios = [];
+  const xs = ks => { const r = []; let x = APERTURA; ks.forEach((k, i) => { r.push(x); x += CHICA[0] + k + SEP; }); return { r, fin: x }; };
+  function armarRecorrido() {
+    pasos = [];
+    const ks = W.map(() => 0); let t = 0, fk = CRECE;           // fk: cuánto más grande arranca el cuadro by fioS
+    const guardar = () => pasos.push({ t, ks: ks.slice(), fk, n: pasos.length });
+    inicios = [];
+    guardar();
+    W.forEach((_, i) => {
+      if (i > 0) while (xs(ks).r[i] - t > frente) { t++; guardar(); }   // el primero crece desde el primer paso
+      inicios.push(pasos.length);
+      for (let g = 0; g < CRECE; g++) { ks[i]++; if (i > 0 && ks[i - 1] > 0) ks[i - 1]--; if (i === 0) fk--; guardar(); }
+    });
+    const visibles = Math.floor(innerWidth / c);
+    while (xs(ks).fin + 9 - t > visibles) { t++; guardar(); }
+    // celular: corrimiento en px para que cada portada, ya agrandada, quede centrada en la pantalla
+    centrar = W.map((_, i) => { const e = pasos[Math.min(pasos.length - 1, inicios[i] + CRECE - 1)];
+      const d = xs(e.ks).r[i] + (CHICA[0] + CRECE) / 2 - e.t; return innerWidth / 2 - d * c; });
+  }
+  let centrar = [];
+  function corrimiento(n) {
+    if (innerWidth >= 760 || !centrar.length) return 0;
+    let i = -1; inicios.forEach((p, j) => { if (n >= p) i = j; });
+    if (i < 0) return 0;
+    const desde = i ? centrar[i - 1] : 0, f = Math.min(1, (n - inicios[i] + 1) / CRECE);
+    return desde + (centrar[i] - desde) * f;
+  }
+
+  function pintar(estado) {
+    const { t, ks, fk } = estado, [w0, h0] = CHICA;
+    ubicar(el.fios, 1, 1, 3 + fk, 4 + fk, true);                 // arranca en 6×7 y se achica hasta 3×4
+    ubicar(el.rotulo, 1, filas - 4, 6, 3, true);
+    let x = APERTURA;
+    W.forEach((p, i) => {
+      const k = ks[i], w = w0 + k, h = h0 + k, arriba = i % 2 === 0;
+      const nw = Math.max(5, w - 1);
+      let py, ny;
+      if (arriba) { py = 1; ny = py + h + 1; }                        // crece hacia abajo y el nombre baja
+      else { py = filas - 1 - h; ny = py - 1 - NOM_H; }             // crece hacia arriba y el nombre sube
+      ubicar(el.proy[i].portada, x, py, w, h);
+      ubicar(el.proy[i].nombre, arriba ? x + 1 : x + w - nw - 1, ny, nw, NOM_H, true);
+      x += w + SEP;
+    });
+    ubicar(el.behance, x + 1, filas - 3, 6, 2, true);
+    ret.style.setProperty("--ancho", (x + 9) * c + "px");
+    ret.style.transform = `translateX(${-t * c + corrimiento(estado.n)}px)`;
+  }
+
+  function ajustarNombres() {
+    el.proy.forEach(({ nombre }) => {
+      const tt = nombre.querySelector(".tt"); let f = c * .56; tt.style.fontSize = f + "px";
+      while ((nombre.scrollHeight > nombre.clientHeight + 1 || tt.scrollWidth > tt.clientWidth + 1) && f > 11) { f -= 1; tt.style.fontSize = f + "px"; }
+    });
+  }
+
+  function medir() {
+    const movil = innerWidth < 760;
+    c = movil ? 34 : 50;
+    const arriba = movil ? 70 : 80;
+    filas = Math.max(13, Math.floor((innerHeight - arriba - 46) / c));
+    ret.style.setProperty("--c", c + "px"); ret.style.setProperty("--filas", filas); ret.style.setProperty("--arriba", arriba + "px");
+    // largo del recorrido: todos los proyectos, más el margen final, en celdas de scroll
+    frente = movil ? 1 : Math.max(2, Math.floor(innerWidth / c * .28));
+    armarRecorrido();
+    rec.style.height = ((pasos.length - 1) * PX_PASO + innerHeight) + "px";
+    tAnterior = -1; mover();
+    ajustarNombres();
+  }
+
+  function mover() {
+    const n = Math.min(pasos.length - 1, Math.max(0, Math.round(scrollY / PX_PASO)));   // un paso = una celda
+    if (n === tAnterior) return;
+    tAnterior = n;
+    pintar(pasos[n]);
+    // proyecto actual: el último que ya empezó a crecer
+    let act = 0; inicios.forEach((p, i) => { if (n >= p) act = i; });
+    document.querySelectorAll(".punto").forEach((d, i) => { d.classList.toggle("actual", i === act); d.setAttribute("aria-current", i === act ? "true" : "false"); });
+  }
+
+  addEventListener("scroll", () => requestAnimationFrame(mover), { passive: true });
+  /* rueda: cada "clic" de la rueda es exactamente un paso; en trackpad se acumula el deslizamiento */
+  let acumulado = 0, ultimoGolpe = 0;
+  const irAPaso = n => { n = Math.max(0, Math.min(pasos.length - 1, n)); scrollTo(0, n * PX_PASO); };
+  addEventListener("wheel", e => {
+    e.preventDefault();
+    const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    const actualN = Math.round(scrollY / PX_PASO);
+    const ahora = performance.now();
+    if (e.deltaMode === 1 || Math.abs(d) >= 50) {          // mouse con rueda
+      if (ahora - ultimoGolpe < 45) return;
+      ultimoGolpe = ahora; irAPaso(actualN + Math.sign(d)); return;
+    }
+    acumulado += d;                                         // trackpad
+    if (Math.abs(acumulado) >= 36) { irAPaso(actualN + Math.sign(acumulado)); acumulado = 0; }
+  }, { passive: false });
+  /* celular: el dedo avanza celdas según cuánto y qué tan rápido se desliza; al soltar sigue por inercia */
+  let yTacto = null, acTacto = 0, velT = 0, tT = 0, inercia = 0;
+  const PX_DEDO = 22;
+  addEventListener("touchstart", e => { yTacto = e.touches[0]; acTacto = 0; velT = 0; tT = performance.now(); cancelAnimationFrame(inercia); }, { passive: true });
+  addEventListener("touchmove", e => {
+    if (!yTacto || e.target.closest(".barra")) return;
+    e.preventDefault();
+    const t = e.touches[0], ahora = performance.now(), dt = Math.max(1, ahora - tT);
+    const d = Math.abs(t.clientX - yTacto.clientX) > Math.abs(t.clientY - yTacto.clientY) ? yTacto.clientX - t.clientX : yTacto.clientY - t.clientY;
+    velT = velT * .6 + (d / dt) * .4; tT = ahora;      // px por ms
+    acTacto += d; yTacto = t;
+    const pasosN = Math.trunc(acTacto / PX_DEDO);
+    if (pasosN) { irAPaso(Math.round(scrollY / PX_PASO) + pasosN); acTacto -= pasosN * PX_DEDO; }
+  }, { passive: false });
+  addEventListener("touchend", () => {
+    if (!yTacto) return; yTacto = null;
+    if (performance.now() - tT > 90 || Math.abs(velT) < .25) return;
+    let v = velT * 16, resto = 0;                        // px por cuadro
+    const paso = () => {
+      v *= .94; resto += v;
+      const n = Math.trunc(resto / PX_DEDO);
+      if (n) { irAPaso(Math.round(scrollY / PX_PASO) + n); resto -= n * PX_DEDO; }
+      if (Math.abs(v) > .6) inercia = requestAnimationFrame(paso);
+    };
+    inercia = requestAnimationFrame(paso);
+  });
+  addEventListener("keydown", e => {
+    const d = { ArrowDown: 1, ArrowRight: 1, PageDown: 1, " ": 1, ArrowUp: -1, ArrowLeft: -1, PageUp: -1 }[e.key];
+    if (d) { e.preventDefault(); irAPaso(Math.round(scrollY / PX_PASO) + d); }
+  });
+  let tm, anchoV = innerWidth;
+  addEventListener("resize", () => { clearTimeout(tm); tm = setTimeout(() => { if (innerWidth !== anchoV || innerWidth >= 760) { anchoV = innerWidth; medir(); } }, 150); });
+  const nav = document.getElementById("puntos");
+  W.forEach((p, i) => {
+    const b = document.createElement("button"); b.className = "punto"; b.setAttribute("aria-label", `Ir a ${p.titulo}`);
+    b.innerHTML = `<span class="tip"></span>`; b.querySelector(".tip").textContent = p.titulo;
+    b.onclick = () => irAPaso(inicios[i] + CRECE - 1);
+    b.addEventListener("keydown", e => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") e.stopPropagation(); });
+    nav.appendChild(b);
+  });
+  /* arrastrar sobre la línea recorre los proyectos; al soltar, se acomoda en el más cercano */
+  const destino = i => inicios[i] + CRECE - 1;
+  let arrastrando = false, movido = false, x0 = 0;
+  function pasoDesdeX(x) {
+    const ds = [...nav.querySelectorAll(".punto")].map(d => { const r = d.getBoundingClientRect(); return r.left + r.width / 2; });
+    if (x <= ds[0]) return { n: destino(0), cerca: 0 };
+    if (x >= ds[ds.length - 1]) return { n: destino(ds.length - 1), cerca: ds.length - 1 };
+    let i = 0; while (x > ds[i + 1]) i++;
+    const f = (x - ds[i]) / (ds[i + 1] - ds[i]);
+    return { n: Math.round(destino(i) + f * (destino(i + 1) - destino(i))), cerca: f < .5 ? i : i + 1 };
+  }
+  nav.addEventListener("pointerdown", e => { arrastrando = true; movido = false; x0 = e.clientX; nav.setPointerCapture(e.pointerId); });
+  nav.addEventListener("pointermove", e => {
+    if (!arrastrando) return;
+    if (!movido && Math.abs(e.clientX - x0) < 5) return;      // un toque no es un arrastre
+    movido = true; nav.classList.add("arrastrando");
+    scrollTo({ top: pasoDesdeX(e.clientX).n * PX_PASO, behavior: "instant" });
+  });
+  const soltar = e => {
+    if (!arrastrando) return;
+    arrastrando = false; nav.classList.remove("arrastrando");
+    // arrastre: se acomoda en el más cercano · toque: va al punto tocado
+    irAPaso(destino(pasoDesdeX(e.clientX).cerca));
+  };
+  nav.addEventListener("pointerup", soltar);
+  nav.addEventListener("pointercancel", soltar);
+  nav.addEventListener("click", e => { if (e.detail > 0) { e.preventDefault(); e.stopPropagation(); } }, true);   // el mouse ya lo resolvió pointerup; el teclado (Enter) sigue usando el clic
+  crear(); medir();
+
+  /* al volver de un proyecto, la grilla queda en ese proyecto (y no donde el navegador crea que estaba) */
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  const CLAVE = "fios-proyecto";
+  el.proy.forEach(({ portada, nombre }, i) => [portada, nombre].forEach(a => a.addEventListener("click", () => {
+    try { sessionStorage.setItem(CLAVE, i); } catch (e) {}
+  })));
+  function ubicarAlVolver() {
+    let i = null;
+    try {
+      const nav = performance.getEntriesByType("navigation")[0];
+      if (nav && nav.type === "reload") sessionStorage.removeItem(CLAVE);
+      i = sessionStorage.getItem(CLAVE);
+    } catch (e) {}
+    const n = i === null ? 0 : destino(Math.min(W.length - 1, +i));
+    scrollTo(0, n * PX_PASO); tAnterior = -1; mover();
+  }
+  ubicarAlVolver();
+  requestAnimationFrame(ubicarAlVolver);       // por si el navegador reacomoda el scroll después de cargar
+  addEventListener("pageshow", e => { if (e.persisted) ubicarAlVolver(); });
+</script>
+</body>
+</html>
