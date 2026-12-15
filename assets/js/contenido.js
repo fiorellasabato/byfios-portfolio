@@ -64,7 +64,7 @@ window.SITIO = {
     { src: "assets/img/fotos/producto-ositos.webp", chica: "assets/img/fotos/producto-ositos-chica.webp", titulo: "Ositos", lugar: "", fecha: "", camara: "", formato: "vertical" },
     { src: "assets/img/fotos/producto-cuentas.webp", chica: "assets/img/fotos/producto-cuentas-chica.webp", titulo: "Cuentas", lugar: "", fecha: "", camara: "", formato: "vertical" },
     { src: "assets/img/fotos/producto-correas.webp", chica: "assets/img/fotos/producto-correas-chica.webp", titulo: "Correas", lugar: "", fecha: "", camara: "", formato: "vertical" },
-    { src: "assets/img/fotos/producto-football-stars.webp", chica: "assets/img/fotos/producto-football-stars-chica.webp", titulo: "Football Stars", lugar: "", fecha: "", camara: "", formato: "horizontal" },
+    { src: "assets/img/fotos/producto-football-stars.webp", chica: "assets/img/fotos/producto-football-stars-chica.webp", titulo: "Football Stars", lugar: "", fecha: "", camara: "", formato: "vertical" },
     { src: "assets/img/fotos/producto-vasos.webp", chica: "assets/img/fotos/producto-vasos-chica.webp", titulo: "Vasos", lugar: "", fecha: "", camara: "", formato: "vertical" },
     { src: "assets/img/fotos/producto-bolsas.webp", chica: "assets/img/fotos/producto-bolsas-chica.webp", titulo: "Bolsas", lugar: "", fecha: "", camara: "", formato: "vertical" },
     { src: "assets/img/fotos/producto-bolsa-vaso.webp", chica: "assets/img/fotos/producto-bolsa-vaso-chica.webp", titulo: "Bolsa y vaso", lugar: "", fecha: "", camara: "", formato: "vertical" },
