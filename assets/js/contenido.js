@@ -60,6 +60,22 @@ window.SITIO = {
      Las fotos van en assets/img/fotos/. Título y fecha salen del nombre del archivo;
      lugar y cámara quedan vacíos cuando no los sé: completalos si querés.   */
   fotos: [   // ordenadas de la más nueva a la más vieja. "chica" es la versión liviana para la grilla.
+    // foto producto (sin fecha todavía)
+    { src: "assets/img/fotos/producto-ositos.webp", chica: "assets/img/fotos/producto-ositos-chica.webp", titulo: "Ositos", lugar: "", fecha: "", camara: "", formato: "vertical" },
+    { src: "assets/img/fotos/producto-cuentas.webp", chica: "assets/img/fotos/producto-cuentas-chica.webp", titulo: "Cuentas", lugar: "", fecha: "", camara: "", formato: "vertical" },
+    { src: "assets/img/fotos/producto-correas.webp", chica: "assets/img/fotos/producto-correas-chica.webp", titulo: "Correas", lugar: "", fecha: "", camara: "", formato: "vertical" },
+    { src: "assets/img/fotos/producto-football-stars.webp", chica: "assets/img/fotos/producto-football-stars-chica.webp", titulo: "Football Stars", lugar: "", fecha: "", camara: "", formato: "horizontal" },
+    { src: "assets/img/fotos/producto-vasos.webp", chica: "assets/img/fotos/producto-vasos-chica.webp", titulo: "Vasos", lugar: "", fecha: "", camara: "", formato: "vertical" },
+    { src: "assets/img/fotos/producto-bolsas.webp", chica: "assets/img/fotos/producto-bolsas-chica.webp", titulo: "Bolsas", lugar: "", fecha: "", camara: "", formato: "vertical" },
+    { src: "assets/img/fotos/producto-bolsa-vaso.webp", chica: "assets/img/fotos/producto-bolsa-vaso-chica.webp", titulo: "Bolsa y vaso", lugar: "", fecha: "", camara: "", formato: "vertical" },
+    { src: "assets/img/fotos/producto-frutilla.webp", chica: "assets/img/fotos/producto-frutilla-chica.webp", titulo: "Frutilla", lugar: "", fecha: "", camara: "", formato: "horizontal" },
+    { src: "assets/img/fotos/producto-dos-fundas.webp", chica: "assets/img/fotos/producto-dos-fundas-chica.webp", titulo: "Dos fundas", lugar: "", fecha: "", camara: "", formato: "vertical" },
+    { src: "assets/img/fotos/producto-selfie.webp", chica: "assets/img/fotos/producto-selfie-chica.webp", titulo: "Selfie", lugar: "", fecha: "", camara: "", formato: "vertical" },
+    { src: "assets/img/fotos/producto-la-foto.webp", chica: "assets/img/fotos/producto-la-foto-chica.webp", titulo: "La foto", lugar: "", fecha: "", camara: "", formato: "vertical" },
+    { src: "assets/img/fotos/producto-flores.webp", chica: "assets/img/fotos/producto-flores-chica.webp", titulo: "Flores", lugar: "", fecha: "", camara: "", formato: "vertical" },
+    { src: "assets/img/fotos/producto-al-sol.webp", chica: "assets/img/fotos/producto-al-sol-chica.webp", titulo: "Al sol", lugar: "", fecha: "", camara: "", formato: "vertical" },
+    { src: "assets/img/fotos/producto-naranja.webp", chica: "assets/img/fotos/producto-naranja-chica.webp", titulo: "Naranja", lugar: "", fecha: "", camara: "", formato: "vertical" },
+    { src: "assets/img/fotos/producto-flor.webp", chica: "assets/img/fotos/producto-flor-chica.webp", titulo: "Flor", lugar: "", fecha: "", camara: "", formato: "vertical" },
     { src: "assets/img/fotos/tucuman-2026-05-12.webp", chica: "assets/img/fotos/tucuman-2026-05-12-chica.webp", titulo: "Tucumán", lugar: "", fecha: "12.05.2026", camara: "", formato: "vertical" },
     { src: "assets/img/fotos/lu-2026-01-31.webp", chica: "assets/img/fotos/lu-2026-01-31-chica.webp", titulo: "Lu", lugar: "", fecha: "31.01.2026", camara: "Nikon D3400", formato: "horizontal" },
     { src: "assets/img/fotos/lia-2021-11-09.webp", chica: "assets/img/fotos/lia-2021-11-09-chica.webp", titulo: "Lía", lugar: "", fecha: "09.11.2021", camara: "", formato: "vertical" },
