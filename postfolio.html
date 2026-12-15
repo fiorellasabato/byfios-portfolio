@@ -67,7 +67,8 @@
   .visor { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: rgba(252,251,248,.88);
     backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); opacity: 0; pointer-events: none; transition: opacity .3s; }
   .visor.abierto { opacity: 1; pointer-events: auto; }
-  .visor .caja { user-select: none; -webkit-user-select: none; touch-action: none; }
+  .visor, .visor * { touch-action: none; }
+  .visor .caja { user-select: none; -webkit-user-select: none; }
   .visor img { -webkit-user-drag: none; }
   .visor .caja { display: flex; flex-direction: column; align-items: center; gap: 14px; transform: scale(.85); transition: transform .4s cubic-bezier(.2,.8,.2,1); }
   .visor.abierto .caja { transform: none; }
@@ -418,11 +419,6 @@
     if (total < 2) return;
     pan.querySelector(".c-ant").addEventListener("click", e => { e.stopPropagation(); irA(cIdx - 1); });
     pan.querySelector(".c-sig").addEventListener("click", e => { e.stopPropagation(); irA(cIdx + 1); });
-    const c = pan.querySelector(".carrusel"); let x0 = null;
-    c.addEventListener("pointerdown", e => { x0 = e.clientX; });
-    c.addEventListener("pointerup", e => { if (x0 === null) return; const d = e.clientX - x0; x0 = null;
-      // dentro del post se recorre el carrusel; en el borde, el gesto pasa a la pieza siguiente/anterior
-      if (Math.abs(d) > 30) { const n = cIdx + (d < 0 ? 1 : -1); if (n >= 0 && n < cTotal) { irA(n); e.cUsado = true; } } });
   }
   function irA(k) {
     if (!cPan) return;
@@ -469,60 +465,86 @@
   $("vSig").addEventListener("click", () => mover(1));
   visor.addEventListener("click", e => { if (e.target === visor) cerrar(); });
 
-  // deslizar de costado: fuera del carrusel (o en su borde) pasa a la pieza siguiente o anterior
-  (function () {
-    let x0 = null, y0 = 0, recien = false;
-    visor.addEventListener("pointerdown", e => { if (e.target.closest(".ctrl, .cerrar, .sonido")) { x0 = null; return; } x0 = e.clientX; y0 = e.clientY; });
-    visor.addEventListener("pointerup", e => {
-      if (x0 === null) return; const dx = e.clientX - x0, dy = e.clientY - y0; x0 = null;
-      if (e.cUsado || Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.3) return;
-      recien = true; setTimeout(() => recien = false, 80); mover(dx < 0 ? 1 : -1);
-    });
-    visor.addEventListener("pointercancel", () => x0 = null);
-    // que el gesto no cuente también como toque en las zonas de las historias
-    visor.addEventListener("click", e => { if (recien) { e.stopImmediatePropagation(); e.preventDefault(); } }, true);
-  })();
-
-  // deslizar hacia abajo para sacar la pieza, como una historia de Instagram
+  /* Gesto único con el dedo, que sigue al dedo mientras arrastrás:
+     - de costado dentro de un posteo con varias fotos: arrastra las fotos del posteo;
+       en la primera/última foto (o en historias y reels) arrastra el teléfono entero
+       y al soltar pasa a la pieza siguiente o anterior;
+     - hacia abajo: saca la pieza, como una historia de Instagram. */
   (function () {
     const caja = visor.querySelector(".caja");
-    let y0 = null, x0 = 0, t0 = 0, dy = 0, arrastrando = false, recienArrastro = false;
-    caja.addEventListener("pointerdown", e => {
-      if (e.target.closest("button, a")) { if (!e.target.closest(".h-ant, .h-sig")) return; }
-      y0 = e.clientY; x0 = e.clientX; t0 = performance.now(); dy = 0; arrastrando = false;
+    let g = null, recien = false;
+    const EASE = "cubic-bezier(.2,.8,.2,1)";
+    function pista() { return cPan && cTotal > 1 ? cPan.querySelector(".pista-c") : null; }
+    visor.addEventListener("pointerdown", e => {
+      if (!visor.classList.contains("abierto") || e.button > 0) return;
+      if (e.target.closest(".ctrl, .cerrar, .sonido, .c-ant, .c-sig, a")) return;
+      g = { x0: e.clientX, y0: e.clientY, t0: performance.now(), eje: null, modo: null, dx: 0, dy: 0, id: e.pointerId };
     });
     addEventListener("pointermove", e => {
-      if (y0 === null || !visor.classList.contains("abierto")) return;
-      const d = e.clientY - y0, dx = e.clientX - x0;
-      if (!arrastrando) {
-        if (d > 12 && d > Math.abs(dx) * 1.2) { arrastrando = true; caja.style.transition = "none"; visor.style.transition = "none"; }
-        else if (Math.abs(dx) > 12 || d < -12) { y0 = null; return; }
+      if (!g || e.pointerId !== g.id) return;
+      g.dx = e.clientX - g.x0; g.dy = e.clientY - g.y0;
+      if (!g.eje) {
+        if (Math.abs(g.dx) > 10 && Math.abs(g.dx) > Math.abs(g.dy)) g.eje = "x";
+        else if (g.dy > 10 && g.dy > Math.abs(g.dx)) g.eje = "y";
+        else if (g.dy < -10) { g = null; return; }
         else return;
+        hPausa = true;
+        if (g.eje === "x") {
+          const p = pista(), n = cIdx + (g.dx < 0 ? 1 : -1);
+          g.modo = p && n >= 0 && n < cTotal ? "carrusel" : "pieza";
+          if (g.modo === "carrusel") p.style.transition = "none";
+        } else g.modo = "bajar";
+        caja.style.transition = "none"; visor.style.transition = "none";
       }
-      dy = Math.max(0, d);
-      caja.style.transform = `translateY(${dy}px) scale(${1 - Math.min(dy, 400) / 1600})`;
-      visor.style.opacity = String(1 - Math.min(dy, 400) / 600);
-    });
-    function soltar() {
-      if (y0 === null) return;
-      y0 = null;
-      if (!arrastrando) return;
-      arrastrando = false; recienArrastro = true; setTimeout(() => recienArrastro = false, 50);
-      hPausa = false;
-      const vel = dy / Math.max(1, performance.now() - t0);
-      caja.style.transition = "transform .3s cubic-bezier(.2,.8,.2,1)"; visor.style.transition = "";
-      if (dy > 110 || vel > .6) {
-        caja.style.transform = `translateY(${innerHeight}px) scale(.8)`;
-        visor.style.opacity = ""; cerrar();
-        setTimeout(() => { caja.style.transition = ""; caja.style.transform = ""; }, 320);
+      if (g.modo === "carrusel") {
+        const p = pista(), w = p.parentNode.clientWidth;
+        p.style.transform = `translateX(${-cIdx * w + g.dx}px)`;
+      } else if (g.modo === "pieza") {
+        caja.style.transform = `translateX(${g.dx}px)`;
       } else {
-        caja.style.transform = ""; visor.style.opacity = "";
-        setTimeout(() => { caja.style.transition = ""; }, 320);
+        const dy = Math.max(0, g.dy);
+        caja.style.transform = `translateY(${dy}px) scale(${1 - Math.min(dy, 400) / 1600})`;
+        visor.style.opacity = String(1 - Math.min(dy, 400) / 600);
+      }
+    }, { passive: true });
+    function soltar(e) {
+      if (!g || (e && e.pointerId !== g.id)) return;
+      const { modo, dx, dy, t0 } = g; g = null; hPausa = false;
+      if (!modo) return;
+      recien = true; setTimeout(() => recien = false, 80);
+      const dt = Math.max(1, performance.now() - t0), vx = Math.abs(dx) / dt, dir = dx < 0 ? 1 : -1;
+      const pasa = Math.abs(dx) > 60 || vx > .45;
+      if (modo === "carrusel") {
+        const p = pista(); p.style.transition = "";
+        irA(pasa ? cIdx + dir : cIdx);
+      } else if (modo === "pieza") {
+        if (!pasa) { caja.style.transition = `transform .3s ${EASE}`; caja.style.transform = ""; setTimeout(() => caja.style.transition = "", 320); return; }
+        // el teléfono sigue de largo hacia el costado, entra la pieza nueva desde el otro lado
+        caja.style.transition = `transform .2s ${EASE}`;
+        caja.style.transform = `translateX(${-dir * innerWidth}px)`;
+        setTimeout(() => {
+          mover(dir);
+          caja.style.transition = "none"; caja.style.transform = `translateX(${dir * innerWidth}px)`;
+          caja.offsetWidth;
+          caja.style.transition = `transform .3s ${EASE}`; caja.style.transform = "";
+          setTimeout(() => caja.style.transition = "", 320);
+        }, 200);
+      } else {
+        const vel = dy / dt;
+        caja.style.transition = `transform .3s ${EASE}`; visor.style.transition = "";
+        if (dy > 110 || vel > .6) {
+          caja.style.transform = `translateY(${innerHeight}px) scale(.8)`;
+          visor.style.opacity = ""; cerrar();
+          setTimeout(() => { caja.style.transition = ""; caja.style.transform = ""; }, 320);
+        } else {
+          caja.style.transform = ""; visor.style.opacity = "";
+          setTimeout(() => { caja.style.transition = ""; }, 320);
+        }
       }
     }
     addEventListener("pointerup", soltar); addEventListener("pointercancel", soltar);
-    // que el toque que termina el arrastre no avance ni retroceda la historia
-    caja.addEventListener("click", e => { if (recienArrastro) { e.stopPropagation(); e.preventDefault(); } }, true);
+    // el toque que termina un arrastre no cuenta como toque (no avanza la historia ni cierra)
+    visor.addEventListener("click", e => { if (recien) { e.stopImmediatePropagation(); e.preventDefault(); } }, true);
   })();
 
   // pista: un pequeño giro al entrar, y desaparece al primer movimiento
