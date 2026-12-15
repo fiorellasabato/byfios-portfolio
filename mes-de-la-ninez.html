@@ -15,7 +15,8 @@
   .papelfijo { position: fixed; inset: 0; z-index: 0; background-image: url("assets/img/works/ninez/hoja.webp"); background-repeat: no-repeat; }
   main { position: relative; z-index: 1; }
   section { position: relative; }
-  .escena { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+  .escena { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; }
+  #alto { position: fixed; left: 0; top: 0; width: 0; height: 100vh; height: 100lvh; visibility: hidden; pointer-events: none; }
   .papel { position: absolute; inset: 0; background-image: url("assets/img/works/ninez/hoja.webp"); background-repeat: no-repeat; }
   .tinte { position: absolute; inset: 0; mix-blend-mode: multiply; }
   /* las hojas de color entran por encima del módulo anterior */
@@ -184,6 +185,10 @@
 </main>
 
 <script>
+  /* alto estable: en el celu la barra del navegador aparece y desaparece y cambia innerHeight;
+     medimos el alto grande (lvh) para que la escena no se re-escale mientras se scrollea */
+  const sondaAlto = document.createElement("div"); sondaAlto.id = "alto"; document.body.appendChild(sondaAlto);
+  const VH = () => sondaAlto.offsetHeight || innerHeight;
 (() => {
   const $ = id => document.getElementById(id);
   const HW = 1400, HH = 1770;
@@ -201,9 +206,11 @@
   const cubre = (el, [x, y, w, h], AW, AH, ax = .5, ay = .5) => { const cw = el.offsetWidth, ch = el.offsetHeight, k = Math.max(cw / w, ch / h);
     el.style.backgroundSize = `${AW * k}px ${AH * k}px`; el.style.backgroundPosition = `${-x * k + (cw - w * k) * ax}px ${-y * k + (ch - h * k) * ay}px`; };
   const papel = el => cubre(el, [0, 0, 1400, 826], HW, HH);
-  const avance = (sec, ent = .5) => { const r = sec.getBoundingClientRect(), H = innerHeight;
+  const avance = (sec, ent = .5) => { const r = sec.getBoundingClientRect(), H = VH();
     return { r, q: Math.min(1, Math.max(0, (-r.top + H * ent) / (r.height - H + H * ent))), vivo: r.bottom > -H && r.top < 2 * H }; };
-  const sigue = (o, q, v = .12) => o + (q - o) * v;
+  // seguimiento suave del scroll; en pantallas táctiles más rápido para que no se sienta que la escena "llega tarde"
+  const TACTIL = matchMedia("(hover: none)").matches;
+  const sigue = (o, q, v = .12) => o + (q - o) * Math.min(1, TACTIL ? v * 2.2 : v);
   const pone = (el, key, x, y, w, extra = "") => {
     if (el.classList.contains("stk")) {   // sticker de texto: el cuerpo de letra sale del ancho pedido
       if (!el._r) { el.style.fontSize = "100px"; el._r = el.offsetWidth / 100; el._h = el.offsetHeight / 100; }
@@ -229,7 +236,7 @@
   /* 1 · portada */
   const m1 = $("m1"), tags = [...$("tags").children], p1 = [...m1.querySelectorAll(".pieza")], fv1 = m1.querySelector('[data-e="fver"]'), fl1 = m1.querySelector('[data-e="fvio"]');
   function portada(t) {
-    const W = innerWidth, H = innerHeight, movil = W < 760;
+    const W = innerWidth, H = VH(), movil = W < 760;
     const k = movil ? W * 1.32 / 1400 : Math.min(W * .84 / 1400, H * .8 / 826);
     const ox = (W - 1400 * k) / 2 + W * .03, oy = (H - 826 * k) / 2 + (movil ? 0 : H * .03);
     // flores enteras en las esquinas: entran desde afuera
@@ -254,7 +261,7 @@
 
   /* lámina: posiciones [x, y, ancho, giro] en un tablero de 1100 × 660 (o 390 de ancho en el celu) */
   function lamina(sec, q, D, M, BW, BH, MW, MH, tiempos, cae = {}) {   // sec: el contenedor de las piezas
-    const W = innerWidth, H = innerHeight, movil = W < 760, L = movil ? M : D;
+    const W = innerWidth, H = VH(), movil = W < 760, L = movil ? M : D;
     const k = movil ? Math.min(W / MW, H / MH) : Math.min(W / BW, H / BH);
     const ox = (W - (movil ? MW : BW) * k) / 2, oy = (H - (movil ? MH : BH) * k) / 2, notas = [];
     sec.querySelectorAll(".el").forEach(el => { if (el.classList.contains("nota")) notas.push(el);
@@ -288,7 +295,7 @@
     harry: [28, 468, 138, -2.5], sandia: [170, 452, 202, 1.5], pinta: [18, 680, 158, 2], tres: [182, 716, 188, -2], uni: [80, 418, 230, -4] };
   const ORD_U = ["forgot", "libros", "yamaha", "harry", "lluvia", "sandia", "pinta", "tres"];
   function objetivo(t) {
-    const W = innerWidth, H = innerHeight, movil = W < 760, a = avance(mo, .7); if (!a.vivo) return; qo = sigue(qo, a.q);
+    const W = innerWidth, H = VH(), movil = W < 760, a = avance(mo, .7); if (!a.vivo) return; qo = sigue(qo, a.q);
     lamina(go, qo, OD, OM, 1100, 640, 390, 800, OT, { cuad: 1 });
     // la hoja celeste entra desde la izquierda
     // la hoja celeste aparece como si la fueran cortando con tijera: el borde avanza a tijeretazos y es irregular
@@ -311,12 +318,19 @@
     chica: { o: [540, 1920], en: [718, 652], s: .31, r: 0 }, consola: { o: [540, 1600], en: [1010, 160], s: .29, r: -90 }, pizarra: { o: [495, 1590], en: [1000, 575], s: .27, r: -14 } };
   const ORDK = ["foresty", "diablo", "chica", "consola", "pizarra"];
   const BD = { mateo: [368, 140, 86, "bi"], tomi: [520, 280, 86, "bi"], clara: [650, 130, 86, "bi"], juani: [807, 38, 86, "bd"], fide: [905, 330, 86, "bd"] };
+  const NOMK = ["mateo", "tomi", "clara", "juani", "fide"];   // cada nombre sale cuando termina de entrar su chico (mismo orden que ORDK)
+  const FOCOK = [[0, 260], [.22, 260], [.31, 520], [.40, 700], [.49, 920], [.58, 920]];   // celu: hacia dónde mira la cámara (x del tablero)
   const FLD = { fver: [372, 25, 210], fama: [598, 410, 240], fvio: [790, 160, 205], fmag: [1010, 385, 215] };   // centro y tamaño
   function personajes(t) {
-    const W = innerWidth, H = innerHeight, movil = W < 760, a0 = avance(mk, .7); if (!a0.vivo) return; qk = sigue(qk, tramo(a0.q, 0, .48), .1);
+    const W = innerWidth, H = VH(), movil = W < 760, a0 = avance(mk, .7); if (!a0.vivo) return; qk = sigue(qk, tramo(a0.q, 0, .48), .1);
     historias(tramo(a0.q, .5, 1));
-    const k = movil ? H * .86 / 660 : Math.max(W / 1100, H / 660), BWp = 1100 * k, BHp = 660 * k;
-    const pan = BWp > W ? -(BWp - W) * suave(tramo(qk, .12, .92)) : (W - BWp) / 2;
+    // en compu entra entera (antes se recortaba arriba en pantallas anchas); en el celu la cámara sigue al último chico que entró
+    const k = movil ? H * .86 / 660 : Math.min(W / 1100, H / 660), BWp = 1100 * k, BHp = 660 * k;
+    let pan = (W - BWp) / 2;
+    if (BWp > W) { let fx = FOCOK[0][1]; for (let i = 1; i < FOCOK.length; i++) { const [qa, xa] = FOCOK[i - 1], [qb, xb] = FOCOK[i];
+        if (qk >= qa) fx = xa + (xb - xa) * suave(tramo(qk, qa, qb)); }
+      capa._fx = capa._fx === undefined ? fx : capa._fx + (fx - capa._fx) * (TACTIL ? .2 : .1);
+      pan = Math.min(0, Math.max(W - BWp, W / 2 - capa._fx * k)); }
     capa.style.transform = `translate(${pan}px, ${(H - BHp) / 2}px)`;
     flores.forEach((el, i) => { const [cx, cy, w] = FLD[el.dataset.e], e = tramo(qk, .02 + i * .04, .12 + i * .04);
       pone(el, el.dataset.e, (cx - w / 2) * k, (cy - w / 2) * k, w * k, `scale(${e <= 0 ? 0 : rebote(e)}) rotate(${t * 3 * (i % 2 ? -1 : 1)}deg)`); });
@@ -326,12 +340,23 @@
       const ex = d.r === -90 ? (1 - e) * W * .7 : 0, ey = d.r === -90 ? 0 : (1 - e) * H;
       el.style.transform = `translate(${d.en[0] * k - d.o[0] * s + ex}px, ${d.en[1] * k - d.o[1] * s + ey}px) rotate(${d.r + Math.sin(t * 1.6 + i * 1.3) * 1.3}deg)`; });
     const sp = capa.querySelector('[data-e="spers"]'); pone(sp, "spers", 55 * k, 40 * k, 300 * k, pega(tramo(qk, .03, .09), 0)); sp.style.zIndex = 5;
-    burb.forEach((b, i) => { const [x, y, w, key] = BD[b.dataset.b], e = tramo(qk, .55 + i * .06, .64 + i * .06);
+    burb.forEach((b, i) => { const [x, y, w, key] = BD[b.dataset.b], j = NOMK.indexOf(b.dataset.b), e = tramo(qk, .2 + j * .09, .27 + j * .09);
       pone(b, key, x * k, y * k, w * k, `${pega(e, 0)} translateY(${Math.sin(t * 2 + i) * 2}px)`); b.style.transformOrigin = "30% 100%";
       const sp = b.querySelector("span"), bh = w * k * S[key][3] / S[key][2], cy = key === "bi" ? .45 : .44;
       sp.style.fontSize = w * k * .16 + "px";
       sp.style.transform = `translate(${w * k * .485 - sp.offsetWidth / 2}px, ${bh * cy - sp.offsetHeight / 2}px) rotate(-7.5deg)`; });
   }
+
+  /* en el celu, personajes e historias también se mueven deslizando de costado: el gesto horizontal avanza o retrocede el scroll */
+  (function () {
+    let x = null, y = 0, modo = null;
+    mk.addEventListener("touchstart", e => { const t = e.touches[0]; x = t.clientX; y = t.clientY; modo = null; }, { passive: true });
+    mk.addEventListener("touchmove", e => { if (x === null) return; const t = e.touches[0], dx = t.clientX - x, dy = t.clientY - y;
+      if (!modo) { if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return; modo = Math.abs(dx) > Math.abs(dy) ? "h" : "v"; }
+      if (modo !== "h") return;
+      e.preventDefault(); scrollBy(0, -dx * 2.6); x = t.clientX; y = t.clientY; }, { passive: false });
+    mk.addEventListener("touchend", () => { x = null; }, { passive: true });
+  })();
 
   /* 5 · historias + reel: fila de celulares que pasa con el scroll; el reel es el tercero */
   const mh = $("mk"), fila = $("fila"), tels = [...mh.querySelectorAll(".tel")], vid = mh.querySelector("video"); let qh = 0;
@@ -341,7 +366,7 @@
   vid.addEventListener("play", saltar); vid.addEventListener("ended", () => { vid.currentTime = 9; vid.play().catch(() => {}); });
   new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? vid.play().catch(() => {}) : vid.pause()), { threshold: .4 }).observe(tels[2]);
   function historias(qn) {
-    const W = innerWidth, H = innerHeight, movil = W < 760; qh = sigue(qh, qn, .1);
+    const W = innerWidth, H = VH(), movil = W < 760; qh = sigue(qh, qn, .1);
     tijera($("hojah"), tramo(qh, 0, .09), W, H); fila.style.visibility = $("hojah").style.clipPath === "inset(0 100% 0 0)" ? "hidden" : "visible";
     const th = movil ? H * .74 : Math.min(H * .82, W * .27 / .471), tw = th * .471, gap = movil ? W * .2 : tw * .2, paso = tw + gap;
     const vis = movil ? 1 : 3, fin = 6 - vis, x0 = (W - (vis * tw + (vis - 1) * gap)) / 2;
@@ -370,9 +395,10 @@
   const CORTE = { vx: 0, 1: .1, vf: .26, 2: .4, vd: .54, 0: .68 };
   const FOCO = [[0, .4], [.26, .5], [.4, .62], [.54, .58], [.68, .4]];   // en el celu, hacia dónde se corre el lienzo
   function vitrina() {
-    const W = innerWidth, H = innerHeight, movil = W < 760, a0 = avance(mv, .7); if (!a0.vivo) return; const a = { q: tramo(a0.q, 0, .52) }; qv = sigue(qv, a.q, .15);
+    const W = innerWidth, H = VH(), movil = W < 760, a0 = avance(mv, .7); if (!a0.vivo) return; const a = { q: tramo(a0.q, 0, .52) }; qv = sigue(qv, a.q, .15);
     web(tramo(a0.q, .54, 1));
-    const lw = movil ? W * 1.9 : Math.min(W * .96, H * .92 * 5 / 3), lh = lw * .6;
+    if (movil) return vitrinaMovil(W, H, a.q);
+    const lw = Math.min(W * .96, H * .92 * 5 / 3), lh = lw * .6;
     let fx = .5; if (movil) FOCO.forEach(([q, x]) => { if (a.q >= q) fx = x; });
     lienzo._fx = lienzo._fx === undefined ? fx : lienzo._fx + (fx - lienzo._fx) * .1;
     const lx = movil ? Math.min(0, Math.max(W - lw, W / 2 - lienzo._fx * lw)) : (W - lw) / 2;
@@ -381,10 +407,32 @@
     pone(sg, "sgraf", lw * (movil ? .44 : .78), lh * .06, sgw, pega(tramo(a.q, .02, .07), 0));
     piezasV.forEach(el => { if (el.classList.contains("stk")) return;
       const key = el.dataset.v || el.dataset.a; el.style.visibility = a.q >= CORTE[key] ? "visible" : "hidden";
-      if (el.dataset.v) { const [x, y, w, h] = LV[key]; Object.assign(el.style, { width: w * lw + "px", height: h * lh + "px", transform: `translate(${x * lw}px, ${y * lh}px)` });
+      if (el.dataset.v) { const [x, y, w, h] = LV[key]; Object.assign(el.style, { filter: "", width: w * lw + "px", height: h * lh + "px", transform: `translate(${x * lw}px, ${y * lh}px)` });
         cubre(el, S[key], ZS[0], ZS[1]); }
       else { const [cx, cy, h, r] = LA[key], ah = h * lh, aw = ah * 900 / 1273; rec(el, [+key * 900, 0, 900, 1273], aw / 900, ZS[0], ZS[1]);
         el.style.transformOrigin = "50% 50%"; el.style.transform = `translate(${cx * lw - aw / 2}px, ${cy * lh - ah / 2}px) rotate(${r}deg)`; }
+    });
+  }
+
+  /* 6b · afiches en el celu: cada vidriera es una foto que cae encima de la anterior, como una pila,
+     y su afiche se pega arriba. Se ven los bordes de las de abajo, así se entiende que se superponen. */
+  const PILA = [["vx", "1", -.05, 0, -3], ["vf", "2", .05, .06, 2.5], ["vd", "0", 0, .12, -1]];   // vidriera, afiche, corrimiento x, y (fracción de pantalla), giro
+  const SOMBRA = "drop-shadow(1.2vh 1.6vh .8vh rgba(0,0,0,.27))";
+  function vitrinaMovil(W, H, q) {
+    Object.assign(lienzo.style, { width: W + "px", height: H + "px", transform: "none" });
+    const cw = W * .82, ch = Math.min(H * .56, cw * 1.3), y0 = H * .17;
+    const sg = lienzo.querySelector('[data-e="sgraf"]'); pone(sg, "sgraf", W * .07, y0 - W * .1, W * .42, pega(tramo(q, .02, .07), 0)); sg.style.zIndex = 9;
+    PILA.forEach(([v, p, dx, dy, r], i) => {
+      const fv = lienzo.querySelector(`[data-v="${v}"]`), fa = lienzo.querySelector(`[data-a="${p}"]`);
+      const x = (W - cw) / 2 + dx * W, y = y0 + dy * H, ev = suave(tramo(q, CORTE[v], CORTE[v] + .07));
+      fv.style.visibility = ev > 0 ? "visible" : "hidden";
+      Object.assign(fv.style, { width: cw + "px", height: ch + "px", filter: SOMBRA, transformOrigin: "50% 50%",
+        transform: `translate(${x}px, ${y + (1 - ev) * H * .9}px) rotate(${r + (1 - ev) * 8}deg)` });
+      cubre(fv, S[v], ZS[0], ZS[1]);
+      const ah = ch * .78, aw = ah * 900 / 1273, ea = tramo(q, CORTE[p], CORTE[p] + .06);
+      rec(fa, [+p * 900, 0, 900, 1273], aw / 900, ZS[0], ZS[1]); fa.style.visibility = ea > 0 ? "visible" : "hidden";
+      fa.style.transformOrigin = "50% 50%";
+      fa.style.transform = `translate(${x + (cw - aw) / 2}px, ${y + (ch - ah) / 2 + (1 - ev) * H * .9}px) ${pega(ea, r + LA[p][3] * .4)}`;
     });
   }
 
@@ -397,7 +445,7 @@
   const banner = (c, w) => { const b = B[c.dataset.b]; rec(c, b, w / b[2], ZS[0], ZS[1]); };
   const logo = (l) => { const h = l.offsetHeight; if (h) rec(l, TUNE, h / TUNE[3], HW, HH); };
   function web(qw) {
-    const W = innerWidth, H = innerHeight, movil = W < 760, barra = movil ? 18 : Math.max(22, H * .032);
+    const W = innerWidth, H = VH(), movil = W < 760, barra = movil ? 18 : Math.max(22, H * .032);
     tijera(hojav, tramo(qw, 0, .1), W, H);
     gw.style.visibility = qw > 0 ? "visible" : "hidden";
     // ventana web

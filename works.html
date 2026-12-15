@@ -64,7 +64,7 @@
 </style>
 </head>
 <body>
-<div class="barra"><a class="volver" href="index.html"><svg class="flecha" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10H3M9 4l-6 6 6 6"/></svg> volver al estudio</a></div>
+<div class="barra"><a class="volver" href="./"><svg class="flecha" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10H3M9 4l-6 6 6 6"/></svg> volver al estudio</a></div>
 <h1 class="sr-only">Proyectos de Fiorella Sabato</h1>
 <div class="recorrido" id="recorrido">
   <div class="ventana"><div class="reticula" id="reticula"></div></div>
@@ -145,6 +145,19 @@
     return desde + (centrar[i] - desde) * f;
   }
 
+  /* celular: la cámara sigue siempre a un proyecto entero (nunca queda uno cortado a la mitad).
+     Entre un proyecto y el siguiente se desliza de un centro al otro, paso a paso. */
+  function focoMovil(e) {
+    const n = e.n, pos = xs(e.ks).r, centro = i => pos[i] + (CHICA[0] + e.ks[i]) / 2;
+    const fin = i => inicios[i] + CRECE - 1;                       // paso en que la portada i ya creció
+    const ult = W.length - 1, beh = xs(e.ks).fin + 4;              // bloque "más en behance"
+    let cx;
+    if (n <= fin(0)) cx = 5.5 + (centro(0) - 5.5) * Math.min(1, n / Math.max(1, fin(0)));
+    else if (n >= fin(ult)) { const f = Math.min(1, (n - fin(ult)) / Math.max(1, pasos.length - 1 - fin(ult))); cx = centro(ult) + (beh - centro(ult)) * f; }
+    else { let i = 0; while (i < ult && n >= fin(i + 1)) i++; const f = (n - fin(i)) / (fin(i + 1) - fin(i)); cx = centro(i) + (centro(i + 1) - centro(i)) * f; }
+    return innerWidth / 2 - cx * c;
+  }
+
   function pintar(estado) {
     const { t, ks, fk } = estado, [w0, h0] = CHICA;
     ubicar(el.fios, 1, 1, 3 + fk, 4 + fk, true);                 // arranca en 6×7 y se achica hasta 3×4
@@ -162,7 +175,7 @@
     });
     ubicar(el.behance, x + 1, filas - 3, 6, 2, true);
     ret.style.setProperty("--ancho", (x + 9) * c + "px");
-    ret.style.transform = `translateX(${-t * c + corrimiento(estado.n)}px)`;
+    ret.style.transform = `translateX(${innerWidth < 760 ? focoMovil(estado) : -t * c}px)`;
   }
 
   function ajustarNombres() {

@@ -291,3 +291,10 @@ window.SITIO = {
 
 
 };
+
+/* Proyectos en desarrollo: en el sitio publicado (byfios.com) solo se ven los que ya tienen su página propia.
+   En la vista previa de Claude se siguen viendo todos, para poder iterarlos. */
+(function () {
+  const publico = /(^|\.)byfios\.com$|github\.io$/.test(location.hostname);
+  if (publico) window.SITIO.works = window.SITIO.works.filter(w => w.pagina);
+})();

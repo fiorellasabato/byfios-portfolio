@@ -25,7 +25,7 @@
 </style>
 </head>
 <body>
-<div class="barra"><a class="volver" href="index.html"><svg class="flecha" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10H3M9 4l-6 6 6 6"/></svg> volver al estudio</a><a class="firma" href="https://www.linkedin.com/in/fiorella-sabato/" target="_blank" rel="noopener" aria-label="LinkedIn de Fiorella Sabato"><img src="assets/img/room/marco-fios.webp" alt=""></a></div>
+<div class="barra"><a class="volver" href="./"><svg class="flecha" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10H3M9 4l-6 6 6 6"/></svg> volver al estudio</a><a class="firma" href="https://www.linkedin.com/in/fiorella-sabato/" target="_blank" rel="noopener" aria-label="LinkedIn de Fiorella Sabato"><img src="assets/img/room/marco-fios.webp" alt=""></a></div>
 <main class="hoja" id="hoja"></main>
 <script src="assets/js/contenido.js"></script>
 <script>
@@ -35,6 +35,9 @@
     const slug = decodeURIComponent(location.hash.slice(1));
     let i = S.works.findIndex(w => w.slug === slug); if (i < 0) i = 0;
     const w = S.works[i];
+    // si el proyecto ya tiene su página propia, ir ahí; en el sitio publicado los que están en desarrollo no existen
+    if (!S.works.some(x => x.slug === slug) && !S.works.some(x => !x.pagina)) { location.replace("works.html"); return; }
+    if (w.pagina) { location.replace(w.pagina); return; }
     const prev = S.works[(i - 1 + S.works.length) % S.works.length], next = S.works[(i + 1) % S.works.length];
     document.title = `${w.titulo} — Fiorella Sabato`;
     const texto = (w.texto && w.texto.length) ? w.texto.map(p => `<p>${esc(p)}</p>`).join("")
