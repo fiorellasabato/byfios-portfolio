@@ -466,9 +466,10 @@
   visor.addEventListener("click", e => { if (e.target === visor) cerrar(); });
 
   /* Gesto único con el dedo, que sigue al dedo mientras arrastrás:
-     - de costado dentro de un posteo con varias fotos: arrastra las fotos del posteo;
-       en la primera/última foto (o en historias y reels) arrastra el teléfono entero
-       y al soltar pasa a la pieza siguiente o anterior;
+     - de costado sobre las fotos de un posteo con varias: solo pasa las fotos del posteo
+       (en la primera/última se resiste, no cambia de pieza);
+     - de costado en cualquier otro lado (afuera del teléfono, o en historias y reels):
+       arrastra el teléfono entero y al soltar pasa a la pieza siguiente o anterior;
      - hacia abajo: saca la pieza, como una historia de Instagram. */
   (function () {
     const caja = visor.querySelector(".caja");
@@ -477,8 +478,10 @@
     function pista() { return cPan && cTotal > 1 ? cPan.querySelector(".pista-c") : null; }
     visor.addEventListener("pointerdown", e => {
       if (!visor.classList.contains("abierto") || e.button > 0) return;
-      if (e.target.closest(".ctrl, .cerrar, .sonido, .c-ant, .c-sig, a")) return;
-      g = { x0: e.clientX, y0: e.clientY, t0: performance.now(), eje: null, modo: null, dx: 0, dy: 0, id: e.pointerId };
+      if (e.target.closest(".ctrl, .cerrar, .sonido, a")) return;
+      // si el dedo arranca sobre las fotos de un posteo con varias, ese gesto es solo del posteo
+      const enPost = !!(pista() && e.target.closest(".carrusel"));
+      g = { x0: e.clientX, y0: e.clientY, t0: performance.now(), eje: null, modo: null, dx: 0, dy: 0, id: e.pointerId, enPost };
     });
     addEventListener("pointermove", e => {
       if (!g || e.pointerId !== g.id) return;
@@ -490,15 +493,16 @@
         else return;
         hPausa = true;
         if (g.eje === "x") {
-          const p = pista(), n = cIdx + (g.dx < 0 ? 1 : -1);
-          g.modo = p && n >= 0 && n < cTotal ? "carrusel" : "pieza";
-          if (g.modo === "carrusel") p.style.transition = "none";
+          g.modo = g.enPost ? "carrusel" : "pieza";
+          if (g.modo === "carrusel") pista().style.transition = "none";
         } else g.modo = "bajar";
         caja.style.transition = "none"; visor.style.transition = "none";
       }
       if (g.modo === "carrusel") {
         const p = pista(), w = p.parentNode.clientWidth;
-        p.style.transform = `translateX(${-cIdx * w + g.dx}px)`;
+        // en la primera o la última foto el posteo se resiste (no pasa a otra pieza)
+        const borde = (g.dx > 0 && cIdx === 0) || (g.dx < 0 && cIdx === cTotal - 1);
+        p.style.transform = `translateX(${-cIdx * w + (borde ? g.dx / 4 : g.dx)}px)`;
       } else if (g.modo === "pieza") {
         caja.style.transform = `translateX(${g.dx}px)`;
       } else {
