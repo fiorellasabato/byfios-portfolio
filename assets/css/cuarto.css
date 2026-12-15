@@ -23,7 +23,7 @@ html, body { height: 100%; overflow: hidden; background: #c9d9cd; }
 }
 
 /* ---------- escena escalada ---------- */
-.escena { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.escena { position: fixed; left: 0; top: 0; transform-origin: 0 0; }
 .obj {
   position: absolute; display: block; pointer-events: none;
   transition: transform .35s cubic-bezier(.3,1.6,.5,1), filter .35s;
