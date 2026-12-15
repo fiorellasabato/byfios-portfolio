@@ -90,6 +90,11 @@
   .ficha .carac li::before { content: "· "; }
   .ficha .fdesc { font-size: 12.5px; line-height: 1.55; margin: 14px 0 0; }
   .ficha dd, .ficha .carac li, .ficha .fdesc { text-wrap: pretty; hyphens: manual; }
+  /* deslizar con el dedo: el gesto horizontal es nuestro, el vertical sigue scrolleando la ficha */
+  .ficha { touch-action: pan-y; }
+  .ficha.abierta > :not(.cerrar) { transform: translateX(var(--dx, 0px)); }
+  .ficha .visor > * { transform: translateX(var(--dv, 0px)); }
+  .ficha.suelta > :not(.cerrar), .ficha.suelta .visor > * { transition: transform .28s cubic-bezier(.2,.8,.2,1); }
   .ficha .cerrar { position: absolute; top: 12px; right: 16px; font-size: 32px; line-height: 1; width: 44px; height: 44px; border: 0; }
   @media (max-width: 760px) {
     .ficha.abierta { grid-template-columns: 1fr; grid-template-rows: auto 46vh auto auto auto; grid-template-areas: "nombre" "visor" "vistas" "texto" "nav"; padding: 56px 6vw 24px; overflow-y: auto; }
@@ -331,6 +336,51 @@
   addEventListener("keydown", e => { if (!ficha.classList.contains("abierta")) return;
     if (e.key === "Escape") cerrar(); if (e.key === "ArrowLeft") mostrar(actual - 1); if (e.key === "ArrowRight") mostrar(actual + 1); });
   addEventListener("resize", () => { if (ficha.classList.contains("abierta")) verVista(vista); });
+
+  /* Deslizar con el dedo adentro de la ficha (sigue al dedo):
+     - sobre la imagen, si el pack tiene varias: pasa las imágenes 1, 2, 3 (en la primera/última se resiste);
+     - en cualquier otro lado (o si tiene una sola imagen): pasa al pack anterior/siguiente. */
+  (function () {
+    let g = null, recien = false;
+    const pone = (k, v) => ficha.style.setProperty(k, v);
+    ficha.addEventListener("pointerdown", e => {
+      if (e.pointerType === "mouse" || e.target.closest(".cerrar")) return;
+      g = { x0: e.clientX, y0: e.clientY, t0: performance.now(), eje: null, dx: 0, id: e.pointerId,
+            enFoto: vistas.length > 1 && !!e.target.closest("#visor") };
+    });
+    ficha.addEventListener("pointermove", e => {
+      if (!g || e.pointerId !== g.id) return;
+      const dx = e.clientX - g.x0, dy = e.clientY - g.y0;
+      if (!g.eje) {
+        if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.2) { g.eje = "x"; ficha.classList.remove("suelta"); }
+        else if (Math.abs(dy) > 10) { g = null; return; }
+        else return;
+      }
+      g.dx = dx;
+      if (g.enFoto) { const borde = (dx > 0 && vista === 0) || (dx < 0 && vista === vistas.length - 1); pone("--dv", (borde ? dx / 4 : dx) + "px"); }
+      else pone("--dx", dx + "px");
+    });
+    function soltar(e) {
+      if (!g || e.pointerId !== g.id) return;
+      const { eje, dx, t0, enFoto } = g; g = null;
+      if (eje !== "x") return;
+      recien = true; setTimeout(() => recien = false, 80);
+      const pasa = Math.abs(dx) > 60 || Math.abs(dx) / Math.max(1, performance.now() - t0) > .45, dir = dx < 0 ? 1 : -1;
+      const prop = enFoto ? "--dv" : "--dx";
+      const puede = enFoto ? (vista + dir >= 0 && vista + dir < vistas.length) : true;
+      ficha.classList.add("suelta");
+      if (!pasa || !puede) { pone(prop, "0px"); return; }
+      // sale hacia el costado del gesto y entra lo nuevo desde el otro lado
+      pone(prop, (-dir * innerWidth) + "px");
+      setTimeout(() => {
+        if (enFoto) verVista(vista + dir); else mostrar(actual + dir);
+        ficha.classList.remove("suelta"); pone(prop, (dir * innerWidth) + "px"); ficha.offsetWidth;
+        ficha.classList.add("suelta"); pone(prop, "0px");
+      }, 200);
+    }
+    ficha.addEventListener("pointerup", soltar); ficha.addEventListener("pointercancel", soltar);
+    ficha.addEventListener("click", e => { if (recien) { e.stopImmediatePropagation(); e.preventDefault(); } }, true);
+  })();
   cajaAnios.querySelector('[data-a=""]').classList.add("on");
   grilla(); cono(); lamp.querySelector("img").addEventListener("load", cono); addEventListener("load", cono); requestAnimationFrame(cuadro);
   let tm; addEventListener("resize", () => { clearTimeout(tm); tm = setTimeout(grilla, 120); });
