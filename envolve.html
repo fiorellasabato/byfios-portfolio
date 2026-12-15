@@ -22,7 +22,7 @@
   .escena { position: sticky; top: 0; height: 100vh; overflow: hidden; }
   .fondo { position: absolute; inset: 0; }
   .pack { position: absolute; left: 0; top: 0; height: 64vh; aspect-ratio: 876 / 1769; will-change: transform; transform-origin: 100% 100%;
-    background: url("assets/img/works/envolve/hoja.webp") 0 0 / 259.817% auto no-repeat; }  /* hoja: pack + los 4 relojes */
+    background: url("assets/img/works/envolve/p/hoja-112.webp") 0 0 / 100% 100% no-repeat; }  /* el pack, en su propia imagen */
   .marca { position: absolute; left: 7.5vw; bottom: 10vh; color: #fdc1d7; opacity: 0; transition: opacity .6s, translate .6s; translate: 0 12px; pointer-events: none; }
   @media (max-width: 760px) { .pack { height: 30vh; } }
   .marca.ver { opacity: 1; translate: 0 0; }
@@ -686,6 +686,45 @@
   </div>
 </section>
 <div class="pista" id="pista">scrolleá</div>
+<script>
+/* Calidad de imagen: las hojas (hoja.webp, hoja2.webp) eran planchas gigantes y muy comprimidas.
+   Cada pieza ahora tiene su propia imagen, rehecha desde el archivo original (hasta 2,5 veces más definida).
+   El resto del código sigue hablando en coordenadas de la hoja: acá se traduce, antes de que se pinte. */
+(() => {
+  const P = "assets/img/works/envolve/p/", HOJA = [[2276, 16380], [2276, 9230]];
+  const R = [[0,0,1769,900,1350,"hoja-000"],[0,0,3119,489,700,"hoja-001"],[0,0,3819,900,1125,"hoja-002"],[0,0,4990,610,600,"hoja-003"],[0,0,5590,800,1200,"hoja-004"],[0,0,6800,325,560,"hoja-005"],[0,0,7360,800,1200,"hoja-006"],[0,0,8982,800,1067,"hoja-007"],[0,0,10150,480,560,"hoja-008"],[0,0,11375,484,975,"hoja-009"],[0,0,12350,498,560,"hoja-010"],[0,0,12910,589,900,"hoja-011"],[0,0,13810,800,1200,"hoja-012"],[0,0,15010,303,500,"hoja-013"],[0,0,15510,427,870,"hoja-014"],[0,94,10710,672,662,"hoja-015"],[0,311,15010,303,500,"hoja-016"],[0,331,6800,325,560,"hoja-017"],[0,427,15510,169,870,"hoja-018"],[0,482,11375,191,975,"hoja-019"],[0,488,10150,482,560,"hoja-020"],[0,499,3119,487,700,"hoja-021"],[0,504,12350,520,560,"hoja-022"],[0,590,12910,196,900,"hoja-023"],[0,596,15510,166,870,"hoja-024"],[0,619,4990,611,600,"hoja-025"],[0,622,15010,303,500,"hoja-026"],[0,662,6800,325,560,"hoja-027"],[0,672,11375,188,975,"hoja-028"],[0,762,15510,428,870,"hoja-029"],[0,786,12910,197,900,"hoja-030"],[0,800,5590,453,975,"hoja-031"],[0,800,6565,453,180,"hoja-032"],[0,800,7360,484,975,"hoja-033"],[0,800,8335,484,192,"hoja-034"],[0,800,8982,482,975,"hoja-035"],[0,800,9957,482,191,"hoja-036"],[0,859,11375,481,975,"hoja-037"],[0,876,0,700,700,"hoja-038"],[0,876,700,700,700,"hoja-039"],[0,900,1769,477,975,"hoja-040"],[0,900,2744,477,186,"hoja-041"],[0,900,3819,484,975,"hoja-042"],[0,900,4794,484,192,"hoja-043"],[0,934,15010,303,500,"hoja-044"],[0,977,10150,482,560,"hoja-045"],[0,983,12910,589,900,"hoja-046"],[0,993,6800,321,560,"hoja-047"],[0,996,3119,488,700,"hoja-048"],[0,1029,12350,520,560,"hoja-049"],[0,1190,15510,427,165,"hoja-050"],[0,1240,4990,610,600,"hoja-051"],[0,1254,5590,179,975,"hoja-052"],[0,1280,8982,193,975,"hoja-053"],[0,1282,7360,193,975,"hoja-054"],[0,1322,6800,322,560,"hoja-055"],[0,1348,11375,484,188,"hoja-056"],[0,1377,1769,189,975,"hoja-057"],[0,1382,3819,193,975,"hoja-058"],[0,1434,5590,179,975,"hoja-059"],[0,1466,10150,480,560,"hoja-060"],[0,1472,8982,217,975,"hoja-061"],[0,1474,7360,190,975,"hoja-062"],[0,1554,12350,520,560,"hoja-063"],[0,1565,1769,185,975,"hoja-064"],[0,1573,12910,589,197,"hoja-065"],[0,1574,3819,190,975,"hoja-066"],[0,1576,0,700,700,"hoja-067"],[0,1576,700,700,700,"hoja-068"],[0,1614,5590,452,975,"hoja-069"],[0,1621,15510,580,870,"hoja-070"],[0,1652,6800,322,560,"hoja-071"],[0,1663,7360,484,975,"hoja-072"],[0,1688,8982,478,975,"hoja-073"],[0,1749,1769,472,975,"hoja-074"],[0,1763,3819,484,975,"hoja-075"],[0,1832,15010,161,161,"hoja-076"],[0,1832,15174,161,160,"hoja-077"],[0,1832,15337,161,162,"hoja-078"],[1,0,0,491,560,"hoja2-079"],[1,0,1636,479,975,"hoja2-080"],[1,0,2620,800,1200,"hoja2-081"],[1,0,3840,505,600,"hoja2-082"],[1,0,4450,589,900,"hoja2-083"],[1,0,5360,800,1200,"hoja2-084"],[1,0,6570,750,1031,"hoja2-085"],[1,0,7796,590,676,"hoja2-086"],[1,0,8665,339,560,"hoja2-087"],[1,346,8665,339,560,"hoja2-088"],[1,479,1636,190,975,"hoja2-089"],[1,499,0,491,560,"hoja2-090"],[1,512,3840,505,600,"hoja2-091"],[1,590,4450,196,900,"hoja2-092"],[1,592,7653,840,962,"hoja2-093"],[1,668,1636,189,975,"hoja2-094"],[1,692,8665,339,560,"hoja2-095"],[1,758,6570,750,1031,"hoja2-096"],[1,786,4450,197,900,"hoja2-097"],[1,810,570,590,359,"hoja2-098"],[1,856,1636,478,975,"hoja2-099"],[1,983,4450,589,900,"hoja2-100"],[1,998,0,491,560,"hoja2-101"],[1,1024,3840,505,600,"hoja2-102"],[1,1038,8665,339,560,"hoja2-103"],[1,1334,1636,479,188,"hoja2-104"],[1,1384,8665,339,560,"hoja2-105"],[1,1404,570,805,509,"hoja2-106"],[1,1434,7653,840,962,"hoja2-107"],[1,1516,6570,750,1031,"hoja2-108"],[1,1546,0,491,560,"hoja2-109"],[1,1573,4450,589,197,"hoja2-110"],[1,1730,8665,339,560,"hoja2-111"],[0,0,0,876,1769,"hoja-112"]];   // [hoja, x, y, ancho, alto, archivo]
+  const hojaDe = new WeakMap(), mio = new WeakMap();
+  const cual = el => {
+    if (hojaDe.has(el)) return hojaDe.get(el);
+    const m = getComputedStyle(el).backgroundImage.match(/envolve\/(hoja2?)\.webp/);
+    const h = m ? (m[1] === "hoja" ? 0 : 1) : -1; hojaDe.set(el, h); return h;
+  };
+  function traducir(el) {
+    const s = el.style, yo = mio.get(el);
+    if (yo && s.backgroundSize === yo[0] && s.backgroundPosition === yo[1]) return;   // es lo que escribí yo
+    // si la página cambió solo uno de los dos valores, el otro sigue siendo el suyo de antes (en coordenadas de la hoja)
+    const tSz = yo && s.backgroundSize === yo[0] ? yo[2] : s.backgroundSize, tPs = yo && s.backgroundPosition === yo[1] ? yo[3] : s.backgroundPosition;
+    if (!tSz || !tPs) return;
+    const h = cual(el); if (h < 0) return;
+    const sz = tSz.split(" ").map(parseFloat), ps = tPs.split(" ").map(parseFloat);
+    if (sz.length < 2 || ps.length < 2 || !sz[0]) return;
+    const kx = sz[0] / HOJA[h][0], ky = sz[1] / HOJA[h][1];
+    const w = el.offsetWidth || 1, hh = el.offsetHeight || 1;
+    const X0 = -ps[0] / kx, Y0 = -ps[1] / ky, X1 = X0 + w / kx, Y1 = Y0 + hh / ky;
+    let mejor = null, area = 0;
+    for (const r of R) { if (r[0] !== h) continue;
+      const a = Math.max(0, Math.min(X1, r[1] + r[3]) - Math.max(X0, r[1])) * Math.max(0, Math.min(Y1, r[2] + r[4]) - Math.max(Y0, r[2]));
+      if (a > area) { area = a; mejor = r; } }
+    if (!mejor) return;
+    const nsz = `${(mejor[3] * kx).toFixed(2)}px ${(mejor[4] * ky).toFixed(2)}px`;
+    const nps = `${(ps[0] + mejor[1] * kx).toFixed(2)}px ${(ps[1] + mejor[2] * ky).toFixed(2)}px`;
+    s.backgroundImage = `url("${P}${mejor[5]}.webp")`; s.backgroundSize = nsz; s.backgroundPosition = nps;
+    mio.set(el, [s.backgroundSize, s.backgroundPosition, tSz, tPs]);
+  }
+  new MutationObserver(rs => { for (const r of rs) if (r.target.nodeType === 1) traducir(r.target); })
+    .observe(document.documentElement, { subtree: true, attributes: true, attributeFilter: ["style"] });
+})();
+</script>
 <script>
 (function () {
   const $ = id => document.getElementById(id), rec = $("rec"), pack = $("pack");
