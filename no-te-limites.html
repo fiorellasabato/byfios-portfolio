@@ -1,0 +1,735 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No te limites — Fiorella Sabato</title>
+<link rel="icon" href="assets/img/room/cuaderno.webp">
+<link rel="stylesheet" href="assets/css/base.css">
+<style>
+  @font-face { font-family: "Rubik NTL"; src: url("assets/fonts/rubik-variable.woff2") format("woff2"); font-weight: 300 900; font-style: normal; font-display: swap; }
+  @font-face { font-family: "Rubik NTL"; src: url("assets/fonts/rubik-italic.woff2") format("woff2"); font-weight: 300 900; font-style: italic; font-display: swap; }
+  @font-face { font-family: "Duck Tiger"; src: url("assets/fonts/duck-tiger.woff2") format("woff2"); font-display: swap; }
+  @font-face { font-family: "Caveat Brush"; src: url("assets/fonts/caveat-brush.woff2") format("woff2"); font-display: swap; }
+  @font-face { font-family: "Ed Lavonia"; src: url("assets/fonts/ed-lavonia.woff2") format("woff2"); font-display: swap; }
+
+  :root { --papel: #fcfbf8; --rosa: #d93d70; --rosa-s: #e0538a; --turq-c: #a3d5da; --turq-t: #13838a;
+    --sombra: drop-shadow(1.2vh 1.6vh .8vh rgba(0,0,0,.27)); }
+  html, body { margin: 0; background: var(--papel); }
+  body { overflow-x: hidden; }
+  .volver { background: rgba(252,251,248,.95); border-color: var(--azul); color: var(--azul); z-index: 70; }
+  img { display: block; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+  /* collage: cada recorte se "pega" (aparece girado y se acomoda) */
+  @keyframes pegar { 0% { opacity: 0; transform: translateY(-1.2vh) rotate(-7deg); } 40% { opacity: 1; } 70% { transform: translateY(0) rotate(1.5deg); } 100% { opacity: 1; transform: none; } }
+
+  /* ——— 1 · portada ——— */
+  .portada { position: relative; height: 100vh; height: 100svh; min-height: 520px; overflow: hidden;
+    background: url("assets/img/works/no-te-limites/fondo.webp") 50% 50% / cover; }
+  .portada::before { content: ""; position: absolute; inset: -6%; background: inherit; animation: respira 18s ease-in-out infinite alternate; }
+  @keyframes respira { to { transform: translate(-2.5%, 1.5%) rotate(1.2deg) scale(1.04); } }
+  .lettering { position: absolute; left: 53%; top: 55%; width: min(52vw, 1060px); aspect-ratio: 746 / 314; translate: -50% -50%; }
+  .lettering img { position: absolute; height: auto; opacity: 0; }
+  .lettering.va img { animation: pegar .55s cubic-bezier(.3,.9,.3,1) both; }
+  .lettering .l-no { left: 45.7%; top: 12.7%; width: 24.1%; }
+  .lettering .l-te { left: 75.3%; top: 0; width: 15.5%; }
+  .lettering .l-limites { left: 0; top: 15.9%; width: 100%; }
+  .lettering.va .l-no { animation-delay: .35s; }
+  .lettering.va .l-te { animation-delay: .8s; }
+  .lettering.va .l-limites { animation-delay: 1.25s; }
+
+
+  /* qué hice en el proyecto: etiquetas debajo del lettering */
+  .hice { position: absolute; left: 53%; top: calc(55% + min(52vw, 1060px) * .21 + 4vh); translate: -50% calc(var(--s, 0) * -14vh); margin: 0; padding: 0; list-style: none;
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 12px; width: min(94vw, 1200px); }
+  .hice li { background: #fff; border: 1.5px solid var(--rosa-s); color: var(--rosa-s); font: italic 400 clamp(11px, 1.05vw, 16px)/1 "Rubik NTL", sans-serif; letter-spacing: .2em; text-transform: uppercase; padding: .75em 1.1em .7em; opacity: 0; }
+  .hice.va li { animation: pegar .45s cubic-bezier(.3,.9,.3,1) both; }
+
+  /* ——— 2 · fotos + no / te / límites en loop ——— */
+  .fotos3 { background: url("assets/img/works/no-te-limites/fondo.webp") 50% 50% / cover; position: relative; display: grid; grid-template-columns: repeat(3, 1fr); height: 42vw; overflow: hidden; }
+  .fotos3 .f { position: relative; overflow: hidden; clip-path: inset(0 100% 0 0); transition: clip-path .9s cubic-bezier(.6,0,.2,1); }
+  .fotos3 .f img { width: 100%; height: 100%; object-fit: cover; }
+  .fotos3 .f:nth-child(2) { transition-delay: .3s; } .fotos3 .f:nth-child(3) { transition-delay: .6s; }
+  .fotos3.va .f { clip-path: inset(0 0 0 0); }
+  .fotos3 .st { position: absolute; height: auto; opacity: 0; filter: drop-shadow(.4vw .5vw .35vw rgba(0,0,0,.2)); z-index: 2; }
+  .fotos3 .s-no { left: 23.3%; top: 8.8%; width: 14.1%; }
+  .fotos3 .s-te { left: 43.4%; top: 71%; width: 7.4%; }
+  .fotos3 .s-limites { left: 60.5%; top: 72.5%; width: 21.6%; }
+  .fotos3 .st.on { opacity: 1; animation: pegar .5s cubic-bezier(.3,.9,.3,1) both; }
+
+  /* ——— 3 · mensaje ——— */
+  .mensaje { display: grid; grid-template-columns: 57.6fr 42.4fr; min-height: max(31vw, 400px); }
+  .mensaje .texto { background: var(--turq-c); color: var(--turq-t); display: grid; align-content: center; padding: 4vw 6.9vw; }
+  .mensaje .txt { margin: 0; line-height: 1.05; }
+  .mensaje .linea { display: block; clip-path: inset(-20% 100% -20% 0); transition: clip-path .8s cubic-bezier(.6,0,.25,1); }
+  .mensaje.va .linea { clip-path: inset(-20% -5% -20% 0); }
+  .mensaje.va .linea:nth-child(2) { transition-delay: .45s; } .mensaje.va .linea:nth-child(3) { transition-delay: .9s; }
+  .mensaje.va .linea:nth-child(4) { transition-delay: 1.25s; } .mensaje.va .linea:nth-child(5) { transition-delay: 1.6s; }
+  .rk { font-family: "Rubik NTL", sans-serif; font-weight: 400; font-size: 2.72vw; letter-spacing: -.005em; }
+  .ed { font-family: "Ed Lavonia", cursive; font-size: 1.69em; line-height: .8; }
+  .cv { font-family: "Caveat Brush", cursive; font-size: 2.69vw; }
+  .dt { font-family: "Duck Tiger", sans-serif; font-size: 4.33vw; letter-spacing: .02em; }
+  .mensaje .lin-ed { font-size: 4.45vw; }
+  .mensaje .linea { line-height: 3.15vw; }
+  .mensaje .imagen { position: relative; overflow: hidden; background: url("assets/img/works/no-te-limites/fondo.webp") 0% 70% / cover; }
+  .mensaje .imagen img { position: absolute; height: auto; filter: var(--sombra); }
+  .mensaje .funda { left: 12%; top: 7%; height: 86% !important; width: auto; }
+  .mensaje .flor { left: 61%; top: 4%; height: 47% !important; width: auto; transform-origin: 50% 3%; }
+  .mensaje .cereza { left: 70%; top: 41%; height: 55% !important; width: auto; transform-origin: 50% 3%; }
+  .mensaje .imagen img { opacity: 0; }
+  .mensaje.va .funda { animation: pegar .6s .5s cubic-bezier(.3,.9,.3,1) both; }
+  .mensaje.va .flor { animation: colgar 1.6s 1.1s cubic-bezier(.3,.7,.3,1) both; }
+  .mensaje.va .cereza { animation: colgar 1.6s 1.45s cubic-bezier(.3,.7,.3,1) both; }
+  /* el charm se cuelga y se balancea hasta quedar derecho */
+  @keyframes colgar { 0% { opacity: 0; transform: translateY(-14%) rotate(0); } 15% { opacity: 1; transform: translateY(0) rotate(9deg); }
+    40% { transform: rotate(-5deg); } 62% { transform: rotate(2.5deg); } 82% { transform: rotate(-1deg); } 100% { opacity: 1; transform: none; } }
+
+  /* ——— 4 · estilos en scroll horizontal ——— */
+  .estilos { position: relative; }
+  .estilos .pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+  .estilos .cinta-est { display: flex; height: 100%; will-change: transform; }
+  .estilos .e { position: relative; height: 100%; flex: none; overflow: hidden; }
+  .estilos .e img { height: 100%; width: calc(100% + 8vh); max-width: none; object-fit: cover; translate: calc(var(--p, 0) * -8vh) 0; }
+  .estilos .etq { position: absolute; left: 2.4vh; bottom: 2.4vh; background: #fff; border: 1.5px solid var(--rosa-s); color: var(--rosa-s);
+    font: italic 400 clamp(13px, 2.4vh, 22px)/1 "Rubik NTL", sans-serif; letter-spacing: .2em; text-transform: uppercase; padding: 1.1vh 1.5vh 1vh; opacity: 0; }
+  .estilos .e.va .etq { animation: pegar .5s .15s cubic-bezier(.3,.9,.3,1) both; }
+
+
+  /* ——— 5 · esfera ——— */
+  .esfera-sec { position: relative; background: #fff; height: 100vh; height: 100svh; min-height: 560px; display: grid; place-items: center; overflow: hidden; }
+  .orbe { position: relative; width: min(64vh, 46vw); aspect-ratio: 1; }
+  .orbe .bola { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; cursor: pointer; touch-action: pan-y; -webkit-tap-highlight-color: transparent; }
+  .orbe img.bola { pointer-events: none; }
+  .orbe canvas.bola { opacity: 0; transition: opacity .3s; }
+  .orbe.gl canvas.bola { opacity: 1; }
+  .anillo { position: absolute; inset: -13%; width: 126%; height: 126%; pointer-events: none; overflow: visible; animation: girar 46s linear infinite; }
+  .anillo text { font: italic 300 3.3px "Rubik NTL", sans-serif; letter-spacing: .3em; fill: var(--turq-t); text-transform: uppercase; }
+  @keyframes girar { to { transform: rotate(360deg); } }
+  .colores { position: absolute; inset: 0; pointer-events: none; z-index: 5; }
+  .color { position: absolute; translate: -50% -115%; border: 0; padding: 14px 20px 13px; font: 500 clamp(15px, 1.3vw, 19px)/1 "Rubik NTL", sans-serif;
+    letter-spacing: .04em; cursor: copy; filter: var(--sombra); pointer-events: auto; white-space: nowrap; animation: pegar .45s cubic-bezier(.3,.9,.3,1) both; }
+  .color.copiado::after { content: " · copiado"; font-weight: 300; }
+
+
+  /* ——— 6 · tipografías en loop ——— */
+  .tipos { background: #1AA3A5; color: #a3d5da; overflow: hidden; height: max(12.6vw, 96px); display: flex; align-items: center; }
+  .tipos .rueda { display: flex; flex: none; animation: correr 26s linear infinite; }
+  .tipos .grupo { display: flex; align-items: center; flex: none; gap: max(7vw, 34px); padding-right: max(7vw, 34px); }
+  .tipos span { flex: none; white-space: nowrap; line-height: 1; }
+  .t-rubik { font: 300 clamp(26px, 3.2vw, 52px) "Rubik NTL", sans-serif; letter-spacing: .2em; }
+  .t-ed { font: 400 clamp(40px, 5.6vw, 92px) "Ed Lavonia", cursive; padding: 0 .3em .1em; }
+  .t-cv { font: 400 clamp(34px, 3.9vw, 64px) "Caveat Brush", cursive; }
+  .t-dt { font: 400 clamp(44px, 5.2vw, 86px) "Duck Tiger", sans-serif; }
+  @keyframes correr { to { transform: translateX(-50%); } }
+
+
+  /* ——— 7 · estas fiestas ——— */
+  .fiestas { background: url("assets/img/works/no-te-limites/rayas-rosa.webp") 50% 50% / cover; overflow: hidden; }
+  .fiestas .caja { position: relative; width: 100%; aspect-ratio: 1201 / 509; margin: 0 auto; container-type: inline-size; }
+  .fiestas .escrito { position: absolute; left: 0; right: 0; top: 5.2%; margin: 0; text-align: center; color: #fff; font: 400 12.9cqw/1 "Caveat Brush", cursive; white-space: nowrap; }
+  .fiestas .escrito i { font-style: normal; opacity: 0; display: inline-block; clip-path: inset(0 100% 0 0); }
+  .fiestas.va .escrito i { animation: trazo .22s linear both; animation-delay: calc(var(--k) * .085s); }
+  @keyframes trazo { 0% { opacity: 1; clip-path: inset(0 100% 0 0); } 100% { opacity: 1; clip-path: inset(-10% -10% -10% 0); } }
+  .fiestas img { position: absolute; height: auto; opacity: 0; }
+  .fiestas.va img { animation: pegar .55s cubic-bezier(.3,.9,.3,1) both; }
+  .fiestas .f-no { left: 7.7%; top: 61.9%; width: 14%; }
+  .fiestas .f-te { left: 24.6%; top: 54.8%; width: 9.1%; }
+  .fiestas .f-limites { left: 36.6%; top: 36%; width: 55.5%; }
+  .fiestas.va .f-no { animation-delay: 1.35s; } .fiestas.va .f-te { animation-delay: 1.7s; } .fiestas.va .f-limites { animation-delay: 2.05s; }
+
+  /* ——— 8 · piezas impresas ——— */
+  .piezas { background: #fff; padding: 4vw 0 6vw; }
+  .mesa-p { position: relative; width: min(94%, 1100px); margin: 0 auto; aspect-ratio: 342 / 761; container-type: inline-size; }
+  .pzg { position: absolute; margin: 0; will-change: transform; }
+  .piezas { overflow: hidden; }
+  .pzg img { display: block; width: 100%; height: auto; cursor: zoom-in; position: relative; z-index: 1; }
+  .pzg.bolsa::after { content: ""; position: absolute; left: 4%; right: 4%; bottom: -2.5%; height: 9%; background: radial-gradient(ellipse at center, rgba(40,30,25,.42) 0%, rgba(40,30,25,.18) 45%, transparent 70%); z-index: 0; }
+  .pzg .doble { position: relative; }
+  .pzg .doble img:first-child { width: 56%; }
+  .pzg .doble img + img { position: absolute; left: 50%; top: 10%; width: 50%; }
+  .pz-etq { position: absolute; top: calc(100% + .9em); background: #fff; border: 1.5px solid var(--rosa-s); color: var(--rosa-s); font: italic 400 max(7px, 1.75cqw)/1 "Rubik NTL", sans-serif;
+    letter-spacing: .16em; text-transform: uppercase; padding: .6em .8em .5em; white-space: nowrap; }
+  .pz-etq.izq { left: 4%; } .pz-etq.der { right: 4%; }
+
+
+  /* ——— 9 · combinalo ——— */
+  .combinalo { background: url("assets/img/works/no-te-limites/rayas-turq.webp") 50% 50% / cover; overflow: hidden; }
+  .combinalo .caja { position: relative; width: 100%; aspect-ratio: 911 / 385; container-type: inline-size; }
+  .cb { position: absolute; margin: 0; white-space: nowrap; line-height: 1; clip-path: inset(-30% 100% -30% -5%); }
+  .combinalo.va .cb { transition: clip-path 1.3s cubic-bezier(.5,0,.3,1); clip-path: inset(-30% -5% -30% -5%); }
+  .combinalo.va .cb-2 { transition-delay: 1.1s; transition-duration: .9s; }
+  .cb-1 { left: 8.6%; top: 19%; font: 400 19.5cqw "Ed Lavonia", cursive; color: #d93d70; --borde: .2em; }
+  .cb-2 { left: 31.5%; top: 55%; font: 400 10.6cqw "Duck Tiger", sans-serif; color: #111; --borde: .26em; }
+
+  /* ——— 10 · historias y reels ——— */
+  .redes { display: grid; grid-template-columns: 1fr 1fr; }
+  .redes .lado { display: grid; place-items: center; align-content: center; gap: 2.2vw; padding: 7vw 2vw 5vw; }
+  .redes .hist { background: #fff; color: #1aa3a5; }
+  .redes .reels { background: url("assets/img/works/no-te-limites/rayas-turq.webp") 50% 50% / cover; color: #fff; }
+  .visor { display: flex; align-items: center; gap: 2.6vw; }
+  .marco-h { position: relative; width: min(23vw, 38vh * .5625 * 1.9); aspect-ratio: 9 / 16; overflow: hidden; touch-action: pan-y; background: rgba(0,0,0,.06); }
+  .marco-h .cinta-h { display: flex; height: 100%; transition: transform .55s cubic-bezier(.4,0,.2,1); }
+  .marco-h .cinta-h > * { flex: none; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .fl { width: 34px; height: 34px; border: 1.5px solid currentColor; border-radius: 9px; background: none; color: inherit; display: grid; place-items: center; cursor: pointer; padding: 0; transition: transform .2s; }
+  .fl:hover { transform: translateY(-2px); }
+  .fl[disabled] { opacity: .3; cursor: default; transform: none; }
+  .fl .flecha { width: 18px; height: 18px; }
+  .puntos-h { display: flex; gap: 6px; }
+  .puntos-h i { width: 8px; height: 8px; border-radius: 50%; border: 1px solid currentColor; box-sizing: border-box; cursor: pointer; }
+  .puntos-h i.on { background: currentColor; }
+  .sonido-r { position: absolute; right: 7%; bottom: 4.5%; width: 34px; height: 30px; background: #fff; border: 1.5px solid var(--rosa); color: var(--rosa); display: grid; place-items: center; cursor: pointer; padding: 0; z-index: 2; }
+  .sonido-r svg { width: 20px; height: 20px; }
+  .sonido-r .onda { opacity: .25; } .sonido-r.on .onda { opacity: 1; }
+
+  /* ——— 11 · caja influencer ——— */
+  .caja-inf { display: grid; grid-template-columns: 40fr 60fr; height: 60vw; max-height: 100vh; }
+  .caja-inf .foto { overflow: hidden; } .caja-inf .foto img { width: 100%; height: 100%; object-fit: cover; }
+  .caja-inf .render { position: relative; background: url("assets/img/works/no-te-limites/fondo.webp") 30% 50% / cover; }
+  .caja-inf iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: transparent; }
+  .caja-inf .etq-c { position: absolute; right: 4%; top: 6%; z-index: 2; background: #fffaf5; border: 1.5px solid var(--rosa-s); color: var(--rosa-s); font: italic 400 clamp(13px, 1.6vw, 24px)/1 "Rubik NTL", sans-serif;
+    letter-spacing: .2em; text-transform: uppercase; padding: .6em .9em .55em; opacity: 0; pointer-events: none; }
+  .caja-inf.va .etq-c { animation: pegar .5s .4s cubic-bezier(.3,.9,.3,1) both; }
+
+
+  /* ——— 12 · hola, creator ——— */
+  .creator { position: relative; background: url("assets/img/works/no-te-limites/fondo.webp") 40% 50% / cover; height: 60vw; min-height: 560px; overflow: hidden; container-type: inline-size; }
+  .creator h2 { position: absolute; left: 6.6%; top: 20%; margin: 0; color: #fff; white-space: nowrap; font-weight: 400; line-height: 1; clip-path: inset(-30% 100% -30% -5%); }
+  .creator.va h2 { transition: clip-path 1.3s cubic-bezier(.5,0,.3,1); clip-path: inset(-30% -5% -30% -5%); }
+  .creator h2 .h1 { font: 400 8.6cqw "Caveat Brush", cursive; }
+  .creator h2 .h2 { font: 400 10.2cqw "Ed Lavonia", cursive; margin-left: .1em; }
+  .creator .bajada { position: absolute; left: 7%; top: 41%; margin: 0; color: #fff; font: 400 clamp(14px, 1.38cqw, 22px)/1.32 "Rubik NTL", sans-serif; opacity: 0; }
+  .creator.va .bajada { animation: pegar .6s 1.1s cubic-bezier(.3,.9,.3,1) both; }
+  .creator .u { position: absolute; height: auto; filter: drop-shadow(.8vh 1.1vh 0 rgba(58,42,34,.28)); opacity: 0; }
+  .creator.va .u { animation: pegar .5s cubic-bezier(.3,.9,.3,1) both; }
+  .creator .u-funda { left: 36%; top: 38.5%; width: 13.4%; animation-delay: 1.3s !important; }
+  .creator .u-correa { left: 50%; top: 43%; width: 7%; animation-delay: 1.45s !important; }
+  .creator .u-shell { left: 28.4%; top: 57%; width: 7%; animation-delay: 1.6s !important; }
+  .creator .u-popphone { left: 35%; top: 67.5%; width: 10.3%; animation-delay: 1.75s !important; }
+  .creator .u-calcos { left: 47%; top: 65.5%; width: 10.6%; animation-delay: 1.9s !important; }
+  .creator .guia { position: absolute; left: 63%; top: 8%; height: 84%; width: auto; aspect-ratio: 9 / 16; border: 0; background: transparent; opacity: 0; }
+  .creator.va .guia { animation: pegar .6s .5s cubic-bezier(.3,.9,.3,1) both; }
+
+  /* ——— 13 · banners web ——— */
+  .banners { position: relative; background: url("assets/img/works/no-te-limites/rayas-turq.webp") 50% 50% / cover; height: 61vw; min-height: 520px; overflow: hidden; container-type: inline-size; color: #fff; }
+  .banners .rot { position: absolute; background: #fffaf5; border: 1.5px solid #d93d70; color: #d93d70; font: italic 400 max(10px, 1.1cqw)/1 "Rubik NTL", sans-serif; letter-spacing: .22em; text-transform: uppercase; padding: .7em 1.4em .65em; }
+  .nave { position: absolute; left: 10.5%; top: 23%; width: 58%; background: #fffaf5; border: 1.5px solid #d93d70; border-radius: .9cqw; overflow: hidden; }
+  .nave .bar { position: relative; height: 2.6cqw; border-bottom: 1.5px solid #d93d70; }
+  .nave .bar i { position: absolute; top: 50%; width: .7cqw; height: .7cqw; margin-top: -.35cqw; border: 1.2px solid #d93d70; border-radius: 50%; box-sizing: border-box; }
+  .nave .bar i:nth-child(1) { left: 1.2cqw; } .nave .bar i:nth-child(2) { left: 2.3cqw; } .nave .bar i:nth-child(3) { left: 3.4cqw; }
+  .nave .bar b { position: absolute; left: 30%; right: 30%; top: 26%; bottom: 26%; border: 1.2px solid #d93d70; border-radius: 99px; }
+  .plant .nav-p { display: flex; align-items: center; gap: 3%; padding: 0 3.5%; height: 3.2cqw; }
+  .plant .nav-p img { height: 46%; width: auto; margin-right: auto; }
+  .plant .nav-p span { width: 6%; height: .28cqw; background: #d9cfc8; border-radius: 9px; }
+  .plant .nav-p em { width: 7%; height: 26%; border-top: 1.5px solid #b9aca4; border-bottom: 1.5px solid #b9aca4; }
+  .plant .grilla-p { display: grid; grid-template-columns: repeat(6, 1fr); gap: 2.2%; padding: 3% 3.5% 3.5%; }
+  .plant .grilla-p div i { display: block; aspect-ratio: 1; background: #efe8e2; border-radius: 6%; }
+  .plant .grilla-p div s { display: block; height: .35cqw; margin-top: 9%; width: 80%; background: #e2d9d2; border-radius: 9px; } .plant .grilla-p div s + s { width: 45%; }
+  .tel-b { position: absolute; left: 74%; top: 23%; width: 16.5%; aspect-ratio: 1 / 2.02; background: #fffaf5; border: 1.5px solid #d93d70; border-radius: 2.2cqw; overflow: hidden; }
+  .tel-b .parlante { height: 2.2cqw; display: grid; place-items: center; } .tel-b .parlante i { width: 22%; height: .45cqw; border: 1.2px solid #d93d70; border-radius: 9px; }
+  .tel-b .pant-b { position: absolute; left: 4%; right: 4%; top: 2.2cqw; bottom: 3.2cqw; overflow: hidden; border-top: 1.5px solid #d93d70; border-bottom: 1.5px solid #d93d70; }
+  .tel-b .home { position: absolute; left: 50%; bottom: .8cqw; width: 1.5cqw; height: 1.5cqw; margin-left: -.75cqw; border: 1.2px solid #d93d70; border-radius: 50%; box-sizing: border-box; }
+  .tel-b .nav-p { height: 2.6cqw; padding: 0 6%; } .tel-b .nav-p img { height: 50%; }
+  .tel-b .grilla-p { grid-template-columns: repeat(2, 1fr); gap: 6%; padding: 7%; }
+  .vent { overflow: hidden; }
+  .vent .pista-b { display: flex; transition: transform .6s cubic-bezier(.4,0,.2,1); }
+  .vent .pista-b img { flex: none; width: 100%; height: auto; display: block; }
+  .banners .fl { position: absolute; top: 52%; translate: 0 -50%; color: #fff; }
+  .banners .fl.ant { left: 4%; } .banners .fl.sig { right: 3%; }
+  .banners .puntos-h { position: absolute; left: 50%; bottom: 6%; translate: -50% 0; color: #fff; }
+
+  /* ——— celular ——— */
+  @media (max-width: 760px) {
+    .lettering { width: 88vw; left: 50%; top: 46%; }
+    .hice { left: 50%; top: calc(46% + 88vw * .21 + 5vh); width: 92vw; gap: 8px; } .hice li { font-size: 10px; }
+    .fotos3 { height: 66vw; }
+    .fotos3 .s-no { width: 19%; left: 21%; top: 7%; }
+    .fotos3 .s-te { width: 10.5%; left: 42%; top: 64%; }
+    .fotos3 .s-limites { width: 30%; left: 59%; top: 70%; }
+    .mensaje { grid-template-columns: 1fr; }
+    .mensaje .texto { padding: 13vw 8vw; }
+    .rk { font-size: 5.3vw; } .cv { font-size: 5.25vw; } .dt { font-size: 8.45vw; } .mensaje .lin-ed { font-size: 8.7vw; } .mensaje .linea { line-height: 6.15vw; }
+    .mensaje .imagen { height: 92vw; background-position: 0% 70%; }
+    .mensaje .funda { left: 10%; top: 8%; }
+
+    .fiestas { padding: 9vw 0; }
+    .creator { height: auto; min-height: 0; padding: 26vw 7vw 12vw; display: grid; gap: 7vw; }
+    .creator h2, .creator .bajada, .creator .u, .creator .guia { position: relative; left: auto; top: auto; }
+    .creator h2 .h1 { font-size: 15vw; } .creator h2 .h2 { font-size: 17vw; }
+    .creator .bajada { font-size: 4.2vw; }
+    .creator .prods { position: relative; height: 92vw; }
+    .creator .u { position: absolute; }
+    .creator .u-funda { left: 30%; top: 0; width: 34%; } .creator .u-correa { left: 70%; top: 7%; width: 15%; } .creator .u-shell { left: 4%; top: 40%; width: 21%; }
+    .creator .u-popphone { left: 25%; top: 53%; width: 26%; } .creator .u-calcos { left: 59%; top: 50%; width: 28%; }
+    .creator .guia { width: 100%; height: auto; aspect-ratio: 9 / 16; }
+    .banners { height: auto; min-height: 0; padding: 16vw 4vw 22vw; display: grid; gap: 4vw; justify-items: center; }
+    .banners .rot, .nave, .tel-b { position: relative; left: auto; top: auto; }
+    .nave { width: 92vw; border-radius: 2.4vw; } .nave .bar { height: 6.5vw; } .nave .bar i { width: 1.8vw; height: 1.8vw; margin-top: -.9vw; }
+    .nave .bar i:nth-child(1) { left: 3vw; } .nave .bar i:nth-child(2) { left: 5.6vw; } .nave .bar i:nth-child(3) { left: 8.2vw; }
+    .plant .nav-p { height: 7vw; } .plant .grilla-p div s { height: 1vw; }
+    .tel-b { width: 56vw; border-radius: 7vw; } .tel-b .parlante { height: 7vw; } .tel-b .parlante i { height: 1.4vw; }
+    .tel-b .pant-b { top: 7vw; bottom: 10vw; } .tel-b .home { width: 5vw; height: 5vw; margin-left: -2.5vw; bottom: 2.5vw; }
+    .tel-b .nav-p { height: 8vw; }
+    .banners .rot { font-size: 11px; margin-top: 4vw; left: auto !important; top: auto !important; justify-self: start; margin-left: 0; }
+    .banners { justify-items: start; padding-left: 4vw; padding-right: 4vw; } .banners .tel-b { justify-self: center; }
+    .banners .fl { top: auto; bottom: 7vw; translate: none; } .banners .fl.ant { left: 22vw; } .banners .fl.sig { right: 22vw; }
+    .banners .puntos-h { bottom: 10vw; }
+    .mesa-p { width: 100%; aspect-ratio: 100 / 645; }
+    .mesa-p .pzg:nth-child(1) { left: 6% !important; top: 0.62% !important; width: 62% !important; }
+    .mesa-p .pzg:nth-child(2) { left: 32% !important; top: 18.29% !important; width: 62% !important; }
+    .mesa-p .pzg:nth-child(3) { left: 6% !important; top: 35.97% !important; width: 66% !important; }
+    .mesa-p .pzg:nth-child(4) { left: 28% !important; top: 52.56% !important; width: 66% !important; }
+    .mesa-p .pzg:nth-child(5) { left: 8% !important; top: 70.08% !important; width: 30% !important; }
+    .mesa-p .pzg:nth-child(6) { left: 8% !important; top: 83.72% !important; width: 80% !important; }
+    .mesa-p .pzg:nth-child(7) { left: 46% !important; top: 69.30% !important; width: 46% !important; }
+    .pz-etq { font-size: 10px; }
+    .redes { grid-template-columns: 1fr; }
+    .redes .lado { padding: 12vw 2vw 10vw; gap: 5vw; }
+    .marco-h { width: 58vw; }
+    .visor { gap: 3.5vw; }
+    .caja-inf { grid-template-columns: 1fr; height: auto; max-height: none; }
+    .caja-inf .foto { height: 115vw; } .caja-inf .render { height: 100vw; }
+    .esfera-sec { height: auto; min-height: 0; padding: 30vw 0 18vw; align-content: start; }
+    .orbe { width: 70vw; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .portada::before, .tipos .rueda { animation: none; }
+    .cb, .creator h2 { clip-path: none !important; } .creator .bajada, .creator .u, .creator .guia { opacity: 1 !important; animation: none !important; }
+    .etq-c { opacity: 1 !important; animation: none !important; }
+    .fiestas img, .fiestas .escrito i, .pzg { opacity: 1 !important; transform: none !important; animation: none !important; clip-path: none !important; }
+    .lettering img, .hice li, .fotos3 .st, .mensaje .imagen img, .estilos .etq { opacity: 1 !important; animation: none !important; }
+    .fotos3 .f, .mensaje .linea { clip-path: none !important; transition: none; }
+  }
+
+  /* ——— todo responde al scroll: cada sección recibe --p (0 → 1 mientras entra) y --y (posición respecto del centro) ——— */
+  .sc [style*="--a"], .sc .sp { --t: clamp(0, calc((var(--p, 1) - var(--a, 0)) / (var(--b, 1) - var(--a, 0))), 1); }
+  /* 1 · portada: al bajar, las palabras se separan y el lettering sube más lento que la página */
+  .portada .lettering { translate: -50% calc(-50% - var(--s, 0) * 22vh); }
+  .portada .l-no { translate: calc(var(--s, 0) * -3vw) calc(var(--s, 0) * -7vh); }
+  .portada .l-te { translate: calc(var(--s, 0) * 4vw) calc(var(--s, 0) * -12vh); }
+  .portada .l-limites { translate: 0 calc(var(--s, 0) * 5vh); }
+  .portada::before { translate: 0 calc(var(--s, 0) * 12vh); }
+  /* 2 · las fotos se abren de izquierda a derecha según el scroll */
+  .fotos3 .f { transition: none !important; clip-path: inset(0 calc((1 - var(--t)) * 100%) 0 0) !important; }
+  .fotos3 .f img { translate: 0 calc(var(--y, 0) * -4%); scale: 1.1; }
+  /* 3 · el texto se escribe y los charms se cuelgan con el scroll */
+  .mensaje .linea { transition: none !important; clip-path: none !important; }
+  .mensaje .imagen img { animation: none !important; opacity: var(--t) !important; }
+  .mensaje .funda { translate: 0 calc((1 - var(--t)) * 10vh); }
+  .mensaje .flor, .mensaje .cereza { translate: 0 calc((1 - var(--t)) * -6vh); rotate: calc((1 - var(--t)) * 16deg); }
+  .mensaje .imagen { background-position: 0% clamp(0%, calc(70% + var(--y, 0) * 25%), 100%); }
+  /* 5 · esfera: el anillo también gira con el scroll (en JS) */
+  /* 7 · "Estas fiestas" se escribe y aparece no te límites */
+  .fiestas .escrito i { animation: none !important; clip-path: none !important; opacity: clamp(0, calc((var(--p, 1) - var(--a)) * 60), 1) !important; }
+  .fiestas img { animation: none !important; opacity: var(--t) !important; translate: 0 calc((1 - var(--t)) * -3vh); rotate: calc((1 - var(--t)) * -8deg); }
+  .fiestas { background-position: 50% clamp(0%, calc(50% + var(--y, 0) * 40%), 100%); }
+  /* 9 · combinalo */
+  .combinalo .cb { transition: none !important; clip-path: none !important; isolation: isolate; }
+  .cb .l::before { content: attr(data-t); position: absolute; left: 0; top: 0; z-index: -1; -webkit-text-stroke: var(--borde) #fff; color: #fff; }
+  .cb .l { position: relative; }
+  .combinalo { background-position: clamp(0%, calc(50% + var(--y, 0) * 30%), 100%) 50%; }
+  /* 10 · historias y reels suben con el scroll, cada uno a su ritmo */
+  .redes .lado { --t: clamp(0, calc((var(--p, 1) - var(--a, 0)) / (var(--b, 1) - var(--a, 0))), 1); }
+  .redes .visor, .redes .puntos-h { opacity: var(--t); translate: 0 calc((1 - var(--t)) * 12vh); }
+  .redes .reels { background-position: clamp(0%, calc(50% + var(--y, 0) * 40%), 100%) 50%; }
+  /* 11 · caja: la foto con paralaje y la etiqueta se pega */
+  .caja-inf .foto img { height: 116%; translate: 0 calc(-8% - var(--y, 0) * 7%); }
+  .caja-inf .etq-c { animation: none !important; opacity: var(--t) !important; rotate: calc((1 - var(--t)) * -6deg); translate: 0 calc((1 - var(--t)) * -2vh); }
+  /* 12 · hola, creator */
+  .creator h2 { transition: none !important; clip-path: none !important; }
+  .creator .bajada, .creator .u, .creator .guia { animation: none !important; opacity: var(--t) !important; }
+  .creator .bajada { translate: 0 calc((1 - var(--t)) * 3vh); }
+  .creator .u { translate: 0 calc((1 - var(--t)) * 7vh + var(--y, 0) * var(--prof, 0) * 1vh); rotate: calc((1 - var(--t)) * -6deg); }
+  .creator .guia { translate: 0 calc((1 - var(--t)) * 10vh); }
+  /* 13 · banners: la ventana y el celular suben */
+  .banners .nave, .banners .tel-b, .banners .rot { opacity: var(--t); translate: 0 calc((1 - var(--t)) * 10vh); }
+  .banners { background-position: clamp(0%, calc(50% - var(--y, 0) * 30%), 100%) 50%; }
+  @media (prefers-reduced-motion: reduce) { .sc { --p: 1 !important; --y: 0 !important; --s: 0 !important; } }
+  .escribe .l { opacity: clamp(0, calc((var(--p, 1) - var(--la)) * 60), 1); }
+</style>
+</head>
+<body>
+<div class="barra"><a class="volver" href="works.html"><svg class="flecha" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10H3M9 4l-6 6 6 6"/></svg> volver a proyectos</a><a class="firma" href="https://www.linkedin.com/in/fiorella-sabato/" target="_blank" rel="noopener" aria-label="LinkedIn de Fiorella Sabato"><img src="assets/img/room/marco-fios.webp" alt=""></a></div>
+
+<main>
+  <!-- 1 · portada -->
+  <section class="portada sc">
+    <h1 class="sr">No te limites — TUNE</h1>
+    <div class="lettering" aria-hidden="true">
+      <img class="l-limites" src="assets/img/works/no-te-limites/w-limites.webp" alt="">
+      <img class="l-no" src="assets/img/works/no-te-limites/w-no.webp" alt="">
+      <img class="l-te" src="assets/img/works/no-te-limites/w-te.webp" alt="">
+    </div>
+    <ul class="hice" aria-label="Qué hice en el proyecto"><li style="animation-delay:1.90s">Dirección de arte</li><li style="animation-delay:2.05s">Diseño</li><li style="animation-delay:2.20s">Edición</li><li style="animation-delay:2.35s">Generación de imágenes</li><li style="animation-delay:2.50s">Fotografía</li></ul>
+  </section>
+
+  <!-- 2 · fotos -->
+  <section class="fotos3 sc" aria-label="Fotos de campaña">
+    <div class="f" style="--a:0;--b:.25"><img src="assets/img/works/no-te-limites/m2-1.webp" alt="Chica con piluso mostrando cuatro fundas a rayas y una correa de cuentas" style="object-position: 50% 30%"></div>
+    <div class="f" style="--a:.08;--b:.33"><img src="assets/img/works/no-te-limites/m2-2.webp" alt="Chica guiñando un ojo con correas de cuentas en las muñecas y una funda rosa" style="object-position: 50% 35%"></div>
+    <div class="f" style="--a:.16;--b:.41"><img src="assets/img/works/no-te-limites/m2-3.webp" alt="Mano sosteniendo una funda degradé junto a la caja No te limites, al borde de una pileta" style="object-position: 50% 45%"></div>
+    <img class="st s-no" src="assets/img/works/no-te-limites/s-no.webp" alt="">
+    <img class="st s-te" src="assets/img/works/no-te-limites/s-te.webp" alt="">
+    <img class="st s-limites" src="assets/img/works/no-te-limites/s-limites.webp" alt="">
+  </section>
+
+  <!-- 3 · mensaje -->
+  <section class="mensaje sc">
+    <div class="texto">
+      <p class="txt">
+        <span class="linea rk escribe" data-a=".1" data-b=".45">Las fundas no son <span class="ed">estáticas</span></span>
+        <span class="linea rk escribe" data-a=".25" data-b=".6">son un accesorio que acompaña</span>
+        <span class="linea cv escribe" data-a=".42" data-b=".7">estados de ánimo,</span>
+        <span class="linea dt escribe" data-a=".55" data-b=".8">outfits,</span>
+        <span class="linea ed lin-ed escribe" data-a=".66" data-b=".95">momentos.</span>
+      </p>
+    </div>
+    <div class="imagen" aria-hidden="true">
+      <img class="funda" style="--a:.2;--b:.6" src="assets/img/works/no-te-limites/funda.webp" alt="">
+      <img class="flor" style="--a:.4;--b:.85" src="assets/img/works/no-te-limites/charm-flor.webp" alt="">
+      <img class="cereza" style="--a:.5;--b:.95" src="assets/img/works/no-te-limites/charm-cereza.webp" alt="">
+    </div>
+  </section>
+
+  <!-- 4 · estilos -->
+  <section class="estilos" aria-label="Estilos">
+    <div class="pin"><div class="cinta-est">
+      <figure class="e" style="aspect-ratio: 1499/1500; margin:0"><img src="assets/img/works/no-te-limites/est-ballet.webp" alt="Funda blanca y rosa colgada de una cinta turquesa"><figcaption class="etq">Ballet-core</figcaption></figure>
+      <figure class="e" style="aspect-ratio: 1379/1500; margin:0"><img src="assets/img/works/no-te-limites/est-y2k.webp" alt="Funda de jean deshilachado a cuadros sobre una campera de jean"><figcaption class="etq">Y2K</figcaption></figure>
+      <figure class="e" style="aspect-ratio: 1000/1500; margin:0"><img src="assets/img/works/no-te-limites/est-boho.webp" alt="Funda tornasolada colgada de una cinta rosa"><figcaption class="etq">Boho</figcaption></figure>
+      <figure class="e" style="aspect-ratio: 1040/1500; margin:0"><img src="assets/img/works/no-te-limites/est-riviera.webp" alt="Cuatro fundas a rayas contra el cielo, con un barrilete"><figcaption class="etq">Riviera-core</figcaption></figure>
+    </div></div>
+  </section>
+
+  <!-- 5 · esfera -->
+  <section class="esfera-sec sc" aria-label="Paleta de la campaña">
+    <div class="orbe" id="orbe">
+      <img class="bola" src="assets/img/works/no-te-limites/esfera.webp" alt="Esfera con el degradé rosa y turquesa de la campaña">
+      <canvas class="bola" id="bola" aria-label="Esfera interactiva: al tocarla muestra los colores"></canvas>
+      <svg class="anillo" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="circ" d="M50,50 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs>
+        <text><textPath href="#circ" startOffset="0">Destacar contraste entre uniformidad visual y diversidad individual.</textPath></text></svg>
+    </div>
+    <div class="colores" id="colores" aria-live="polite"></div>
+  </section>
+
+  <!-- 6 · tipografías -->
+  <section class="tipos" aria-label="Tipografías: Rubik, Ed Lavonia, Caveat Brush y Duck &amp; Tiger">
+    <div class="rueda" aria-hidden="true"><div class="grupo"><span class="t-rubik">RUBIK</span><span class="t-ed">Ed lavonia</span><span class="t-cv">Caveat Brush</span><span class="t-dt">Duck &amp; Tiger</span></div><div class="grupo"><span class="t-rubik">RUBIK</span><span class="t-ed">Ed lavonia</span><span class="t-cv">Caveat Brush</span><span class="t-dt">Duck &amp; Tiger</span></div><div class="grupo"><span class="t-rubik">RUBIK</span><span class="t-ed">Ed lavonia</span><span class="t-cv">Caveat Brush</span><span class="t-dt">Duck &amp; Tiger</span></div><div class="grupo"><span class="t-rubik">RUBIK</span><span class="t-ed">Ed lavonia</span><span class="t-cv">Caveat Brush</span><span class="t-dt">Duck &amp; Tiger</span></div></div>
+  </section>
+
+  <!-- 7 · estas fiestas -->
+  <section class="fiestas sc" aria-label="Estas fiestas no te limites">
+    <div class="caja">
+      <p class="escrito" aria-label="Estas fiestas"><i style="--k:0;--a:0.050;--b:0.150">E</i><i style="--k:1;--a:0.085;--b:0.185">s</i><i style="--k:2;--a:0.120;--b:0.220">t</i><i style="--k:3;--a:0.155;--b:0.255">a</i><i style="--k:4;--a:0.190;--b:0.290">s</i><i style="--k:5;--a:0.225;--b:0.325">&nbsp;</i><i style="--k:6;--a:0.260;--b:0.360">f</i><i style="--k:7;--a:0.295;--b:0.395">i</i><i style="--k:8;--a:0.330;--b:0.430">e</i><i style="--k:9;--a:0.365;--b:0.465">s</i><i style="--k:10;--a:0.400;--b:0.500">t</i><i style="--k:11;--a:0.435;--b:0.535">a</i><i style="--k:12;--a:0.470;--b:0.570">s</i></p>
+      <img class="f-no" style="--a:.6;--b:.75" src="assets/img/works/no-te-limites/w-no.webp" alt="">
+      <img class="f-te" style="--a:.7;--b:.85" src="assets/img/works/no-te-limites/w-te.webp" alt="">
+      <img class="f-limites" style="--a:.8;--b:.98" src="assets/img/works/no-te-limites/w-limites.webp" alt="">
+    </div>
+  </section>
+
+  <!-- 8 · piezas impresas -->
+  <section class="piezas" aria-label="Piezas impresas">
+    <div class="mesa-p">
+      <figure class="pzg" data-lado="izq" style="left:9.9%; top:4.3%; width:36.5%"><img src="assets/img/works/no-te-limites/p-lona-tech.webp" alt="Lona Combo tech desde $89.990"><figcaption class="pz-etq izq">Lona-48x77</figcaption></figure>
+      <figure class="pzg" data-lado="der" style="left:54.1%; top:8.8%; width:39.8%"><img src="assets/img/works/no-te-limites/p-lona-rosa.webp" alt="Lona Estas fiestas no te limites, combos x 5 unidades desde $29.990"><figcaption class="pz-etq der">Lona-48x77</figcaption></figure>
+      <figure class="pzg" data-lado="izq" style="left:6.5%; top:36%; width:44.2%"><img src="assets/img/works/no-te-limites/p-a4-celeste.webp" alt="Ilustración A4 celeste: ¡llevalo en combo! 40% off"><figcaption class="pz-etq izq">Ilustración-A4</figcaption></figure>
+      <figure class="pzg" data-lado="der" style="left:53%; top:41%; width:45.3%"><img src="assets/img/works/no-te-limites/p-a4-rosa.webp" alt="Ilustración A4 rosa: ¡llevalo en combo! 40% off"><figcaption class="pz-etq der">Ilustración-A4</figcaption></figure>
+      <figure class="pzg" data-lado="izq" style="left:31%; top:66%; width:15%"><img src="assets/img/works/no-te-limites/p-tarjeton.webp" alt="Tarjetón Felices fiestas, de / para"><figcaption class="pz-etq izq">Tarjetón-10x15</figcaption></figure>
+      <figure class="pzg" data-lado="izq" style="left:6%; top:77%; width:43.6%"><div class="doble"><img src="assets/img/works/no-te-limites/p-pack-iris.webp" alt="Pack de funda tornasolada"><img src="assets/img/works/no-te-limites/p-pack-ntl.webp" alt="Pack de fundas No te limites"></div><figcaption class="pz-etq izq" style="top:auto; bottom:-1.8em">Pack fundas</figcaption></figure>
+      <figure class="pzg bolsa" data-lado="der" style="left:58.5%; top:73%; width:34%"><img src="assets/img/works/no-te-limites/p-bolsa.webp" alt="Bolsa de papel kraft con el lettering No te limites"><figcaption class="pz-etq der" style="top:auto; bottom:-3.4em">Sobre de papel</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- 9 · combinalo -->
+  <section class="combinalo sc" aria-label="Combinalo como quieras">
+    <div class="caja">
+      <p class="cb cb-1 escribe" data-a=".05" data-b=".6">Combinalo</p>
+      <p class="cb cb-2 escribe" data-a=".55" data-b=".95">como quieras</p>
+    </div>
+  </section>
+
+  <!-- 10 · historias y reels -->
+  <section class="redes sc" aria-label="Historias y reels">
+    <div class="lado hist" data-tipo="hist" style="--a:0;--b:.6">
+      <div class="visor"><button class="fl ant" type="button" aria-label="Historia anterior"><svg class="flecha" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10H3M9 4l-6 6 6 6"/></svg></button>
+        <div class="marco-h"><div class="cinta-h"><img src="assets/img/works/no-te-limites/h-1.webp" alt="Story con fundas transparentes y tornasoladas en la pileta, Combinalo como quieras" loading="lazy"><img src="assets/img/works/no-te-limites/h-2.webp" alt="Story con vidrio, funda aurora, correa pop, pop sopapa y calcos: Combinalo como quieras" loading="lazy"><img src="assets/img/works/no-te-limites/h-3.webp" alt="Story con funda verde y pop phone, Combinalo como quieras" loading="lazy"><img src="assets/img/works/no-te-limites/h-4.webp" alt="Story con funda rosa y correa colgante, Combinalo como quieras" loading="lazy"><img src="assets/img/works/no-te-limites/h-5.webp" alt="Story Falta cada vez menos para Navidad" loading="lazy"><img src="assets/img/works/no-te-limites/h-6.webp" alt="Story Guía definitiva para el regalo perfecto" loading="lazy"><img src="assets/img/works/no-te-limites/h-7.webp" alt="Story guía de regalos: parlante colorbeat, auricular Boreal y smartwatch Bubble" loading="lazy"><img src="assets/img/works/no-te-limites/h-8.webp" alt="Story guía de regalos en la media navideña: funda magnetic, charms, correa de metal y pop phone shell" loading="lazy"></div></div>
+        <button class="fl sig" type="button" aria-label="Historia siguiente"><svg class="flecha" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h14M11 4l6 6-6 6"/></svg></button></div>
+      <div class="puntos-h"></div>
+    </div>
+    <div class="lado reels" data-tipo="reels" style="--a:.25;--b:.85">
+      <div class="visor"><button class="fl ant" type="button" aria-label="Reel anterior"><svg class="flecha" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10H3M9 4l-6 6 6 6"/></svg></button>
+        <div class="marco-h"><div class="cinta-h"><video src="assets/img/works/no-te-limites/video/reel-1.mp4" poster="assets/img/works/no-te-limites/video/reel-1.webp" muted loop playsinline preload="metadata" aria-label="Reel 1"></video><video src="assets/img/works/no-te-limites/video/reel-2.mp4" poster="assets/img/works/no-te-limites/video/reel-2.webp" muted loop playsinline preload="metadata" aria-label="Reel 2"></video><video src="assets/img/works/no-te-limites/video/reel-3.mp4" poster="assets/img/works/no-te-limites/video/reel-3.webp" muted loop playsinline preload="metadata" aria-label="Reel 3"></video></div><button class="sonido-r" type="button" aria-label="Activar sonido"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path class="onda" d="M15.5 9.5a3.5 3.5 0 0 1 0 5M18 7.5a6.5 6.5 0 0 1 0 9"/></svg></button></div>
+        <button class="fl sig" type="button" aria-label="Reel siguiente"><svg class="flecha" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h14M11 4l6 6-6 6"/></svg></button></div>
+      <div class="puntos-h"></div>
+    </div>
+  </section>
+
+  <!-- 11 · caja influencer -->
+  <section class="caja-inf sc" aria-label="Caja influencer">
+    <div class="foto"><img src="assets/img/works/no-te-limites/caja-foto.webp" alt="Mano sosteniendo una funda degradé No te limites junto a la caja influencer, al borde de una pileta" loading="lazy"></div>
+    <div class="render"><span class="etq-c" style="--a:.45;--b:.85">Caja influencer</span>
+      <iframe src="assets/img/works/no-te-limites/caja/index.html" title="Caja influencer en 3D: se puede girar y tocar para abrir o cerrar" loading="lazy"></iframe></div>
+  </section>
+
+  <!-- 12 · hola, creator -->
+  <section class="creator sc" aria-label="Hola, creator">
+    <h2><span class="h1 escribe" data-a=".05" data-b=".28">Hola,</span><span class="h2 escribe" data-a=".28" data-b=".55">Creator</span></h2>
+    <p class="bajada" style="--a:.35;--b:.6">En Tune, la opinión<br>de su comunidad<br>es lo más importante.<br>Y quién más importante<br>que creadoras UGC<br>para seguir agrandando<br>la #TuneFamily.</p>
+    <div class="prods">
+      <img class="u u-funda" style="--a:0.4;--b:0.65;--prof:-5" src="assets/img/works/no-te-limites/u-funda.webp" alt="">
+      <img class="u u-correa" style="--a:0.5;--b:0.75;--prof:-9" src="assets/img/works/no-te-limites/u-correa.webp" alt="">
+      <img class="u u-shell" style="--a:0.55;--b:0.80;--prof:-3" src="assets/img/works/no-te-limites/u-shell.webp" alt="">
+      <img class="u u-popphone" style="--a:0.62;--b:0.87;--prof:-7" src="assets/img/works/no-te-limites/u-popphone.webp" alt="">
+      <img class="u u-calcos" style="--a:0.7;--b:0.95;--prof:-11" src="assets/img/works/no-te-limites/u-calcos.webp" alt="">
+    </div>
+    <iframe class="guia" style="--a:.2;--b:.6" src="assets/img/works/no-te-limites/ugc/index.html" title="Guía de campaña para creators: carpeta interactiva" loading="lazy"></iframe>
+  </section>
+
+  <!-- 13 · banners web -->
+  <section class="banners sc" aria-label="Banners web">
+    <span class="rot" style="left:9.4%; top:17%; --a:.1;--b:.5">Web</span>
+    <div class="nave" style="--a:.05;--b:.55"><div class="bar"><i></i><i></i><i></i><b></b></div>
+      <div class="plant"><div class="nav-p"><img src="assets/img/works/no-te-limites/caja/tex/logo-tune.png" alt="tune"><span></span><span></span><span></span><span></span></div>
+        <div class="vent"><div class="pista-b"><img src="assets/img/works/no-te-limites/b-combo-web.webp" alt="Banner ¡Llevalo en combo! desde $89.990: smartwatches, auriculares y parlantes, versión web" loading="lazy"><img src="assets/img/works/no-te-limites/b-2x1-web.webp" alt="Banner 2x1 en smartwatches y auriculares: ¡comprá dos, pagá 1!, versión web" loading="lazy"><img src="assets/img/works/no-te-limites/b-30-web.webp" alt="Banner No te limites, combinalo como quieras: llevando más de 2 productos, 30% off en toda la web, versión web" loading="lazy"></div></div><div class="grilla-p"><div><i></i><s></s><s></s></div><div><i></i><s></s><s></s></div><div><i></i><s></s><s></s></div><div><i></i><s></s><s></s></div><div><i></i><s></s><s></s></div><div><i></i><s></s><s></s></div></div></div></div>
+    <span class="rot" style="left:73%; top:17%; --a:.35;--b:.75">Mobile</span>
+    <div class="tel-b" style="--a:.3;--b:.8"><div class="parlante"><i></i></div>
+      <div class="pant-b plant"><div class="nav-p"><img src="assets/img/works/no-te-limites/caja/tex/logo-tune.png" alt="tune"><em></em></div>
+        <div class="vent"><div class="pista-b"><img src="assets/img/works/no-te-limites/b-combo-mob.webp" alt="Banner ¡Llevalo en combo! desde $89.990: smartwatches, auriculares y parlantes, versión mobile" loading="lazy"><img src="assets/img/works/no-te-limites/b-2x1-mob.webp" alt="Banner 2x1 en smartwatches y auriculares: ¡comprá dos, pagá 1!, versión mobile" loading="lazy"><img src="assets/img/works/no-te-limites/b-30-mob.webp" alt="Banner No te limites, combinalo como quieras: llevando más de 2 productos, 30% off en toda la web, versión mobile" loading="lazy"></div></div><div class="grilla-p"><div><i></i><s></s><s></s></div><div><i></i><s></s><s></s></div><div><i></i><s></s><s></s></div><div><i></i><s></s><s></s></div></div></div><span class="home"></span></div>
+    <button class="fl ant" type="button" aria-label="Banner anterior"><svg class="flecha" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10H3M9 4l-6 6 6 6"/></svg></button>
+    <button class="fl sig" type="button" aria-label="Banner siguiente"><svg class="flecha" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h14M11 4l6 6-6 6"/></svg></button>
+    <div class="puntos-h"></div>
+  </section>
+</main>
+<div class="lightbox" id="lb"><figure><img alt=""><figcaption></figcaption></figure></div>
+
+<script>
+(() => {
+  const reducir = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // 1 · el lettering entra palabra por palabra
+  const port = [document.querySelector(".lettering"), document.querySelector(".hice")];
+  new IntersectionObserver(es => es.forEach(e => {
+    if (e.intersectionRatio < .05) port.forEach(el => el.classList.remove("va"));
+    else if (e.intersectionRatio > .3 && !port[0].classList.contains("va")) port.forEach(el => { void el.offsetWidth; el.classList.add("va"); });
+  }), { threshold: [0, .05, .3, .6] }).observe(document.querySelector(".portada"));
+
+  // aparece una vez, cuando entra en pantalla
+  const ver = (el, umbral, fn) => { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.disconnect(); fn(); } }), { threshold: umbral }); io.observe(el); };
+
+  // 2 · fotos de izquierda a derecha, después no / te / límites en loop
+  const f3 = document.querySelector(".fotos3"), sts = [...f3.querySelectorAll(".st")];
+  let ciclo = null, iSt = 0;
+  function paso2() {
+    if (iSt < sts.length) { sts[iSt].classList.add("on"); iSt++; ciclo = setTimeout(paso2, 380); }
+    else ciclo = setTimeout(() => { sts.forEach(s => s.classList.remove("on")); iSt = 0; ciclo = setTimeout(paso2, 300); }, 1600);
+  }
+  if (!reducir) new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting && ciclo === null) { iSt = 0; ciclo = setTimeout(paso2, 250); }
+    if (!e.isIntersecting) { clearTimeout(ciclo); ciclo = null; sts.forEach(s => s.classList.remove("on")); }
+  }), { threshold: .25 }).observe(f3);
+
+  // 3 · el texto se escribe línea por línea y se cuelgan los charms
+  const m3 = document.querySelector(".mensaje");
+  
+
+  // 4 · el scroll vertical mueve los estilos de costado
+  const sec = document.querySelector(".estilos"), pin = sec.querySelector(".pin"), pista = sec.querySelector(".cinta-est"), es = [...sec.querySelectorAll(".e")];
+  let recorrido = 0;
+  function medir() { recorrido = Math.max(0, pista.scrollWidth - innerWidth); sec.style.height = (pin.offsetHeight + recorrido) + "px"; mover(); }
+  function mover() {
+    const r = sec.getBoundingClientRect(), t = Math.min(1, Math.max(0, -r.top / (recorrido || 1)));
+    const x = t * recorrido; pista.style.transform = `translate3d(${-x}px,0,0)`;
+    es.forEach(e => {
+      const izq = e.offsetLeft - x, w = e.offsetWidth;
+      e.style.setProperty("--p", Math.min(1, Math.max(0, (innerWidth - izq) / (innerWidth + w))).toFixed(3));
+      if (!e.classList.contains("va") && izq < innerWidth * .72 && r.top < innerHeight * .5) e.classList.add("va");
+    });
+  }
+  addEventListener("scroll", mover, { passive: true });
+  addEventListener("resize", medir);
+  addEventListener("load", medir);
+  medir();
+
+  // 7 · "Estas fiestas" se escribe y aparece no te límites
+  
+  // 8 · las piezas aparecen y desaparecen con el scroll: suben al entrar, se van al salir
+  const pzs = [...document.querySelectorAll(".pzg")];
+  function mover8() {
+    const vh = innerHeight;
+    pzs.forEach((g, k) => {
+      const r = g.getBoundingClientRect(), c = r.top + r.height * .25;
+      // 0 abajo de la pantalla → 1 bien adentro → 0 cuando se va por arriba
+      const entra = Math.min(1, Math.max(0, (vh - c) / (vh * .35))), sale = Math.min(1, Math.max(0, (r.bottom + vh * .05) / (vh * .3)));
+      const p = entra, lado = g.dataset.lado === "der" ? 1 : -1, e = 1 - Math.pow(1 - p, 3);
+      g.style.transform = `translateX(${(lado * (1 - e) * 75).toFixed(2)}vw)`;
+    });
+  }
+  addEventListener("scroll", mover8, { passive: true }); addEventListener("resize", mover8); mover8();
+  const lb = document.getElementById("lb");
+  document.querySelectorAll(".pzg img").forEach(p => p.addEventListener("click", () => { lb.querySelector("img").src = p.src; lb.querySelector("img").alt = p.alt; lb.querySelector("figcaption").textContent = p.alt; lb.classList.add("abierta"); }));
+  lb.addEventListener("click", () => lb.classList.remove("abierta"));
+  addEventListener("keydown", e => { if (e.key === "Escape") lb.classList.remove("abierta"); });
+
+  // 9 · combinalo se escribe
+  
+  // 11 · etiqueta de la caja
+  
+  // 10 · historias y reels: flechas, puntitos y deslizar
+  document.querySelectorAll(".redes .lado").forEach(lado => {
+    const cinta = lado.querySelector(".cinta-h"), items = [...cinta.children], pts = lado.querySelector(".puntos-h"),
+      ant = lado.querySelector(".ant"), sig = lado.querySelector(".sig"), son = lado.querySelector(".sonido-r");
+    let i = 0, enVista = false, conSonido = false;
+    items.forEach((_, k) => { const d = document.createElement("i"); d.addEventListener("click", () => ir(k)); pts.append(d); });
+    function reproducir() { items.forEach((it, k) => { if (it.tagName !== "VIDEO") return;
+      if (k === i && enVista) { it.muted = !conSonido; it.play().catch(() => {}); } else { it.pause(); } }); }
+    function ir(k) { i = Math.max(0, Math.min(items.length - 1, k)); cinta.style.transform = `translateX(${-i * 100}%)`;
+      [...pts.children].forEach((d, n) => d.classList.toggle("on", n === i)); ant.disabled = i === 0; sig.disabled = i === items.length - 1; reproducir(); }
+    ant.addEventListener("click", () => ir(i - 1)); sig.addEventListener("click", () => ir(i + 1));
+    let x0 = null, y0 = 0; const marco = lado.querySelector(".marco-h");
+    marco.addEventListener("pointerdown", e => { x0 = e.clientX; y0 = e.clientY; });
+    marco.addEventListener("pointerup", e => { if (x0 === null) return; const dx = e.clientX - x0, dy = e.clientY - y0; x0 = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) ir(i + (dx < 0 ? 1 : -1)); });
+    if (son) son.addEventListener("click", e => { e.stopPropagation(); conSonido = !conSonido; son.classList.toggle("on", conSonido);
+      son.setAttribute("aria-label", conSonido ? "Silenciar" : "Activar sonido"); reproducir(); });
+    new IntersectionObserver(es => { enVista = es[0].isIntersecting; reproducir(); }, { threshold: .4 }).observe(marco);
+    ir(0);
+  });
+
+  // 12 · hola, creator
+  
+  // 13 · los banners pasan juntos en la web y en el celular
+  (() => {
+    const sec = document.querySelector(".banners"), pistas = [...sec.querySelectorAll(".pista-b")], n = pistas[0].children.length,
+      pts = sec.querySelector(".puntos-h"), ant = sec.querySelector(".ant"), sig = sec.querySelector(".sig");
+    let i = 0, t = null;
+    for (let k = 0; k < n; k++) { const d = document.createElement("i"); d.addEventListener("click", () => { ir(k); pausa(); }); pts.append(d); }
+    function ir(k) { i = (k + n) % n; pistas.forEach(p => p.style.transform = `translateX(${-i * 100}%)`); [...pts.children].forEach((d, m) => d.classList.toggle("on", m === i)); }
+    function pausa() { clearInterval(t); t = setInterval(() => ir(i + 1), 5000); }
+    ant.addEventListener("click", () => { ir(i - 1); pausa(); }); sig.addEventListener("click", () => { ir(i + 1); pausa(); });
+    let x0 = null; sec.addEventListener("pointerdown", e => { x0 = e.clientX; });
+    sec.addEventListener("pointerup", e => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 50) { ir(i + (dx < 0 ? 1 : -1)); pausa(); } });
+    ir(0); pausa();
+  })();
+
+
+
+  // escribir letra por letra: cada letra aparece en su momento del scroll
+  document.querySelectorAll(".escribe").forEach(el => {
+    const a = +el.dataset.a, b = +el.dataset.b;
+    const nodos = []; (function rec(n) { n.childNodes.forEach(c => c.nodeType === 3 ? nodos.push(c) : rec(c)); })(el);
+    const total = nodos.reduce((t, n) => t + n.textContent.length, 0); let k = 0;
+    const borde = el.classList.contains("cb");
+    nodos.forEach(n => { const frag = document.createDocumentFragment();
+      [...n.textContent].forEach(ch => { const sp = document.createElement("span"); sp.className = "l"; sp.textContent = ch;
+        if (borde) sp.dataset.t = ch;
+        sp.style.setProperty("--la", (a + (b - a) * (k / Math.max(1, total))).toFixed(4)); k++; frag.append(sp); });
+      n.replaceWith(frag); });
+  });
+  // —— scroll: progreso de cada sección ——
+  const secs = [...document.querySelectorAll(".sc")], portada = document.querySelector(".portada"), anillo = document.querySelector(".anillo");
+  const rueda = document.querySelector(".tipos .rueda"); let corr = 0, ultY = scrollY, ultT = performance.now();
+  function progreso() {
+    const vh = innerHeight;
+    secs.forEach(sec => { const r = sec.getBoundingClientRect();
+      sec.style.setProperty("--p", Math.min(1, Math.max(0, (vh - r.top) / (vh * .8))).toFixed(4));
+      sec.style.setProperty("--y", Math.min(1, Math.max(-1, (r.top + r.height / 2 - vh / 2) / vh)).toFixed(4)); });
+    portada.style.setProperty("--s", Math.min(1, Math.max(0, scrollY / vh)).toFixed(4));
+    if (anillo) anillo.style.rotate = (scrollY * .06).toFixed(2) + "deg";
+  }
+  addEventListener("scroll", progreso, { passive: true }); addEventListener("resize", progreso); progreso();
+  // 6 · la cinta de tipografías corre sola y se acelera (o va para atrás) con el scroll
+  if (rueda && !reducir) {
+    rueda.style.animation = "none";
+    const paso = t => { const dt = Math.min(64, t - ultT); ultT = t; const dy = scrollY - ultY; ultY = scrollY;
+      corr += dt * .06 + dy * .9; const w = rueda.scrollWidth / 2; corr = ((corr % w) + w) % w;
+      rueda.style.transform = `translateX(${-corr}px)`; requestAnimationFrame(paso); };
+    requestAnimationFrame(paso);
+  }
+
+  // 5 · esfera en WebGL: el degradé gira sobre una esfera y se ve el volumen
+  (() => {
+    const orbe = document.getElementById("orbe"), cv = document.getElementById("bola"), panel = document.getElementById("colores");
+    const gl = cv.getContext("webgl", { premultipliedAlpha: true, antialias: true });
+    const K = 0.6173;   // radio de la esfera dentro de la textura
+    let yaw = 0, pitch = 0, ty = 0, tp = 0, ultimo = 0, img = null, datos = null, listo = false;
+    const vs = "attribute vec2 a; varying vec2 v; void main(){ v=a; gl_Position=vec4(a,0.,1.); }";
+    const fs = `precision highp float; varying vec2 v; uniform sampler2D t; uniform mat3 R; uniform float px;
+      void main(){ float d=dot(v,v); float rr=sqrt(d); if(rr>1.0) discard;
+        vec3 n=vec3(v.x,-v.y,sqrt(max(0.,1.-d)));
+        vec3 p=R*n; float r=length(p.xy); vec2 dir=r>1e-5? p.xy/r : vec2(0.); float q= p.z>=0. ? r : 2.-r;
+        vec3 c=texture2D(t, .5+dir*q*.5*${K}).rgb;
+        vec3 L=normalize(vec3(-.45,-.55,.7)); float dif=.95+.07*dot(n,L);
+        vec3 H=normalize(L+vec3(0.,0.,1.)); float sp=pow(max(dot(n,H),0.),60.)*.09;
+        c=c*dif*mix(.9,1.,smoothstep(0.,.45,n.z))+sp;
+        float a=clamp((1.-rr)*px,0.,1.); gl_FragColor=vec4(c*a,a); }`;
+    if (!gl) return;
+    const sh = (tipo, src) => { const s = gl.createShader(tipo); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+    const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
+    gl.useProgram(pr);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+    const la = gl.getAttribLocation(pr, "a"); gl.enableVertexAttribArray(la); gl.vertexAttribPointer(la, 2, gl.FLOAT, false, 0, 0);
+    const uR = gl.getUniformLocation(pr, "R"), uPx = gl.getUniformLocation(pr, "px");
+    img = new Image(); img.src = "assets/img/works/no-te-limites/esfera-textura.webp";
+    img.onload = () => {
+      const tx = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tx);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img); gl.generateMipmap(gl.TEXTURE_2D);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      const c2 = document.createElement("canvas"); c2.width = c2.height = 256; const x2 = c2.getContext("2d"); x2.drawImage(img, 0, 0, 256, 256); datos = x2.getImageData(0, 0, 256, 256).data;
+      listo = true; tam(); orbe.classList.add("gl");
+    };
+    function tam() { const r = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1); cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr); gl.viewport(0, 0, cv.width, cv.height); }
+    addEventListener("resize", () => listo && tam());
+    function matriz() { const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+      // gira el punto visible hacia el lugar de la textura que le toca (columnas para WebGL)
+      return [cy, sy * sp, -sy * cp,  0, cp, sp,  sy, -cy * sp, cy * cp]; }
+    function aplicar(m, x, y, z) { return [m[0]*x + m[3]*y + m[6]*z, m[1]*x + m[4]*y + m[7]*z, m[2]*x + m[5]*y + m[8]*z]; }
+    let visible = false; new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { threshold: 0 }).observe(orbe);
+    function cuadro(t) {
+      requestAnimationFrame(cuadro);
+      if (!listo || !visible) return;
+      if (t - ultimo > 2600) { ty = Math.sin(t / 2300) * .32; tp = Math.cos(t / 3100) * .22; }   // sola, cuando nadie la mueve
+      const rs = sec.getBoundingClientRect(), rodar = Math.max(-1, Math.min(1, (rs.top + rs.height / 2 - innerHeight / 2) / innerHeight)) * .7;
+      yaw += (ty - yaw) * .07; pitch += (tp + rodar - pitch) * .07;
+      gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.uniformMatrix3fv(uR, false, new Float32Array(matriz())); gl.uniform1f(uPx, cv.width / 2 * 1.2);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    }
+    requestAnimationFrame(cuadro);
+    // compu: el mouse sobre la sección mueve la esfera
+    const sec = orbe.closest("section");
+    sec.addEventListener("pointermove", e => { if (e.pointerType !== "mouse") return; const r = orbe.getBoundingClientRect();
+      ty = Math.max(-1, Math.min(1, (e.clientX - r.left - r.width / 2) / (r.width * .9))) * .62;
+      tp = Math.max(-1, Math.min(1, (e.clientY - r.top - r.height / 2) / (r.height * .9))) * .62; ultimo = performance.now(); });
+    // celular: arrastrar con el dedo; tocar sin arrastrar abre los colores
+    let x0 = null, y0 = 0, b0 = [0, 0], movio = false;
+    cv.addEventListener("pointerdown", e => { x0 = e.clientX; y0 = e.clientY; b0 = [ty, tp]; movio = false; });
+    cv.addEventListener("pointermove", e => { if (x0 === null || e.pointerType === "mouse") return; const dx = e.clientX - x0, dy = e.clientY - y0;
+      if (Math.abs(dx) > 6) movio = true; const w = cv.clientWidth; ty = Math.max(-.7, Math.min(.7, b0[0] + dx / w * 1.4)); tp = Math.max(-.7, Math.min(.7, b0[1] + dy / w * .8)); ultimo = performance.now(); });
+    addEventListener("pointerup", () => { x0 = null; });
+    cv.addEventListener("click", e => {
+      if (movio) return;
+      const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 2 - 1, y = (e.clientY - r.top) / r.height * 2 - 1;
+      if (x * x + y * y > 1) return;
+      // ¿qué color de la paleta es el más cercano al punto tocado?
+      const PAL = [["#1AA3A5",26,163,165,"#fff"],["#D93D70",217,61,112,"#fff"],["#F6BCD0",246,188,208,"#3a2a22"],["#FADCEB",250,220,235,"#3a2a22"]];
+      let cerca = 0;
+      if (datos) { const p = aplicar(matriz(), x, y, Math.sqrt(Math.max(0, 1 - x*x - y*y))), rr = Math.hypot(p[0], p[1]), q = p[2] >= 0 ? rr : 2 - rr;
+        const u = .5 + (rr > 1e-5 ? p[0] / rr : 0) * q * .5 * K, v = .5 + (rr > 1e-5 ? p[1] / rr : 0) * q * .5 * K;
+        const i = (Math.min(255, Math.max(0, Math.floor(v * 256))) * 256 + Math.min(255, Math.max(0, Math.floor(u * 256)))) * 4;
+        const r = datos[i], g = datos[i+1], b = datos[i+2];
+        if ((g + b) / 2 > r) cerca = 0;                       // turquesa, del claro al profundo
+        else { const L = (r + g + b) / 3; cerca = L < 172 ? 1 : L < 225 ? 2 : 3; } }
+      // sale el color que le corresponde al punto tocado, ahí mismo
+      const sr = panel.getBoundingClientRect(), [hex, , , , tinta] = PAL[cerca];
+      panel.innerHTML = `<button class="color" data-hex="${hex}" style="left:${e.clientX - sr.left}px; top:${e.clientY - sr.top}px; background:${hex}; color:${tinta}">${hex}</button>`;
+    });
+    // tocar un color copia el código
+    panel.addEventListener("click", e => { const c = e.target.closest(".color"); if (!c) return;
+      navigator.clipboard && navigator.clipboard.writeText(c.dataset.hex).catch(() => {});
+      panel.querySelectorAll(".color").forEach(o => o.classList.remove("copiado")); c.classList.add("copiado"); });
+    document.addEventListener("click", e => { if (!e.target.closest("#colores") && !e.target.closest("#bola")) panel.innerHTML = ""; });
+  })();
+})();
+</script>
+</body>
+</html>

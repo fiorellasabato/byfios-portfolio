@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caja No te limites — 3D</title>
+<style>
+  html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; }
+  canvas { display: block; width: 100%; height: 100%; touch-action: pan-y !important; cursor: grab; }
+  canvas:active { cursor: grabbing; }
+.zoom { position: fixed; right: 12px; bottom: 12px; display: flex; flex-direction: column; gap: 6px; z-index: 2; }
+  .zoom button { width: 26px; height: 26px; padding: 0; border: 1.5px solid #d93d70; background: #fffaf5; color: #d93d70; font: 400 18px/1 system-ui, sans-serif; cursor: pointer; display: grid; place-items: center; }
+  .zoom button:active { background: #d93d70; color: #fff; }
+</style>
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+</head>
+<body>
+<div class="zoom"><button type="button" id="mas" aria-label="Acercar">+</button><button type="button" id="menos" aria-label="Alejar">−</button></div>
+<script type="module">
+import * as THREE from "./vendor/three.module.min.js";
+import { OrbitControls } from "./vendor/OrbitControls.js";
+import { RoomEnvironment } from "./vendor/RoomEnvironment.js";
+
+/* Medidas del troquel (en cm): base 29,6 × 21 × 3; tapa de 30 × 21,4; cartón rígido de 2,5 mm.
+   La cuna interna arma tres compartimentos: dos para fundas y uno para accesorios. */
+const W = 29.6, D = 21, H = 3, T = 0.25;
+const LW = 30.0, LD = 21.4, LT = 0.35;
+const LILA = 0xeec6e6, LILA_OSC = 0xe2b4da;
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.9;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.append(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.55;
+const camera = new THREE.PerspectiveCamera(30, innerWidth / innerHeight, 1, 1000);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.enablePan = false; controls.enableZoom = false;   // el zoom va con los botones + y −
+controls.minDistance = 40; controls.maxDistance = 200;
+controls.minPolarAngle = 0.15; controls.maxPolarAngle = 1.35;
+controls.target.set(0, 8, -2);
+controls.autoRotate = true; controls.autoRotateSpeed = 0.5;
+controls.addEventListener("start", () => (controls.autoRotate = false));
+renderer.domElement.style.touchAction = "pan-y";
+
+// luz: ventana suave de arriba a la izquierda, sombra blanda en la mesa
+const sol = new THREE.DirectionalLight(0xffffff, 1.6);
+sol.position.set(-30, 60, 25); sol.castShadow = true;
+sol.shadow.mapSize.set(2048, 2048); sol.shadow.radius = 6; sol.shadow.bias = -0.0005;
+Object.assign(sol.shadow.camera, { left: -40, right: 40, top: 40, bottom: -40, near: 1, far: 160 });
+scene.add(sol, new THREE.HemisphereLight(0xffffff, 0xf5d8e6, 0.5));
+const piso = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.ShadowMaterial({ opacity: 0.16 }));
+piso.rotation.x = -Math.PI / 2; piso.receiveShadow = true; scene.add(piso);
+
+const carga = new THREE.TextureLoader();
+const tex = (f, rep) => { const t = carga.load("tex/" + f); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
+const papel = (map, extra = {}) => new THREE.MeshStandardMaterial({ map, roughness: 0.62, metalness: 0, ...extra });
+const liso = c => new THREE.MeshStandardMaterial({ color: c, roughness: 0.75 });
+const lila = liso(LILA), lilaOsc = liso(LILA_OSC);
+const bordeTapa = papel(tex("frente-tapa.jpg"));
+
+// una pieza: caja con un material por cara (+x, -x, +y, -y, +z, -z)
+function pieza(w, h, d, mats, x, y, z) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mats);
+  m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; return m;
+}
+
+/* ——— base ——— */
+const base = new THREE.Group(); scene.add(base);
+base.add(pieza(W, T, D, [lila, lila, lila, papel(tex("fondo.jpg")), lila, lila], 0, T / 2, 0));
+const paredes = [
+  // frente (+z) y atrás (-z): por fuera la gráfica del troquel, por dentro lila
+  [W, H, T, 0, H / 2, D / 2 - T / 2, [lila, lila, lilaOsc, lila, papel(tex("pared-frente.jpg")), lila]],
+  [W, H, T, 0, H / 2, -D / 2 + T / 2, [lila, lila, lilaOsc, lila, lila, papel(tex("pared-atras.jpg"))]],
+  [T, H, D - 2 * T, -W / 2 + T / 2, H / 2, 0, [lila, papel(tex("pared-izq.jpg")), lilaOsc, lila, lila, lila]],
+  [T, H, D - 2 * T, W / 2 - T / 2, H / 2, 0, [papel(tex("pared-der.jpg")), lila, lilaOsc, lila, lila, lila]]
+];
+paredes.forEach(([w, h, d, x, y, z, m]) => base.add(pieza(w, h, d, m, x, y, z)));
+
+/* ——— cuna: tres compartimentos ——— */
+const anchoIn = W - 2 * T, comp = [10.6, 10.6], sep = 0.9, altoSep = H - 0.45;
+let x0 = -anchoIn / 2;
+comp.forEach(c => { x0 += c;
+  base.add(pieza(sep, altoSep, D - 2 * T, [lilaOsc, lilaOsc, lila, lila, lilaOsc, lilaOsc], x0 + sep / 2, T + altoSep / 2, 0));
+  x0 += sep; });
+
+/* ——— tapa: bisagra en el borde de atrás, lomo fijo a la base ——— */
+const bisagra = new THREE.Group(); bisagra.position.set(0, H + LT, -LD / 2); scene.add(bisagra);
+scene.add(pieza(LW, H + LT, LT, [bordeTapa, bordeTapa, bordeTapa, bordeTapa, lila, papel(tex("lomo.jpg"))], 0, (H + LT) / 2, -LD / 2 - LT / 2));
+const tapa = pieza(LW, LT, LD, [bordeTapa, bordeTapa, papel(tex("tapa.jpg")), papel(tex("forro-tapa.jpg")), bordeTapa, bordeTapa], 0, -LT / 2, LD / 2);
+
+bisagra.add(tapa);
+
+/* ——— abrir y cerrar ——— */
+let apertura = 0, meta = 0, t0 = performance.now();
+const ABIERTA = THREE.MathUtils.degToRad(-102);
+setTimeout(() => { if (meta !== -99) meta = 1; }, 900);
+if (location.hash === '#cerrada') meta = -99;
+renderer.domElement.addEventListener("click", e => { if (!arrastre) meta = meta ? 0 : 1; });
+let arrastre = false, px = 0, py = 0;
+renderer.domElement.addEventListener("pointerdown", e => { arrastre = false; px = e.clientX; py = e.clientY; });
+renderer.domElement.addEventListener("pointermove", e => { if (Math.hypot(e.clientX - px, e.clientY - py) > 6) arrastre = true; });
+
+function encuadre() {
+  const a = innerWidth / innerHeight; camera.aspect = a;
+  const dist = a < 0.8 ? 150 : 82;
+  camera.position.set(-dist * 0.38, dist * 0.6, dist * 0.7); camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+}
+addEventListener("resize", encuadre); encuadre();
+// botones + y −: acercan o alejan la cámara de a poco
+let metaDist = null;
+function zoom(f) { const d = camera.position.distanceTo(controls.target);
+  metaDist = Math.min(controls.maxDistance, Math.max(controls.minDistance, (metaDist ?? d) * f)); }
+document.getElementById("mas").addEventListener("click", e => { e.stopPropagation(); zoom(.82); });
+document.getElementById("menos").addEventListener("click", e => { e.stopPropagation(); zoom(1.22); });
+["pointerdown", "click"].forEach(t => document.querySelector(".zoom").addEventListener(t, e => e.stopPropagation()));
+
+let antes = performance.now();
+window.__scene = scene; window.__base = base;
+renderer.setAnimationLoop(ahora => {
+  const dt = Math.min(0.05, (ahora - antes) / 1000); antes = ahora;
+  if (meta === -99) apertura = 0; else apertura += (meta - apertura) * Math.min(1, dt * 2.2);
+  const e = apertura < 0.5 ? 2 * apertura * apertura : 1 - Math.pow(-2 * apertura + 2, 2) / 2;
+  bisagra.rotation.x = ABIERTA * e;
+  if (metaDist !== null) { const v = camera.position.clone().sub(controls.target), d = v.length(), nd = d + (metaDist - d) * .15;
+    camera.position.copy(controls.target).add(v.multiplyScalar(nd / d)); if (Math.abs(metaDist - nd) < .05) metaDist = null; }
+  controls.update(); renderer.render(scene, camera);
+});
+</script>
+</body>
+</html>
