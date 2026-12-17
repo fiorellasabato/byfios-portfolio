@@ -258,7 +258,7 @@ window.SITIO = {
     fotos: ["assets/img/cv/velo.webp", "assets/img/cv/pinceles-2020.webp", "assets/img/cv/sonrisa.webp", "assets/img/cv/lagrima.webp", "assets/img/cv/camara-2020.webp"],
     resumen: "**Diseñadora gráfica senior** con **5 años de experiencia profesional**, liderando la comunicación visual integral de una marca de tecnología de consumo masivo. **Dirección de arte y campañas 360°**: digital, redes, POP, gran formato, packaging e institucional, con *IA generativa* integrada al proceso. Formación en FADU y docencia activa. Orientada a proyectos con impacto medible en el negocio.",
     experiencia: [
-      { rol: "Diseñadora Gráfica Senior", lugar: "TUNE — Accesorios tecnológicos / Retail", periodo: "2022 — hoy",
+      { rol: "Diseñadora Gráfica Senior", lugar: "TUNE — Accesorios tecnológicos / Retail", periodo: "2022 — Actualidad",
         enlaces: [{ texto: "@tune.arg", url: "https://www.instagram.com/tune.arg/" }],
         detalle: "Responsable principal de toda la producción gráfica de la marca: comunicación digital, punto de venta y materiales institucionales. Gestión simultánea de **más de 40 proyectos creativos**.",
         puntos: [
@@ -280,14 +280,14 @@ window.SITIO = {
           "Manuales de marca, templates y guías mensuales de buenas prácticas de comunicación.",
           "Definición de la dirección visual cuando el equipo de diseño era de dos personas."
         ] },
-      { rol: "Profesora Universitaria Asistente", lugar: "Universidad de Buenos Aires — FADU", periodo: "2022 — hoy",
-        enlaces: [{ texto: "@tipomov", url: "https://www.instagram.com/tipomov/" }, { texto: "@meygidepsicologia_fadu", url: "https://www.instagram.com/meygidepsicologia_fadu/" }],
+      { rol: "Profesora Universitaria Asistente", lugar: "Universidad de Buenos Aires — FADU", periodo: "2022 — Actualidad",
         detalle: "",
+        // cada cátedra con su Instagram debajo
         puntos: [
-          "“Tipografía y Movimiento” — Cátedra Furlino (2025 — hoy).",
-          "“Elementos de Psicología” — Cátedra Meygide (2022 — 2025)."
+          { t: "“Tipografía y Movimiento” — Cátedra Furlino (2025 — Actualidad).", ig: { texto: "@tipomov", url: "https://www.instagram.com/tipomov/" } },
+          { t: "“Elementos de Psicología” — Cátedra Meygide (2022 — 2025).", ig: { texto: "@meygidepsicologia_fadu", url: "https://www.instagram.com/meygidepsicologia_fadu/" } }
         ] },
-      { rol: "Diseñadora Freelance", lugar: "Proyectos independientes", periodo: "2021 — hoy",
+      { rol: "Diseñadora Freelance", lugar: "Proyectos independientes", periodo: "2021 — Actualidad",
         detalle: "",
         puntos: [
           "Adaptación de piezas gráficas para publicidad en Clarín (2024).",

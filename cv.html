@@ -104,6 +104,7 @@
   .cv li ul.puntos li.sub { padding-left: 0; }
   .cv .ig { display: inline-block; margin-top: 6px; font-family: var(--mono); font-size: 12.5px; text-decoration: none; border-bottom: 1px dashed; }
   .cv .ig:hover { border-bottom-style: solid; }
+  .cv li ul.puntos li .ig { margin: 4px 0 6px; font-weight: 700; }
   .contacto { font-family: var(--mono); font-size: 14px; margin: 0; line-height: 2; }
   .contacto a { text-decoration: none; border-bottom: 1px solid; }
   .cv li p { margin: 4px 0 0; font-family: var(--mono); font-size: 13px; line-height: 1.45; color: #2c3fc4; }
@@ -186,7 +187,11 @@
     if (e.puntos && e.puntos.length) {
       const ul = document.createElement("ul"); ul.className = "puntos";
       e.puntos.forEach(t => { const x = document.createElement("li");
-        if (t.startsWith("# ")) { x.className = "sub"; x.textContent = t.slice(2); } else x.innerHTML = marcar(t);
+        // un punto puede ser texto o { t, ig }: el Instagram va debajo de su punto
+        const txt = typeof t === "string" ? t : t.t;
+        if (txt.startsWith("# ")) { x.className = "sub"; x.textContent = txt.slice(2); } else x.innerHTML = marcar(txt);
+        if (t.ig) { const a = document.createElement("a"); a.className = "ig"; a.href = t.ig.url; a.target = "_blank"; a.rel = "noopener";
+          a.textContent = "ver " + t.ig.texto + " en Instagram ↗"; x.appendChild(document.createElement("br")); x.appendChild(a); }
         ul.appendChild(x); });
       l.appendChild(ul);
     }
