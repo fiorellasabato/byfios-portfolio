@@ -87,3 +87,29 @@ p, li, dd, dt, figcaption, blockquote, h1, h2, h3, h4 { text-wrap: pretty; }
 
 /* sin textos de instrucciones ("scrolleá", "arrastrá", "hacé clic"…) en ningún lado */
 .pista, .ayuda { display: none !important; }
+
+/* ---------- guía de uso (tags, flecha a mano y manito) — assets/js/guia.js ----------
+   entra deslizándose desde la izquierda y se va hacia la derecha: sin fades */
+.guia {
+  position: fixed; z-index: 70; pointer-events: none;
+  display: inline-flex; flex-direction: column; align-items: center; gap: 4px;
+  font-family: var(--maquina); font-size: 14px; letter-spacing: .02em; color: var(--azul);
+  white-space: nowrap;
+  translate: -150vw 0; rotate: -2deg;
+  transition: translate .6s cubic-bezier(.2,.8,.2,1);
+}
+.guia .guia-txt { background: var(--papel); border: 1px solid currentColor; padding: 6px 10px 5px; }
+.guia.entra { translate: 0 0; }
+.guia.sale { translate: 150vw 0; transition-timing-function: cubic-bezier(.6,0,.8,.2); }
+.guia-flecha { order: 2; display: block; width: 36px; height: 64px; animation: guia-baja 1.4s ease-in-out infinite; }
+.guia-flecha svg { width: 100%; height: 100%; }
+@keyframes guia-baja { 50% { transform: translateY(6px); } }
+@media (max-width: 760px) { .guia { font-size: 12px; } }
+
+.guia-mano { position: fixed; z-index: 71; pointer-events: none; width: 34px; color: var(--azul);
+  margin: -2px 0 0 -14px;   /* la punta del dedo queda en (left, top) */
+  transition: left .7s cubic-bezier(.3,.8,.3,1), top .7s cubic-bezier(.3,.8,.3,1), translate .6s cubic-bezier(.6,0,.8,.2); }
+.guia-mano svg { display: block; width: 100%; height: auto; transform-origin: 40% 8%; }
+.guia-mano.clic svg { animation: guia-clic .5s ease; }
+.guia-mano.sale { translate: 150vw 0; }
+@keyframes guia-clic { 40% { transform: scale(.82) translateY(3px); } }

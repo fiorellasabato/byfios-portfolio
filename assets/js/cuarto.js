@@ -95,6 +95,7 @@
       const x = d.x + off[0], y = d.y + off[1];
       const el = document.createElement(d.estatico ? "div" : (d.accion.tipo === "link" ? "a" : "button"));
       el.className = "obj" + (d.estatico ? " estatico" : "");
+      el.dataset.id = d.id;
       const item = { def: d, el, x, y };
       Object.assign(el.style, { left: x + "px", top: y + "px", width: d.w + "px", height: d.h + "px" });
       if (d.giro) el.style.setProperty("--giro", d.giro);
@@ -205,7 +206,7 @@
     return cx >= r.left + r.width * .1 && cx <= r.right - r.width * .1 && cy >= r.top + r.height * .15 && cy <= r.bottom;
   }
 
-  let actual = null;
+  let actual = null, etiquetaT;
   function marcar(it) {
     if (actual === it) return;
     if (actual && actual.el) actual.el.classList.remove("activo");
@@ -219,7 +220,12 @@
       let sx, sy;
       if (it.gata || it.cama) { const r = (it.gata ? gataEl : grupoCama).getBoundingClientRect(); sx = r.left + r.width / 2; sy = r.top - 4; }
       else { sx = origen[0] + (it.x + it.def.w / 2) * escala; sy = origen[1] + it.y * escala - 6; }
-      etiqueta.textContent = txt;
+      // celular: debajo del nombre, "entrar"; si no entra, el nombre se va a los pocos segundos
+      if (Guia.tactil && it !== GATA_ITEM && !(it.def && it.def.id === "lampara")) {
+        etiqueta.innerHTML = ""; etiqueta.append(txt); const en = document.createElement("span"); en.className = "entrar"; en.textContent = "entrar →"; etiqueta.append(en);
+        etiqueta.classList.add("con-entrar");
+        clearTimeout(etiquetaT); etiquetaT = setTimeout(() => marcar(null), 3500);
+      } else { etiqueta.textContent = txt; etiqueta.classList.remove("con-entrar"); if (Guia.tactil) { clearTimeout(etiquetaT); etiquetaT = setTimeout(() => marcar(null), 3500); } }
       etiqueta.style.left = sx + "px"; etiqueta.style.top = Math.max(30, sy) + "px";
       etiqueta.classList.add("visible");
     } else etiqueta.classList.remove("visible");
@@ -241,17 +247,27 @@
     }
     return null;
   }
-  addEventListener("pointermove", e => { if (e.pointerType === "mouse") marcar(buscar(e)); ocultarPista(); });
+  addEventListener("pointermove", e => { if (e.pointerType === "mouse") { const it = buscar(e); marcar(it); if (it) ocultarPista(); } });
   escena.parentElement.addEventListener("click", e => {
     if (!document.getElementById("nota").hidden || e.target.closest("#nota")) return;
     if (Date.now() - cerradaEn < 400) return;
     const it = buscar(e);
-    if (!it) return;
+    if (!it) { if (Guia.tactil) marcar(null); return; }
     ocultarPista();
+    entrarEn(it, e);
+  });
+  function entrarEn(it, e) {
+    // celular: el primer toque muestra el nombre del objeto (lo que en la compu hace el mouse); el segundo entra.
+    // la lámpara no espera: prender o apagar la luz no te saca del cuarto
+    const esLampara = it.def && it.def.id === "lampara";
+    if (Guia.tactil && !esLampara && actual !== it && !e.desdeEtiqueta) { marcar(it); return; }
+    clearTimeout(etiquetaT);
     if (it.cama) abrirNota(S.notas.cama, null);
     else if (it.gata) abrirNota(gataActual().nota, null);
     else it.el.click();
-  });
+  }
+  // tocar la etiqueta (o su "entrar") también entra
+  etiqueta.addEventListener("click", e => { e.stopPropagation(); if (actual) entrarEn(actual, { desdeEtiqueta: true }); });
   addEventListener("pointerleave", () => marcar(null));
 
   /* ---------- notas a máquina ---------- */
@@ -283,10 +299,10 @@
   addEventListener("keydown", e => { if (e.key === "Escape" && !velo.hidden) cerrarNota(); });
 
   /* ---------- pista ---------- */
-  const pista = document.getElementById("pista");
-  function ocultarPista() { pista.classList.add("oculta"); }
-  if (matchMedia("(hover: none)").matches) pista.textContent = "tocá los objetos";
-  setTimeout(ocultarPista, 7000);
+  // tag de entrada: se va cuando la persona encuentra un objeto (pasa el mouse o lo toca)
+  let pista = null;
+  if (!Guia.ya("cuarto")) setTimeout(() => { if (!Guia.ya("cuarto")) pista = Guia.tag("tocá los objetos", { clave: "cuarto", clase: "guia-cuarto" }); }, 1200);
+  function ocultarPista() { Guia.listo("cuarto"); if (pista) pista.ir(); }
 
   /* ---------- animación de la gata ---------- */
   const espera = ms => new Promise(r => setTimeout(r, ms));
@@ -428,6 +444,7 @@
     tinta.classList.toggle("visible", noche);
   }
   function cambiarLuz() {
+    Guia.listo("lampara"); raiz.classList.remove("lampara-espera");
     manual = !raiz.classList.contains("noche");
     guardarLuz(manual);
     actualizarLuz();
@@ -440,6 +457,7 @@
   setInterval(actualizarLuz, 60000);
 
   /* ---------- arranque ---------- */
+  if (!Guia.ya("lampara")) raiz.classList.add("lampara-espera");
   construir();
   let tam;
   addEventListener("resize", () => {

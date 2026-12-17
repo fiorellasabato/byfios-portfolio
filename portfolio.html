@@ -79,12 +79,20 @@
   .ficha button { font: inherit; color: var(--c); background: none; border: 1px solid var(--c); cursor: pointer; }
   .ficha .nav button { padding: 5px 12px; font-size: 13px; }
   .ficha .nav button:hover, .ficha .vistas button.on, .ficha .vistas button:hover { background: var(--c); color: var(--fondo); }
-  .ficha .visor { grid-area: visor; display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 0; padding: 0 0 18px 4vw; }
+  .ficha .visor { grid-area: visor; display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 0; padding: 18px 0 18px 4vw; }
   .ficha .pieza { mix-blend-mode: multiply; background-repeat: no-repeat; flex: 0 0 auto; }
-  .ficha .foto { aspect-ratio: 730 / 876; height: 100%; max-width: 100%; background-repeat: no-repeat; }
+  .ficha .foto { aspect-ratio: 730 / 876; height: 86%; max-width: 86%; background-repeat: no-repeat; }
   .ficha .pieza[hidden], .ficha .foto[hidden] { display: none; }
   .ficha .vistas { grid-area: vistas; display: flex; gap: 8px; font-size: 12px; justify-content: center; align-items: flex-end; padding: 14px 0 0 4vw; border-top: 1px solid var(--c); }
   .ficha .vistas button { padding: 5px 11px; font-size: 13px; }
+  .ficha .vistas .v-fl { border: 0; padding: 5px 6px; font-size: 15px; }
+  .ficha .vistas .v-fl:hover { background: none; color: var(--c); transform: translateY(-1px); }
+  /* guía: "bajá" con flecha a mano, abajo al centro; la lámpara respira hasta que la tocan */
+  .guia-baja { left: 0; right: 0; margin-inline: auto; width: max-content; bottom: 26px; }
+  .lampara-espera .luz { animation: luz-respira 2.8s ease-in-out infinite; }
+  .lampara-espera .lampara img { animation: lampara-respira 2.8s ease-in-out infinite; }
+  @keyframes luz-respira { 50% { opacity: .68; } }
+  @keyframes lampara-respira { 50% { filter: drop-shadow(0 0 18px rgba(255,200,110,.9)) brightness(1.08); } }
   .ficha .carac { list-style: none; margin: 14px 0 0; padding: 0; font-size: 12.5px; line-height: 1.5; columns: 2; column-gap: 1.4em; }
   .ficha .carac li { break-inside: avoid; padding-left: .9em; text-indent: -.9em; }
   .ficha .carac li::before { content: "· "; }
@@ -98,7 +106,7 @@
   .ficha .cerrar { position: absolute; top: 12px; right: 16px; font-size: 32px; line-height: 1; width: 44px; height: 44px; border: 0; }
   @media (max-width: 760px) {
     .ficha.abierta { grid-template-columns: 1fr; grid-template-rows: auto 46vh auto auto auto; grid-template-areas: "nombre" "visor" "vistas" "texto" "nav"; padding: 56px 6vw 24px; overflow-y: auto; }
-    .ficha .visor { justify-content: center; padding: 0; }
+    .ficha .visor { justify-content: center; padding: 18px 0 0; }
     .ficha .fnombre { margin-right: 0; }
     .ficha .vistas { justify-content: center; border-top: 0; padding: 8px 0 12px; }
     .ficha .texto { overflow: visible; padding-right: 0; margin-right: 0; min-height: auto; }
@@ -116,8 +124,7 @@
     <div class="cabeza"><h1>packaging</h1><p id="resumen"></p></div>
     <nav class="anios" id="anios" aria-label="Filtrar por año"></nav>
     <button class="lampara" id="lampara" type="button" aria-label="Apagar la lámpara"><img src="assets/img/room/lampara.webp" alt=""><span class="estado-luz" id="aviso">on</span></button>
-    <div class="pista" id="pista">scrolleá<i></i></div>
-    <div class="packs" id="packs"></div>
+        <div class="packs" id="packs"></div>
   </div>
 </section>
 <div class="rotulo" id="rotulo"></div>
@@ -128,6 +135,7 @@
   <div class="nav"><button type="button" id="fant">← anterior</button><button type="button" id="fsig">siguiente →</button></div>
   <div class="visor" id="visor"><div class="foto" id="foto" role="img"></div><div class="pieza" id="pieza" role="img"></div></div><div class="vistas" id="vistas"></div>
 </div>
+<script src="assets/js/guia.js"></script>
 <script src="assets/js/packaging-hojas.js"></script>
 <script src="assets/js/packaging-datos.js"></script>
 <script src="assets/js/packaging-info.js"></script>
@@ -236,7 +244,8 @@
     $("aviso").textContent = apagar ? "off" : "on"; cono();
     if (!apagar) scrollTo({ top: 0, behavior: "smooth" });
   }
-  lamp.addEventListener("click", () => luz(!apagada));
+  if (!Guia.ya("lampara")) document.body.classList.add("lampara-espera");
+  lamp.addEventListener("click", () => { Guia.listo("lampara"); document.body.classList.remove("lampara-espera"); luz(!apagada); });
   // luz dura: hacia arriba desde la boca de la pantalla y hacia abajo desde el borde del hongo (puntos marcados por Fio)
   function cono() {
     const R = $("luz").getBoundingClientRect(), I = lamp.querySelector("img").getBoundingClientRect();
@@ -251,7 +260,19 @@
   }
   addEventListener("resize", cono);
   const suave = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-  let progreso = 0, t0 = performance.now();
+  let progreso = 0, t0 = performance.now(), bajaTag = null, demoAnios = null;
+  async function mostrarAnios() {
+    Guia.listo("packs-anios");
+    const espera = ms => new Promise(r => setTimeout(r, ms)), botones = [...cajaAnios.querySelectorAll("button[data-a]")].filter(b => b.dataset.a);
+    let corta = false; const parar = () => corta = true;
+    cajaAnios.addEventListener("pointerover", parar, { once: true }); cajaAnios.addEventListener("pointerdown", parar, { once: true });
+    await espera(700);
+    for (const b of botones) {
+      if (corta || filtro || progreso < .9) break;
+      vista_ = b.dataset.a; marcar(); await espera(900);
+    }
+    if (!corta && !filtro) { vista_ = ""; marcar(); }
+  }
   const pon = (o, k, v) => { const c = o.ya || (o.ya = {}); if (c[k] !== v) { c[k] = v; o.b.style[k] = v; } };
   function cuadro(ahora) {
     const t = (ahora - t0) / 1000, esc = $("escena").getBoundingClientRect();
@@ -262,7 +283,11 @@
     if (!ordenado && vista_) { vista_ = ""; marcar(); }   // al volver al caos se muestran todos
     aparicion += ((apagada ? 1 : 0) - aparicion) * (quieto ? 1 : .09);
     const ap = suave(Math.min(1, Math.max(0, aparicion)));
-    $("pista").style.opacity = apagada ? Math.max(0, 1 - progreso * 6) * ap : 0;
+    // guía "bajá": aparece cuando ya salieron los packs y se va apenas la persona empieza a bajar
+    if (apagada && ap > .9 && progreso < .02 && !bajaTag && !Guia.ya("packs-baja")) bajaTag = Guia.tag(`bajá <svg class="flecha" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v14M4 11l6 6 6-6"/></svg>`, { flecha: true, clase: "guia-baja", clave: "packs-baja" });
+    if (bajaTag && progreso > .04) { bajaTag.ir(); bajaTag = null; }
+    // años: la primera vez que la grilla se ordena, se prenden uno por uno con sus packs y vuelve a "todos"
+    if (ordenado && !demoAnios && !Guia.ya("packs-anios")) demoAnios = mostrarAnios();
     lamp.style.opacity = Math.max(0, 1 - progreso * 3); lamp.style.pointerEvents = progreso > .25 ? "none" : "auto";
     P_.forEach(o => {
       const q = Math.min(1, Math.max(0, (progreso * 1.55 - o.demora) / 1)), e = suave(q), libre = 1 - e;
@@ -301,11 +326,11 @@
       F.style.backgroundImage = `url("${vv.grandes}")`; F.style.backgroundSize = `${vv.cols * 100}% ${vv.filas * 100}%`;
       F.style.backgroundPosition = `${vv.cols > 1 ? c / (vv.cols - 1) * 100 : 0}% ${vv.filas > 1 ? f / (vv.filas - 1) * 100 : 0}%`; }
     else { const hoja = HO.hojas[HO.packs[it.n].hoja], [x, y, w] = v, H = HO.alto;
-      const cs = getComputedStyle($("visor")), caja = $("visor").getBoundingClientRect(), maxW = Math.max(120, caja.width - parseFloat(cs.paddingLeft)), maxH = Math.max(120, caja.height - parseFloat(cs.paddingBottom));
-      const k = Math.min(maxW / w, maxH / H);
+      const cs = getComputedStyle($("visor")), caja = $("visor").getBoundingClientRect(), maxW = Math.max(120, caja.width - parseFloat(cs.paddingLeft)), maxH = Math.max(120, caja.height - parseFloat(cs.paddingBottom) - parseFloat(cs.paddingTop));
+      const k = Math.min(maxW / w, maxH / H) * .86;
       el.style.width = w * k + "px"; el.style.height = H * k + "px"; el.style.backgroundImage = `url("${hoja.src}")`;
       el.style.backgroundSize = `${hoja.ancho * k}px ${hoja.alto * k}px`; el.style.backgroundPosition = `${-x * k}px ${-y * k}px`; }
-    $("vistas").querySelectorAll("button").forEach((b, i) => b.classList.toggle("on", i === vista));
+    $("vistas").querySelectorAll(".v-n").forEach((b, i) => b.classList.toggle("on", i === vista));
   }
   // sin viudas: número + unidad, y palabras cortas pegadas a la siguiente, nunca quedan solas al final o al principio de un renglón
   const pega = t => String(t)
@@ -324,8 +349,12 @@
     $("fdesc").innerHTML = pega(d.descripcion || "");
     $("texto").scrollTop = 0;
     vistas = HO.packs[it.n] ? HO.packs[it.n].partes : ["mini"];
-    $("vistas").innerHTML = vistas.length > 1 ? vistas.map((v, i) => `<button type="button" aria-label="Imagen ${i + 1}">${i + 1}</button>`).join("") : "";
-    $("vistas").querySelectorAll("button").forEach((b, i) => b.addEventListener("click", () => verVista(i)));
+    const FL = d => `<svg class="flecha" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+    $("vistas").innerHTML = vistas.length > 1 ? `<button type="button" class="v-fl" aria-label="Imagen anterior">${FL("M17 10H3M9 4l-6 6 6 6")}</button>`
+      + vistas.map((v, i) => `<button type="button" class="v-n" aria-label="Imagen ${i + 1}">${i + 1}</button>`).join("")
+      + `<button type="button" class="v-fl" aria-label="Imagen siguiente">${FL("M3 10h14M11 4l6 6-6 6")}</button>` : "";
+    $("vistas").querySelectorAll(".v-n").forEach((b, i) => b.addEventListener("click", () => verVista(i)));
+    const fls = $("vistas").querySelectorAll(".v-fl"); if (fls.length) { fls[0].addEventListener("click", () => verVista(vista - 1)); fls[1].addEventListener("click", () => verVista(vista + 1)); }
     verVista(0);
   }
   function abrir(i) { enFicha = filtro ? lista.filter(it => it.anio === filtro) : lista; const k = enFicha.indexOf(lista[i]); ficha.classList.add("abierta"); rot.classList.remove("ver"); document.documentElement.style.overflow = "hidden"; mostrar(k); $("cerrar").focus(); }
