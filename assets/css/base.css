@@ -113,3 +113,11 @@ p, li, dd, dt, figcaption, blockquote, h1, h2, h3, h4 { text-wrap: pretty; }
 .guia-mano.clic svg { animation: guia-clic .5s ease; }
 .guia-mano.sale { translate: 150vw 0; }
 @keyframes guia-clic { 40% { transform: scale(.82) translateY(3px); } }
+
+/* ---------- play / pausa de los proyectos (assets/js/play.js): debajo de "volver", mismo lenguaje ---------- */
+.play-proy { position: fixed; top: 58px; right: 20px; z-index: 50; width: 34px; height: 34px; display: grid; place-items: center;
+  background: rgba(252,251,248,.95); color: var(--azul); border: 1px solid currentColor; transition: transform .2s; }
+.play-proy svg { width: 19px; height: 19px; }
+.play-proy:hover { transform: rotate(-2deg) translateY(-2px); }
+.play-proy.anda { background: var(--azul); color: var(--papel); border-color: var(--azul); }
+@media (max-width: 760px) { .play-proy { top: auto; bottom: 16px; right: 12px; width: 38px; height: 38px; } }
