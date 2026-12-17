@@ -1321,7 +1321,7 @@ window.PARADAS = {
 (function () {
   const acc = document.getElementById("acordeon"), filas = [...acc.querySelectorAll(".acc-fila")];
   let baja = null, col = null;
-  if (!Guia.ya("summer-baja")) setTimeout(() => { if (scrollY < 40 && filas[0].getBoundingClientRect().top > innerHeight * .8) baja = Guia.tag(`bajá <svg class="flecha" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v14M4 11l6 6 6-6"/></svg>`, { flecha: true, clase: "guia-summer", clave: "summer-baja" }); }, 1200);
+  if (!Guia.ya("summer-baja")) setTimeout(() => { if (scrollY < 40 && filas[0].getBoundingClientRect().top > innerHeight * .8) baja = Guia.tag("bajá", { flecha: true, clase: "guia-summer", clave: "summer-baja" }); }, 1200);
   const verFilas = () => {
     if (baja && scrollY > 40) { baja.ir(); baja = null; }
     if (col || Guia.ya("summer-col") || filas.some(f => f.getAttribute("aria-expanded") === "true")) return;
