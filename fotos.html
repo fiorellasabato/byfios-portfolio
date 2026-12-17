@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="assets/css/base.css">
 <style>
   body { background: var(--papel); color: var(--azul); }
-  .hoja { max-width: 1500px; margin: 0 auto; padding: 60px clamp(16px, 4vw, 56px) 80px; }
+  .hoja { max-width: 1900px; margin: 0 auto; padding: 60px clamp(16px, 4vw, 56px) 80px; }
   /* título a la izquierda, debajo del cuadro by fioS, como en Packaging y Galería */
   .titulo { position: relative; z-index: 9; margin: 0 0 16px calc(26px - clamp(16px, 4vw, 56px)); padding-top: calc(var(--firma) * 1.18 - 16px);
     font-family: var(--serif); font-weight: 400; font-size: clamp(40px, 6vw, 72px); letter-spacing: -.02em; line-height: 1; transition: color 1.2s ease; }
@@ -102,8 +102,13 @@
 
   function armar() {
     cont.innerHTML = "";
-    const n = movil.matches ? 2 : 3;
-    const DESFASE = movil.matches ? [70, 0] : [130, 0, 60];        // los rollos empiezan a distinta altura
+    // cantidad de rollos según el ancho de pantalla: mínimo 2 (celu), máximo 5
+    const ancho = cont.clientWidth || innerWidth, gap = movil.matches ? 14 : Math.min(46, Math.max(18, innerWidth * .03));
+    const n = movil.matches ? 2 : Math.max(2, Math.min(5, Math.floor((ancho + gap) / (250 + gap))));
+    nRollos = n;
+    if (!movil.matches) document.documentElement.style.setProperty("--ancho-rollo", Math.min(300, (ancho - gap * (n - 1)) / n) + "px");
+    else document.documentElement.style.removeProperty("--ancho-rollo");
+    const DESFASE = (movil.matches ? [70, 0] : [130, 0, 60, 20, 100]).slice(0, n);        // los rollos empiezan a distinta altura
     const rollos = [], altos = [];
     for (let k = 0; k < n; k++) {
       const r = document.createElement("div"); r.className = "rollo"; r.style.marginTop = DESFASE[k] + "px";
@@ -127,7 +132,10 @@
       rollos[k].appendChild(c);
     });
   }
+  let nRollos = 0;
   armar(); movil.addEventListener("change", armar);
+  // al cambiar el tamaño, se rearma solo si cambia la cantidad de rollos (o su ancho)
+  let tmR; addEventListener("resize", () => { clearTimeout(tmR); tmR = setTimeout(armar, 150); });
 
   const lb = document.getElementById("lb"); let actual = 0;
   function mostrar() {
