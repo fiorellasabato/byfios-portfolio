@@ -3,8 +3,8 @@
    En el final, play vuelve a arrancar desde arriba.                                         */
 (function () {
   // velocidad en pantallas por segundo: lento donde hay texto para leer, rápido en el resto
-  const LEER = .13, PASAR = 1.2;
-  const TEXTOS = ".txt, p, h2, h3, li, blockquote, figcaption, dd, [data-leer]";
+  const LEER = .13, PASAR = +(document.body.dataset.playVel || 1.2);   // cada proyecto puede pedir su velocidad con data-play-vel en el body
+  const TEXTOS = ".txt, p, h2, h3, li, blockquote, figcaption, dd, .escribe, [data-leer]";
   const visible = el => { for (let n = el, k = 0; n && k < 6; n = n.parentElement, k++) { const c = getComputedStyle(n); if (c.visibility === "hidden" || c.display === "none" || +c.opacity < .4) return false; } return true; };
   // cada texto tiene un tiempo de lectura según su largo; una vez leído, ya no frena
   const leido = new Map();
@@ -31,12 +31,17 @@
   b.type = "button"; b.className = "play-proy";
   document.body.appendChild(b);
 
-  let anda = false, ult = 0, resto = 0, propio = false, vel = .3;
+  let anda = false, ult = 0, resto = 0, propio = false, vel = .3, quieto = 0;
+  const parados = new Set();
   const fin = () => Math.ceil(scrollY + innerHeight) >= document.documentElement.scrollHeight - 2;
   function pintar() { document.documentElement.classList.toggle("play-anda", anda); b.innerHTML = anda ? ICON.pausa : ICON.play; b.setAttribute("aria-label", anda ? "Pausar el recorrido" : "Recorrer el proyecto solo"); b.classList.toggle("anda", anda); }
   function paso(t) {
     if (!anda) return;
     const dt = Math.min(64, t - (ult || t)); ult = t;
+    // paradas: un módulo con data-pausa="ms" se queda quieto ese tiempo cuando llega al centro de la pantalla (una vez por recorrido)
+    if (!quieto) { const H = innerHeight; for (const el of document.querySelectorAll("[data-pausa]")) { if (parados.has(el)) continue;
+      const r = el.getBoundingClientRect(); if (r.top <= H * .12 && r.bottom >= H * .88 || (r.height < H && r.top >= -4 && r.bottom <= H + 4)) { parados.add(el); quieto = t + (+el.dataset.pausa || 3000); break; } } }
+    if (quieto) { if (t < quieto) { ult = t; requestAnimationFrame(paso); return; } quieto = 0; }
     if (t - revisado > 180) { revisar(revisado ? t - revisado : 0); revisado = t; }
     vel += ((hayTexto ? LEER : PASAR) - vel) * Math.min(1, dt / 350);   // cambia de velocidad suave, sin saltos
     resto += innerHeight * vel * dt / 1000;
@@ -49,7 +54,8 @@
   function arrancar() {
     if (fin()) scrollTo(0, 0);
     const espera = window.PlayInicio && window.PlayInicio() ? 1300 : 0;   // si el proyecto se acomoda al arrancar, le da tiempo
-    anda = true; ult = 0; resto = 0; revisado = 0; pintar(); setTimeout(() => requestAnimationFrame(paso), espera);
+    if (scrollY < 10) parados.clear();
+    anda = true; ult = 0; resto = 0; revisado = 0; quieto = 0; pintar(); setTimeout(() => requestAnimationFrame(paso), espera);
   }
   function parar() { anda = false; pintar(); }
   b.addEventListener("click", () => anda ? parar() : arrancar());
