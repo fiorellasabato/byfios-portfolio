@@ -20,8 +20,9 @@
     { id: "cuaderno", src: "cuaderno.webp", x: 871,  y: 506, w: 157, h: 107, grupo: "escritorio", giro: "3deg", accion: { tipo: "link", url: "works.html" }, alt: "Cuaderno — proyectos" },
     { id: "instax",   src: "instax.webp",   x: 912,  y: 374, w: 78,  h: 95,  grupo: "escritorio", giro: "-6deg", accion: { tipo: "link", url: "fotos.html" }, alt: "Cámara instantánea — labs, fotografía" },
     { id: "florero",  src: "florero.webp",  x: 1038, y: 168, w: 284, h: 385, grupo: "escritorio", giro: "1.5deg", accion: { tipo: "nota", clave: "florero" }, alt: "Florero con flores blancas" },
-    { id: "telefono", src: "telefono.webp", x: 1000, y: 428, w: 122, h: 92,  grupo: "escritorio", giro: "-3deg", accion: { tipo: "link", url: "postfolio.html" }, alt: "Teléfono — postfolio" },
-    { id: "packaging", src: "lata.webp", x: 1024, y: 498, w: 124, h: 133, grupo: "escritorio", giro: "0deg", accion: { tipo: "link", url: "portfolio.html" }, alt: "Lata de galletitas by fiorellaS — packaging" },
+    // la lata (packaging) y el teléfono (postfolio) intercambiaron lugares
+    { id: "packaging", src: "lata.webp", x: 999, y: 408, w: 124, h: 133, grupo: "escritorio", giro: "0deg", accion: { tipo: "link", url: "portfolio.html" }, alt: "Lata de galletitas by fiorellaS — packaging" },
+    { id: "telefono", src: "telefono.webp", x: 1025, y: 518, w: 122, h: 92,  grupo: "escritorio", giro: "-3deg", accion: { tipo: "link", url: "postfolio.html" }, alt: "Teléfono — postfolio" },
     { id: "silla",    src: "silla.webp",    x: 602,  y: 433, w: 308, h: 502, grupo: "escritorio", giro: "-2.5deg", accion: { tipo: "nota", clave: "silla" }, alt: "Silla" }
   ];
   const CAMA = { x: 1145, y: 789, w: 265, h: 176 };
@@ -215,7 +216,9 @@
     escena.classList.toggle("puntero", !!it);
     document.body.style.cursor = it ? "pointer" : "";
     let txt = it ? (it.cama ? "nota" : it.gata ? gataActual().nombre.toLowerCase() : S.etiquetas[it.def.id]) : "";
-    if (it && it.def && it.def.id === "lampara") txt = raiz.classList.contains("noche") ? "" : "off";
+    if (it && it.def && it.def.id === "lampara") txt = raiz.classList.contains("noche") ? "apagá la luz" : "prendé la luz";
+    // mientras se muestra la etiqueta de la lámpara, el "on" fijo se esconde para no encimarse
+    etiquetaOn.style.visibility = it && it.def && it.def.id === "lampara" ? "hidden" : "";
     if (txt) {
       let sx, sy;
       if (it.gata || it.cama) { const r = (it.gata ? gataEl : grupoCama).getBoundingClientRect(); sx = r.left + r.width / 2; sy = r.top - 4; }
@@ -253,7 +256,7 @@
     if (Date.now() - cerradaEn < 400) return;
     const it = buscar(e);
     if (!it) { if (Guia.tactil) marcar(null); return; }
-    ocultarPista();
+    if (!(it.def && it.def.id === "lampara")) ocultarPista();   // prender o apagar la luz no cuenta
     entrarEn(it, e);
   });
   function entrarEn(it, e) {
@@ -301,8 +304,10 @@
   /* ---------- pista ---------- */
   // tag de entrada: se va recién cuando la persona toca (hace clic en) un objeto
   let pista = null;
-  if (!Guia.ya("cuarto")) setTimeout(() => { if (!Guia.ya("cuarto")) pista = Guia.tag("tocá los objetos", { clave: "cuarto", clase: "guia-cuarto" }); }, 1200);
-  function ocultarPista() { Guia.listo("cuarto"); if (pista) pista.ir(); }
+  // aparece cada vez que se entra (o se vuelve) al estudio, y se va recién al tocar un objeto que no sea la lámpara
+  let tocado = false;
+  setTimeout(() => { if (!tocado) pista = Guia.tag("tocá los objetos", { clase: "guia-cuarto" }); }, 1200);
+  function ocultarPista() { tocado = true; if (pista) pista.ir(); }
 
   /* ---------- animación de la gata ---------- */
   const espera = ms => new Promise(r => setTimeout(r, ms));

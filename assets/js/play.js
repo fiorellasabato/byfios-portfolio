@@ -66,5 +66,16 @@
   ["wheel", "touchstart", "keydown"].forEach(ev => addEventListener(ev, e => { if (anda && !(ev === "keydown" && e.target === b)) parar(); }, { passive: true }));
   b.addEventListener("touchstart", e => e.stopPropagation(), { passive: true });
   pintar();
+  // la manito señala el play hasta que lo tocan (o hasta que la persona ya bajó una pantalla por su cuenta)
+  if (window.Guia) {
+    const m = Guia.mano({ clase: "pulsa guia-play" });
+    // compu: debajo del botón, apuntando hacia arriba · celu (botón abajo a la derecha): a su izquierda, apuntando hacia él
+    const ubicar = () => { const r = b.getBoundingClientRect(), celu = innerWidth < 760; m.el.classList.toggle("lado", celu);
+      celu ? m.a(r.left - 3, r.top + r.height / 2) : m.a(r.left + r.width / 2, r.bottom - 3); };
+    ubicar(); addEventListener("resize", ubicar);
+    const sacar = () => { if (!m.el.isConnected) return; m.ir(); removeEventListener("scroll", alBajar); };
+    const alBajar = () => { if (scrollY > innerHeight && !anda) sacar(); };
+    b.addEventListener("click", sacar); addEventListener("scroll", alBajar, { passive: true });
+  }
   window.PlayProyecto = { arrancar, parar };
 })();

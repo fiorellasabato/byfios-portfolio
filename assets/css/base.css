@@ -122,3 +122,6 @@ p, li, dd, dt, figcaption, blockquote, h1, h2, h3, h4 { text-wrap: pretty; }
 .play-proy.anda { background: var(--azul); color: var(--papel); border-color: var(--azul); }
 @media (max-width: 760px) { .play-proy { top: auto; bottom: 16px; right: 12px; width: 38px; height: 38px; } }
 html.play-anda { scroll-snap-type: none !important; scroll-behavior: auto !important; }   /* mientras corre el play, nada de imanes de scroll */
+.guia-mano.pulsa svg { animation: guia-clic 1.8s ease-in-out infinite; }
+.guia-mano.guia-play { z-index: 51; }
+.guia-mano.lado { rotate: 90deg; transform-origin: 14px 2px; }   /* apunta hacia la derecha */
