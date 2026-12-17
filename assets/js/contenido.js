@@ -50,7 +50,7 @@ window.SITIO = {
     "maquina":    "cv",
     "cuaderno":   "proyectos",
     "telefono":   "postfolio",
-    "instax":     "labs",
+    "instax":     "laboratorio",
     "lampara":    "luz",
     "silla":      "nota",
     "florero":    "nota"

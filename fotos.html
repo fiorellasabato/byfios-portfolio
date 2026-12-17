@@ -3,21 +3,42 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Labs — Fiorella Sabato</title>
+<title>Laboratorio — Fiorella Sabato</title>
 <link rel="icon" href="assets/img/room/galeria-foto.webp">
 <link rel="stylesheet" href="assets/css/base.css">
 <style>
   body { background: var(--papel); color: var(--azul); }
   .hoja { max-width: 1500px; margin: 0 auto; padding: 60px clamp(16px, 4vw, 56px) 80px; }
-  .titulo {
-    display: flex; justify-content: space-between; align-items: baseline; gap: 4vw;
-    margin: 0 0 clamp(28px, 4vw, 56px); padding-left: calc(var(--firma) + 40px); min-height: calc(24px + var(--firma) * 1.176 - 60px); justify-content: flex-end; text-align: right; align-items: flex-end;
-    font-family: var(--serif); font-weight: 400; font-size: clamp(34px, 5.6vw, 100px); flex-wrap: wrap;
-    letter-spacing: -.01em; line-height: .9;
-  }
+  /* título a la izquierda, debajo del cuadro by fioS, como en Packaging y Galería */
+  .titulo { position: relative; z-index: 9; margin: 0 0 16px calc(26px - clamp(16px, 4vw, 56px)); padding-top: calc(var(--firma) * 1.18 - 16px);
+    font-family: var(--serif); font-weight: 400; font-size: clamp(40px, 6vw, 72px); letter-spacing: -.02em; line-height: 1; transition: color 1.2s ease; }
   /* rollos de película: 3 en escritorio, 2 en celular */
   :root { --ancho-rollo: clamp(220px, 21vw, 300px); --banda: 20px; --texto: 16px; --film: var(--azul); }
-  .intro { max-width: 320px; font-size: 13px; line-height: 1.55; margin: 0 0 40px; }
+  .intro { position: relative; z-index: 9; max-width: 300px; font-size: 13px; line-height: 1.5; margin: 0 0 40px calc(26px - clamp(16px, 4vw, 56px)); transition: color 1.2s ease; }
+  /* laboratorio: la lámpara en el medio de las piezas, con luz roja de cuarto oscuro */
+  html { transition: background-color 1.2s ease; }
+  body { transition: background-color 1.2s ease; }
+  html:has(body.roja), body.roja { background: #0d0606; }
+  .roja .titulo, .roja .intro, .roja .pie { color: #ff5442; }
+  .oscuro, .luz-r { position: fixed; inset: 0; pointer-events: none; mix-blend-mode: multiply; transition: opacity 1.2s ease; opacity: 0; z-index: 7; }
+  .oscuro { background: #1a0606; }
+  .luz-r { background: #ff3322; }
+  .roja .oscuro, .roja .luz-r { opacity: 1; }
+  .roja .rollos { filter: grayscale(1) contrast(1.1) brightness(1.15); transition: filter 1.2s ease; }
+  .rollos { transition: filter 1.2s ease; }
+  .lampara-l { position: fixed; left: 50%; top: 50%; translate: -50% -50%; width: clamp(110px, 11vw, 170px); z-index: 10; border: 0; padding: 0; background: none; cursor: pointer;
+    filter: drop-shadow(0 8px 16px rgba(0,0,0,.35)); }
+  .lampara-l img { display: block; width: 100%; }
+  /* la pantalla del hongo toma la luz roja */
+  .roja .lampara-l img { filter: hue-rotate(-25deg) saturate(1.6) brightness(1.05) drop-shadow(0 0 22px rgba(255,40,20,.8)); }
+  .lampara-l .estado-luz { position: absolute; left: 50%; top: calc(100% + 6px); translate: -50% 0; font-family: var(--maquina); font-size: 15px; background: #fbf8f0; color: #1b1b1b;
+    padding: 3px 12px 2px; transform: rotate(-3deg); box-shadow: 0 3px 6px rgba(0,0,0,.3); }
+  .lampara-espera .lampara-l img { animation: lampara-respira-r 2.8s ease-in-out infinite; }
+  .lampara-espera.roja .luz-r { animation: luz-respira-r 2.8s ease-in-out infinite; }
+  @keyframes lampara-respira-r { 50% { filter: hue-rotate(-25deg) saturate(1.6) brightness(1.2) drop-shadow(0 0 34px rgba(255,40,20,1)); } }
+  @keyframes luz-respira-r { 50% { opacity: .75; } }
+  .barra, .firma, .volver { z-index: 13; }
+  .play-proy { z-index: 13; }
   .rollos { display: flex; justify-content: center; align-items: flex-start; gap: clamp(18px, 3vw, 46px); }
   .rollo { width: var(--ancho-rollo); position: relative; background: var(--film);
     padding: 26px calc(var(--banda) + var(--texto)) 26px var(--banda);
@@ -42,7 +63,7 @@
   .pie { margin-top: 48px; font-size: 12px; line-height: 1.6; text-align: center; }
 
   @media (max-width: 760px) {
-    .titulo { padding-left: calc(var(--firma) + 20px); flex-direction: column; gap: 0; align-items: flex-end; justify-content: flex-end; min-height: calc(14px + var(--firma) * 1.176 - 60px); }
+    .titulo { padding-top: calc(var(--firma) * 1.18 - 30px); }
     :root { --ancho-rollo: calc((100vw - 32px - 14px) / 2); --banda: 14px; --texto: 13px; }
     .rollos { gap: 14px; }
     .rollo { padding-top: 18px; padding-bottom: 18px; }
@@ -55,11 +76,14 @@
 <body>
 <div class="barra"><a class="volver" href="./"><svg class="flecha" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10H3M9 4l-6 6 6 6"/></svg> volver al estudio</a><a class="firma" href="https://www.linkedin.com/in/fiorella-sabato/" target="_blank" rel="noopener" aria-label="LinkedIn de Fiorella Sabato"><img src="assets/img/room/marco-fios.webp" alt=""></a></div>
 <main class="hoja">
-  <h1 class="titulo"><span>LABS</span></h1>
+  <h1 class="titulo">Laboratorio</h1>
   <p class="intro" id="intro"></p>
   <div class="rollos" id="rollos"></div>
   <p class="pie">Todas las fotografías © Fiorella Sabato.</p>
 </main>
+
+<div class="oscuro" id="oscuro" aria-hidden="true"></div><div class="luz-r" id="luzR" aria-hidden="true"></div>
+<button class="lampara-l" id="lampara" type="button" aria-label="Apagar la luz roja"><img src="assets/img/room/lampara.webp" alt=""><span class="estado-luz" id="estadoLuz">on</span></button>
 
 <div class="lightbox" id="lb"><figure><img alt=""><figcaption></figcaption></figure>
   <button class="lb-btn lb-ant" aria-label="Anterior"><svg class="flecha" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10H3M9 4l-6 6 6 6"/></svg></button>
@@ -67,6 +91,7 @@
   <button class="lb-btn lb-cerrar" aria-label="Cerrar">×</button>
 </div>
 
+<script src="assets/js/guia.js"></script>
 <script src="assets/js/contenido.js"></script>
 <script>
   const S = window.SITIO, cont = document.getElementById("rollos");
@@ -124,6 +149,26 @@
     if (e.key === "ArrowRight") mover(1);
     if (e.key === "ArrowLeft") mover(-1);
   });
+  /* luz roja de laboratorio: la lámpara alumbra hacia arriba y hacia abajo; afuera del cono, el cuarto queda oscuro */
+  (function () {
+    const lamp = document.getElementById("lampara"), osc = document.getElementById("oscuro"), luzR = document.getElementById("luzR");
+    function cono() {
+      const I = lamp.querySelector("img").getBoundingClientRect(); if (!I.width) return;
+      const W = innerWidth, H = innerHeight, f = n => n.toFixed(1), x = k => I.left + I.width * k, y = k => I.top + I.height * k;
+      const arriba = [[x(.4), y(.12)], [x(.6), y(.12)], [W * .78, -4], [W * .22, -4]];
+      const abajo = [[x(.06), y(.42)], [x(.94), y(.42)], [W * .86, H + 4], [W * .14, H + 4]];
+      const pol = pts => `M${pts.map(([a, b]) => `${f(a)} ${f(b)}`).join(" L")}Z`;
+      luzR.style.clipPath = `path("${pol(arriba)} ${pol(abajo)}")`;
+      osc.style.clipPath = `path(evenodd, "M-10 -10 L${W + 10} -10 L${W + 10} ${H + 10} L-10 ${H + 10}Z ${pol(arriba)} ${pol(abajo)}")`;
+    }
+    function luz(prender) { document.body.classList.toggle("roja", prender); document.getElementById("estadoLuz").textContent = prender ? "on" : "off";
+      lamp.setAttribute("aria-label", prender ? "Apagar la luz roja" : "Prender la luz roja"); cono(); }
+    if (!Guia.ya("lampara-lab")) document.body.classList.add("lampara-espera");
+    lamp.addEventListener("click", () => { Guia.listo("lampara-lab"); document.body.classList.remove("lampara-espera"); luz(!document.body.classList.contains("roja")); });
+    addEventListener("resize", cono); lamp.querySelector("img").addEventListener("load", cono);
+    luz(true);
+  })();
+
   let x0 = null;
   lb.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
   lb.addEventListener("touchend", e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 45) mover(dx < 0 ? 1 : -1); x0 = null; });
