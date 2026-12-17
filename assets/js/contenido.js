@@ -175,13 +175,14 @@ window.SITIO = {
   ],
 
   works: [
+    // orden por gusto de Fiorella (no cronológico)
     { slug: "no-te-limites", titulo: "No te limites", detalle: "Campaña verano 2026 · TUNE", pagina: "no-te-limites.html", portada: "assets/img/works/no-te-limites.webp", texto: [], imagenes: [] },
+    { slug: "envolve", titulo: "Envolve", detalle: "Smartwatch packaging line", pagina: "envolve.html", url: "https://www.behance.net/gallery/197912591/Envolve-Smartwatch-Packaging-Line", portada: "assets/img/works/envolve.webp", texto: [], imagenes: [] },
+    // oculto por ahora (falta el original):     { slug: "ilusion", titulo: "Ilusión", detalle: "Julieta Venegas · video lyrics animation", url: "https://www.behance.net/gallery/182900917/ilusion-Julieta-venegas-Video-lyrics-animation", portada: "https://mir-s3-cdn-cf.behance.net/projects/404/a59b56182900917.Y3JvcCwzMzY2LDI2MzMsMCww.jpg", texto: [], imagenes: [] },
     { slug: "mes-de-la-ninez", titulo: "Mes de la niñez", detalle: "Campaña 2026 · TUNE", pagina: "mes-de-la-ninez.html", portada: "assets/img/works/mes-de-la-ninez.webp", texto: [], imagenes: [] },
     { slug: "a-summer-day", titulo: "A Summer Day", detalle: "Colección Summer 25 · TUNE", pagina: "a-summer-day.html", url: "https://www.behance.net/gallery/247528941/Coleccion-summer-Campana-2025", portada: "assets/img/works/a-summer-day.webp", texto: [], imagenes: [] },
     { slug: "hot-sale-25", titulo: "Hot Sale 25", detalle: "TUNE en las nubes", pagina: "hot-sale-25.html", url: "https://www.behance.net/gallery/243957607/HOT-SALE-25-TUNE-EN-LAS-NUBES", portada: "assets/img/works/hot-sale-25.webp", texto: [], imagenes: [] },
-    // oculto por ahora (falta el original):     { slug: "dis-fruta-con-tune", titulo: "Dis-fruta con TUNE", detalle: "Campaña promoción verano", url: "https://www.behance.net/gallery/190222069/Dis-fruta-con-TUNE-Campana-promocion-Verano", portada: "https://mir-s3-cdn-cf.behance.net/projects/404/460909190222069.Y3JvcCwzMzY2LDI2MzMsMCww.jpg", texto: [], imagenes: [] },
-    { slug: "envolve", titulo: "Envolve", detalle: "Smartwatch packaging line", pagina: "envolve.html", url: "https://www.behance.net/gallery/197912591/Envolve-Smartwatch-Packaging-Line", portada: "assets/img/works/envolve.webp", texto: [], imagenes: [] },
-    // oculto por ahora (falta el original):     { slug: "ilusion", titulo: "Ilusión", detalle: "Julieta Venegas · video lyrics animation", url: "https://www.behance.net/gallery/182900917/ilusion-Julieta-venegas-Video-lyrics-animation", portada: "https://mir-s3-cdn-cf.behance.net/projects/404/a59b56182900917.Y3JvcCwzMzY2LDI2MzMsMCww.jpg", texto: [], imagenes: [] },
+    // oculto por ahora (falta el original):     { slug: "dis-fruta-con-tune", titulo: "Dis-fruta con TUNE", detalle: "Campaña promoción verano", url: "https://www.behance.net/gallery/190222069/Dis-fruta-con-TUNE-Campana-promocion-Verano", portada: "https://mir-s3-cdn-cf.behance.net/projects/404/460909190222069.Y3JvcCwzMzY2LDI2MzMsMCww.jpg", texto: [], imagenes: [] }
   ],
 
   /* ---- LABS (Instax) ----
