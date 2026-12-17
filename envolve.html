@@ -365,8 +365,7 @@
 
   /* guía: "girala" con el tag de toda la web (crema, borde y letra azul). Entra con la caja y se va al girar cualquier caja */
   .m4 .ayuda, .m6 .ayuda, .m8 .ayuda, .m10 .ayuda, .m12 .ayuda, .ayuda { display: block !important; font: 14px "Courier Prime", "Courier New", monospace !important; letter-spacing: .02em !important;
-    color: var(--azul, #2c3fc4) !important; background: #fcfbf8; border: 1px solid currentColor; padding: 6px 10px 5px; rotate: -2deg; pointer-events: none; z-index: 5; }
-  .girala-ok .ayuda { display: none !important; }
+    color: var(--azul, #2c3fc4) !important; background: #fcfbf8; border: 1px solid currentColor; padding: 6px 10px 5px; rotate: -2deg; pointer-events: none; z-index: 5; transition: none !important; }
 </style>
 </head>
 <body>
@@ -1590,10 +1589,6 @@
   }
   requestAnimationFrame(cuadroPoster);
 })();
-</script>
-<script>
-(function () { const k = "fios-guia-girala-envolve"; try { if (sessionStorage.getItem(k)) document.body.classList.add("girala-ok"); } catch (e) {}
-  document.querySelectorAll(".escenario3d").forEach(c => c.addEventListener("pointerdown", () => { document.body.classList.add("girala-ok"); try { sessionStorage.setItem(k, "1"); } catch (e) {} })); })();
 </script>
 </body>
 </html>
