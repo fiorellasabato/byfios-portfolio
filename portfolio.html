@@ -32,7 +32,7 @@
     padding: 3px 12px 2px; transform: rotate(-3deg); box-shadow: 0 3px 6px rgba(0,0,0,.3); }
   .estado-luz::before { content: ""; position: absolute; left: 50%; top: -8px; width: 40px; height: 14px; transform: translateX(-50%) rotate(4deg); background: rgba(235,225,190,.75); }
   .cabeza { position: fixed; top: calc(24px + var(--firma) * 1.18 + 20px); left: 26px; z-index: 45; color: var(--azul); transition: opacity .8s ease; pointer-events: none; }
-  .cabeza h1 { margin: 0 0 10px; font-family: var(--serif); font-weight: 400; font-size: clamp(40px, 6vw, 72px); line-height: 1; letter-spacing: -.02em; }
+  .cabeza h1 { margin: 0 0 18px; font-family: var(--serif); font-weight: 400; font-size: clamp(40px, 6vw, 72px); line-height: 1; letter-spacing: -.02em; }
   .cabeza p { margin: 0; font-family: var(--maquina); font-size: 13px; line-height: 1.5; letter-spacing: .02em; color: #fff; }   /* sobre el negro de la lámpara prendida */
   body.prendida .firma { z-index: 46; }
   .firma { transition: opacity .8s ease; }
@@ -89,6 +89,7 @@
   .ficha .vistas .v-fl:hover { background: none; color: var(--c); transform: translateY(-1px); }
   /* guía: "bajá" con flecha a mano, abajo al centro; la lámpara respira hasta que la tocan */
   .guia-baja { left: 0; right: 0; margin-inline: auto; width: max-content; bottom: 26px; }
+  .guia-baja:hover .guia-txt { background: var(--azul); color: var(--papel); }
   .lampara-espera .luz { animation: luz-respira 2.8s ease-in-out infinite; }
   .lampara-espera .lampara img { animation: lampara-respira 2.8s ease-in-out infinite; }
   @keyframes luz-respira { 50% { opacity: .68; } }
@@ -121,7 +122,7 @@
 <section class="escena" id="escena">
   <div class="lienzo" id="lienzo">
     <div class="noche" id="noche"></div><div class="luz" id="luz"></div>
-    <div class="cabeza"><h1>packaging</h1><p id="resumen"></p></div>
+    <div class="cabeza"><h1>Packaging</h1><p id="resumen"></p></div>
     <nav class="anios" id="anios" aria-label="Filtrar por año"></nav>
     <button class="lampara" id="lampara" type="button" aria-label="Apagar la lámpara"><img src="assets/img/room/lampara.webp" alt=""><span class="estado-luz" id="aviso">on</span></button>
         <div class="packs" id="packs"></div>
@@ -284,7 +285,10 @@
     aparicion += ((apagada ? 1 : 0) - aparicion) * (quieto ? 1 : .09);
     const ap = suave(Math.min(1, Math.max(0, aparicion)));
     // guía "bajá": aparece cuando ya salieron los packs y se va apenas la persona empieza a bajar
-    if (apagada && ap > .9 && progreso < .02 && !bajaTag) bajaTag = Guia.tag("bajá", { flecha: true, clase: "guia-baja" });   // siempre: cada vez que los packs salen arriba de todo
+    if (apagada && ap > .9 && progreso < .02 && !bajaTag) { bajaTag = Guia.tag("bajá", { flecha: true, clase: "guia-baja" });
+      // el tag y su flecha también se tocan: te llevan a la grilla ordenada
+      const tg = bajaTag.el; tg.style.pointerEvents = "auto"; tg.style.cursor = "pointer";
+      tg.addEventListener("click", () => { const e = $("escena"); scrollTo({ top: e.offsetTop + e.offsetHeight - innerHeight, behavior: "smooth" }); }); }   // siempre: cada vez que los packs salen arriba de todo
     if (bajaTag && (progreso > .04 || !apagada)) { bajaTag.ir(); bajaTag = null; }
     // años: la primera vez que la grilla se ordena, se prenden uno por uno con sus packs y vuelve a "todos"
     if (ordenado && !demoAnios && !Guia.ya("packs-anios")) demoAnios = mostrarAnios();

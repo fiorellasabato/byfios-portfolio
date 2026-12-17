@@ -40,7 +40,10 @@
     const dt = Math.min(64, t - (ult || t)); ult = t;
     // paradas: un módulo con data-pausa="ms" se queda quieto ese tiempo cuando llega al centro de la pantalla (una vez por recorrido)
     if (!quieto) { const H = innerHeight; for (const el of document.querySelectorAll("[data-pausa]")) { if (parados.has(el)) continue;
-      const r = el.getBoundingClientRect(); if (r.top <= H * .12 && r.bottom >= H * .88 || (r.height < H && r.top >= -4 && r.bottom <= H + 4)) { parados.add(el); quieto = t + (+el.dataset.pausa || 3000); break; } } }
+      const r = el.getBoundingClientRect();
+      // data-pausa-en="fin": se frena cuando termina el módulo (su animación ya está completa); si no, cuando ocupa la pantalla
+      const llega = el.dataset.pausaEn === "fin" ? (r.bottom <= H + 6 && r.bottom >= H * .8) : (r.top <= H * .12 && r.bottom >= H * .88 || (r.height < H && r.top >= -4 && r.bottom <= H + 4));
+      if (llega) { parados.add(el); quieto = t + (+el.dataset.pausa || 3000); break; } } }
     if (quieto) { if (t < quieto) { ult = t; requestAnimationFrame(paso); return; } quieto = 0; }
     if (t - revisado > 180) { revisar(revisado ? t - revisado : 0); revisado = t; }
     vel += ((hayTexto ? LEER : PASAR) - vel) * Math.min(1, dt / 350);   // cambia de velocidad suave, sin saltos
