@@ -15,7 +15,7 @@
     const H = innerHeight;
     hayTexto = false;
     document.querySelectorAll(TEXTOS).forEach(el => {
-      if (el.closest(".barra, .guia-tag, .play-proy, nav")) return;
+      if (el.closest(".barra, .guia-tag, .play-proy, nav, [data-sin-leer]")) return;   // data-sin-leer: epígrafes que no hace falta frenar a leer
       const largo = (el.textContent || "").trim().length; if (largo < 12) return;
       const r = el.getBoundingClientRect();
       if (!(r.width > 0 && r.bottom > H * .12 && r.top < H * .88 && visible(el) && !tapado(el, r))) return;
@@ -44,17 +44,26 @@
     if (!quieto) { const H = innerHeight; for (const el of document.querySelectorAll("[data-pausa]")) { if (parados.has(el)) continue;
       const r = el.getBoundingClientRect();
       // data-pausa-en="fin": se frena cuando termina el módulo (su animación ya está completa); si no, cuando ocupa la pantalla
-      const llega = el.dataset.pausaEn === "fin" ? (r.height >= H * .95 ? (r.bottom <= H + 6 && r.bottom >= H * .8) : (Math.abs(r.top + r.height / 2 - H / 2) < H * .05))   // un módulo más bajo que la pantalla: se frena cuando queda centrado
-        : (r.top <= H * .12 && r.bottom >= H * .88 || (r.height < H && r.top >= -4 && r.bottom <= H + 4));
-      if (llega) { parados.add(el); quieto = t + (+el.dataset.pausa || 3000); break; } } }
+      // algo más bajo que la pantalla se frena centrado (o donde quede, si ya es el final de la página)
+      const centrado = Math.abs(r.top + r.height / 2 - H / 2) < H * .05 || (fin() && r.top >= -4 && r.bottom <= H + 4);
+      const llega = r.height < H * .95 ? centrado
+        : el.dataset.pausaEn === "fin" ? (r.bottom <= H + 6 && r.bottom >= H * .8) : (r.top <= H * .12 && r.bottom >= H * .88);
+      if (llega) { parados.add(el); const ms = +el.dataset.pausa || 3000; quieto = t + ms;
+        el.dispatchEvent(new CustomEvent("play-pausa", { detail: { ms }, bubbles: true }));   // el proyecto puede mostrar algo mientras está quieto
+        break; } } }
     if (quieto) { if (t < quieto) { ult = t; requestAnimationFrame(paso); return; } quieto = 0; }
     if (t - revisado > 180) { revisar(revisado ? t - revisado : 0); revisado = t; }
-    vel += ((hayTexto ? LEER : PASAR) - vel) * Math.min(1, dt / 350);   // cambia de velocidad suave, sin saltos
+    let pasar = PASAR;   // data-vel en una sección: su propia velocidad (pantallas por segundo) mientras ocupa el centro
+    for (const el of document.querySelectorAll("[data-vel]")) { const r = el.getBoundingClientRect(); if (r.top < innerHeight / 2 && r.bottom > innerHeight / 2) { pasar = +el.dataset.vel; break; } }
+    vel += ((hayTexto ? Math.min(LEER, pasar) : pasar) - vel) * Math.min(1, dt / 350);   // cambia de velocidad suave, sin saltos
     resto += innerHeight * vel * dt / 1000;
     const px = Math.floor(resto);
     if (px) { resto -= px; propio = true; scrollBy(0, px); }
     // al final: si el proyecto tiene algo más para mostrar (p. ej. la siguiente colección), sigue
-    if (fin()) { if (window.PlaySiguiente && window.PlaySiguiente()) { resto = 0; setTimeout(() => { ult = 0; if (anda) requestAnimationFrame(paso); }, 1300); return; } parar(); return; }
+    if (fin()) {
+      // al final: si queda alguna parada a la vista sin hacer, primero esa
+      const H = innerHeight; if ([...document.querySelectorAll("[data-pausa]")].some(el => { if (parados.has(el)) return false; const r = el.getBoundingClientRect(); return r.top >= -4 && r.bottom <= H + 4 && r.height > 0; })) { requestAnimationFrame(paso); return; }
+      if (window.PlaySiguiente && window.PlaySiguiente()) { resto = 0; setTimeout(() => { ult = 0; if (anda) requestAnimationFrame(paso); }, 1300); return; } parar(); return; }
     requestAnimationFrame(paso);
   }
   function arrancar() {
@@ -64,7 +73,7 @@
       document.querySelectorAll("[data-pausa]").forEach(el => { if (el.getBoundingClientRect().top < innerHeight * .12) parados.add(el); }); }
     anda = true; ult = 0; resto = 0; revisado = 0; quieto = 0; pintar(); setTimeout(() => requestAnimationFrame(paso), espera);
   }
-  function parar() { anda = false; pintar(); }
+  function parar() { anda = false; quieto = 0; pintar(); document.dispatchEvent(new Event("play-corta")); }
   b.addEventListener("click", () => anda ? parar() : arrancar());
   // si la persona toma el control, se pausa
   ["wheel", "touchstart", "keydown"].forEach(ev => addEventListener(ev, e => { if (anda && !(ev === "keydown" && e.target === b)) parar(); }, { passive: true }));
