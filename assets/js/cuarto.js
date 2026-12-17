@@ -358,9 +358,11 @@
   async function ciclo() {
     if (!GATAS.length) return;
     if (reducido) { mostrar("entra5"); return; }
-    let n = 0;
+    // las gatas siguen su ronda entre visitas: al volver al estudio entra la siguiente, no siempre la primera
+    const CLAVE_G = "fios-gata", guardaG = v => { try { localStorage.setItem(CLAVE_G, v); } catch (e) {} };
+    let n = 0; try { n = +(localStorage.getItem(CLAVE_G) || 0) || 0; } catch (e) {}
     while (true) {
-      nombre = GATAS[n % GATAS.length].id; n++;
+      nombre = GATAS[n % GATAS.length].id; n++; guardaG(n % GATAS.length);
       gataEl.style.display = "none"; frenteEl.style.display = "none";
       await espera(azar(2500, 5000));
       const fuera = L.W - L.cama.x + 200;   // fuera de cuadro, a la derecha

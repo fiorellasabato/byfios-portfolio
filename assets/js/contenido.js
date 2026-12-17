@@ -273,7 +273,7 @@ window.SITIO = {
           "Material POP completo: flyers, displays, banners de pequeña y gran escala, piezas para punto de venta.",
           "Brochures institucionales, manuales de producto y newsletter interno y externo.",
           "# Packaging",
-          "Más de 130 packagings basados en investigación de target group, junto a equipos de marketing, comercial y producto."
+          "124 packagings basados en investigación de target group, junto a equipos de marketing, comercial y producto."
         ] },
       { rol: "Profesora Universitaria Asistente", lugar: "Universidad de Buenos Aires — FADU", periodo: "2022 — hoy",
         enlaces: [{ texto: "@tipomov", url: "https://www.instagram.com/tipomov/" }, { texto: "@meygidepsicologia_fadu", url: "https://www.instagram.com/meygidepsicologia_fadu/" }],

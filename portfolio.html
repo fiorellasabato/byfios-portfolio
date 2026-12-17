@@ -32,8 +32,8 @@
     padding: 3px 12px 2px; transform: rotate(-3deg); box-shadow: 0 3px 6px rgba(0,0,0,.3); }
   .estado-luz::before { content: ""; position: absolute; left: 50%; top: -8px; width: 40px; height: 14px; transform: translateX(-50%) rotate(4deg); background: rgba(235,225,190,.75); }
   .cabeza { position: fixed; top: calc(24px + var(--firma) * 1.18 + 20px); left: 26px; z-index: 45; color: var(--azul); transition: opacity .8s ease; pointer-events: none; }
-  .cabeza h1 { margin: 0 0 10px; font-family: var(--maquina); font-weight: 400; font-size: clamp(40px, 6vw, 72px); line-height: 1; }
-  .cabeza p { margin: 0; font-family: var(--maquina); font-size: 13px; line-height: 1.5; letter-spacing: .02em; }
+  .cabeza h1 { margin: 0 0 10px; font-family: var(--serif); font-weight: 400; font-size: clamp(40px, 6vw, 72px); line-height: 1; letter-spacing: -.02em; }
+  .cabeza p { margin: 0; font-family: var(--maquina); font-size: 13px; line-height: 1.5; letter-spacing: .02em; color: #fff; }   /* sobre el negro de la lámpara prendida */
   body.prendida .firma { z-index: 46; }
   .firma { transition: opacity .8s ease; }
   .apagada .noche, .apagada .luz, .apagada .cabeza { opacity: 0; }
@@ -284,8 +284,8 @@
     aparicion += ((apagada ? 1 : 0) - aparicion) * (quieto ? 1 : .09);
     const ap = suave(Math.min(1, Math.max(0, aparicion)));
     // guía "bajá": aparece cuando ya salieron los packs y se va apenas la persona empieza a bajar
-    if (apagada && ap > .9 && progreso < .02 && !bajaTag && !Guia.ya("packs-baja")) bajaTag = Guia.tag("bajá", { flecha: true, clase: "guia-baja", clave: "packs-baja" });
-    if (bajaTag && progreso > .04) { bajaTag.ir(); bajaTag = null; }
+    if (apagada && ap > .9 && progreso < .02 && !bajaTag) bajaTag = Guia.tag("bajá", { flecha: true, clase: "guia-baja" });   // siempre: cada vez que los packs salen arriba de todo
+    if (bajaTag && (progreso > .04 || !apagada)) { bajaTag.ir(); bajaTag = null; }
     // años: la primera vez que la grilla se ordena, se prenden uno por uno con sus packs y vuelve a "todos"
     if (ordenado && !demoAnios && !Guia.ya("packs-anios")) demoAnios = mostrarAnios();
     lamp.style.opacity = Math.max(0, 1 - progreso * 3); lamp.style.pointerEvents = progreso > .25 ? "none" : "auto";

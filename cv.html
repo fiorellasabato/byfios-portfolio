@@ -84,7 +84,7 @@
   .donde p { margin: 0; font-size: clamp(16px, 2vw, 22px); }
 
   .cv { display: flex; flex-direction: column; gap: 40px; margin: 54px auto 0; font-family: var(--maquina); }
-  .cv h2 { font-weight: 400; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; margin: 0 0 16px; display: inline-block; border-bottom: 1.5px solid; }
+  .cv h2 { font-family: var(--serif); font-weight: 400; font-size: 15px; letter-spacing: .06em; text-transform: uppercase; margin: 0 0 16px; display: inline-block; border-bottom: 1.5px solid; }
   .cv ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px; }
   .cv li { font-size: 15px; line-height: 1.35; }
   .cv li small { display: block; font-family: var(--mono); font-size: 12px; opacity: .8; margin-top: 2px; }
@@ -104,6 +104,11 @@
   .herr span { border: 1px solid; padding: 3px 8px; font-size: 13px; }
   .descargar { display: inline-block; margin-top: 28px; text-decoration: none; font-family: var(--maquina); font-size: 14px; letter-spacing: .08em; text-transform: uppercase;
     border: 1.5px solid; padding: 10px 16px; transform: rotate(-2deg); transition: transform .25s; }
+  .descargar-fijo { position: fixed; top: 58px; right: 20px; z-index: 50; font-family: var(--maquina); font-size: 14px; text-decoration: none; color: var(--azul);
+    padding: 6px 10px; background: rgba(252,251,248,.95); border: 1px solid currentColor; transition: transform .2s; }
+  .descargar-fijo:hover { transform: rotate(-2deg) translateY(-2px); }
+  .descargar-fijo[hidden], .descargar[hidden] { display: none; }
+  @media (max-width: 760px) { .descargar-fijo { top: auto; bottom: 16px; right: 12px; font-size: 12px; } }
   .descargar:hover { transform: rotate(1deg) scale(1.04); background: var(--azul); color: #f8f7f3; }
   .pie-firma { text-align: center; font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; margin-top: 70px; color: #2a2723; opacity: .7; }
 
@@ -151,6 +156,9 @@
   $("saludo").textContent = cv.saludo;
   $("ubicacion").textContent = cv.ubicacion;
   $("pdf").href = cv.pdf;
+  // botón fijo "descargar cv", debajo de "volver": solo aparece si el PDF está subido
+  { const d = document.createElement("a"); d.className = "descargar-fijo"; d.href = cv.pdf; d.download = ""; d.textContent = "descargar cv ↓"; d.hidden = true; document.body.appendChild(d);
+    fetch(cv.pdf, { method: "HEAD" }).then(r => { const hay = r.ok; d.hidden = !hay; $("pdf").hidden = !hay; }).catch(() => { $("pdf").hidden = true; }); }
   $("resumen").textContent = cv.resumen;
   $("mail").textContent = cv.email; $("mail").href = "mailto:" + cv.email;
   const cel = (S.contacto || {}).celular || "";
