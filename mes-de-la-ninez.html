@@ -492,11 +492,10 @@
 <script src="assets/js/guia.js"></script>
 <script src="assets/js/play.js"></script>
 <script>
-/* guía: una manito dibujada señala la cruz del pop-up hasta que alguien lo cierra */
+/* guía: una manito dibujada señala la cruz del pop-up siempre, hasta que alguien lo cierra */
 (function () {
-  if (Guia.ya("popup")) return;
   const pop = document.getElementById("popup"), m = Guia.mano({ en: pop, clase: "en-popup" });
-  pop.querySelector(".cruz").addEventListener("click", () => { Guia.listo("popup"); m.el.remove(); });
+  pop.querySelector(".cruz").addEventListener("click", () => m.el.remove());
 })();
 </script>
 <style>
