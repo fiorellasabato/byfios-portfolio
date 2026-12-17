@@ -20,13 +20,13 @@
   body { transition: background-color 1.2s ease; }
   html:has(body.roja), body.roja { background: #0d0606; }
   .roja .titulo, .roja .intro, .roja .pie { color: #ff5442; }
-  .oscuro, .luz-r { position: fixed; inset: 0; pointer-events: none; mix-blend-mode: multiply; transition: opacity 1.2s ease; opacity: 0; z-index: 7; }
+  .oscuro, .luz-r { position: absolute; left: 0; top: 0; width: 100%; height: var(--alto-doc, 100vh); pointer-events: none; mix-blend-mode: multiply; transition: opacity 1.2s ease; opacity: 0; z-index: 7; }
   .oscuro { background: #1a0606; }
   .luz-r { background: #ff3322; }
   .roja .oscuro, .roja .luz-r { opacity: 1; }
   .roja .rollos { filter: grayscale(1) contrast(1.1) brightness(1.15); transition: filter 1.2s ease; }
   .rollos { transition: filter 1.2s ease; }
-  .lampara-l { position: fixed; left: 50%; top: 50%; translate: -50% -50%; width: clamp(110px, 11vw, 170px); z-index: 10; border: 0; padding: 0; background: none; cursor: pointer;
+  .lampara-l { position: absolute; left: 50%; top: 50vh;   /* se queda arriba, no baja con el scroll */ translate: -50% -50%; width: clamp(110px, 11vw, 170px); z-index: 10; border: 0; padding: 0; background: none; cursor: pointer;
     filter: drop-shadow(0 8px 16px rgba(0,0,0,.35)); }
   .lampara-l img { display: block; width: 100%; }
   /* la pantalla del hongo toma la luz roja */
@@ -153,10 +153,15 @@
   (function () {
     const lamp = document.getElementById("lampara"), osc = document.getElementById("oscuro"), luzR = document.getElementById("luzR");
     function cono() {
-      const I = lamp.querySelector("img").getBoundingClientRect(); if (!I.width) return;
-      const W = innerWidth, H = innerHeight, f = n => n.toFixed(1), x = k => I.left + I.width * k, y = k => I.top + I.height * k;
+      const r = lamp.querySelector("img").getBoundingClientRect(); if (!r.width) return;
+      // en coordenadas de la página: la luz se queda con la lámpara y se va con el scroll
+      const I = { left: r.left + scrollX, top: r.top + scrollY, width: r.width, height: r.height };
+      const H = document.documentElement.scrollHeight, W = document.documentElement.clientWidth;
+      document.documentElement.style.setProperty("--alto-doc", H + "px"); f = n => n.toFixed(1), x = k => I.left + I.width * k, y = k => I.top + I.height * k;
       const arriba = [[x(.4), y(.12)], [x(.6), y(.12)], [W * .78, -4], [W * .22, -4]];
-      const abajo = [[x(.06), y(.42)], [x(.94), y(.42)], [W * .86, H + 4], [W * .14, H + 4]];
+      // hacia abajo el cono se abre hasta ocupar todo el ancho y sigue así por toda la página: las fotos de más abajo también quedan bajo la luz roja
+      const ancho = I.top + innerHeight * 1.05;
+      const abajo = [[x(.06), y(.42)], [x(.94), y(.42)], [W + 4, ancho], [W + 4, H + 4], [-4, H + 4], [-4, ancho]];
       const pol = pts => `M${pts.map(([a, b]) => `${f(a)} ${f(b)}`).join(" L")}Z`;
       luzR.style.clipPath = `path("${pol(arriba)} ${pol(abajo)}")`;
       osc.style.clipPath = `path(evenodd, "M-10 -10 L${W + 10} -10 L${W + 10} ${H + 10} L-10 ${H + 10}Z ${pol(arriba)} ${pol(abajo)}")`;
@@ -165,7 +170,8 @@
       lamp.setAttribute("aria-label", prender ? "Apagar la luz roja" : "Prender la luz roja"); cono(); }
     if (!Guia.ya("lampara-lab")) document.body.classList.add("lampara-espera");
     lamp.addEventListener("click", () => { Guia.listo("lampara-lab"); document.body.classList.remove("lampara-espera"); luz(!document.body.classList.contains("roja")); });
-    addEventListener("resize", cono); lamp.querySelector("img").addEventListener("load", cono);
+    addEventListener("resize", cono); lamp.querySelector("img").addEventListener("load", cono); addEventListener("load", cono);
+    if ("ResizeObserver" in window) new ResizeObserver(cono).observe(document.body);
     luz(true);
   })();
 
