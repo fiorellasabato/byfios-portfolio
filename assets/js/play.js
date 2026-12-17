@@ -19,6 +19,8 @@
       const largo = (el.textContent || "").trim().length; if (largo < 12) return;
       const r = el.getBoundingClientRect();
       if (!(r.width > 0 && r.bottom > H * .12 && r.top < H * .88 && visible(el) && !tapado(el, r))) return;
+      // no frenar a leer con la sección a medio entrar: primero que la sección llegue arriba (o que sea el final)
+      const sec = el.closest("section, .modulo"); if (sec && !fin()) { const q = sec.getBoundingClientRect(); if (q.height < H * .95 ? q.top + q.height / 2 > H * .56 : q.top > H * .15) return; }
       const ya = leido.get(el) || 0, tope = Math.min(7000, 1600 + largo * 45);
       if (ya < tope) { leido.set(el, ya + dt); hayTexto = true; }
     });
@@ -42,7 +44,8 @@
     if (!quieto) { const H = innerHeight; for (const el of document.querySelectorAll("[data-pausa]")) { if (parados.has(el)) continue;
       const r = el.getBoundingClientRect();
       // data-pausa-en="fin": se frena cuando termina el módulo (su animación ya está completa); si no, cuando ocupa la pantalla
-      const llega = el.dataset.pausaEn === "fin" ? (r.bottom <= H + 6 && r.bottom >= H * .8) : (r.top <= H * .12 && r.bottom >= H * .88 || (r.height < H && r.top >= -4 && r.bottom <= H + 4));
+      const llega = el.dataset.pausaEn === "fin" ? (r.height >= H * .95 ? (r.bottom <= H + 6 && r.bottom >= H * .8) : (Math.abs(r.top + r.height / 2 - H / 2) < H * .05))   // un módulo más bajo que la pantalla: se frena cuando queda centrado
+        : (r.top <= H * .12 && r.bottom >= H * .88 || (r.height < H && r.top >= -4 && r.bottom <= H + 4));
       if (llega) { parados.add(el); quieto = t + (+el.dataset.pausa || 3000); break; } } }
     if (quieto) { if (t < quieto) { ult = t; requestAnimationFrame(paso); return; } quieto = 0; }
     if (t - revisado > 180) { revisar(revisado ? t - revisado : 0); revisado = t; }
@@ -57,7 +60,8 @@
   function arrancar() {
     if (fin()) scrollTo(0, 0);
     const espera = window.PlayInicio && window.PlayInicio() ? 1300 : 0;   // si el proyecto se acomoda al arrancar, le da tiempo
-    if (scrollY < 10) parados.clear();
+    if (scrollY < 10) { parados.clear();   // la portada ya la estuviste mirando: no se queda quieta al arrancar
+      document.querySelectorAll("[data-pausa]").forEach(el => { if (el.getBoundingClientRect().top < innerHeight * .12) parados.add(el); }); }
     anda = true; ult = 0; resto = 0; revisado = 0; quieto = 0; pintar(); setTimeout(() => requestAnimationFrame(paso), espera);
   }
   function parar() { anda = false; pintar(); }
