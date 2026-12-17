@@ -21,7 +21,7 @@
 
   function tag(texto, o = {}) {
     const el = document.createElement("div");
-    el.className = "guia" + (o.clase ? " " + o.clase : "");
+    el.className = "guia-tag" + (o.clase ? " " + o.clase : "");
     el.setAttribute("role", "note");
     el.innerHTML = (o.flecha ? `<span class="guia-flecha">${FLECHA}</span>` : "") + `<span class="guia-txt">${texto}</span>`;
     (o.en || document.body).appendChild(el);
