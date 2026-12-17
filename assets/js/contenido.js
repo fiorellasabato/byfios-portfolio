@@ -256,16 +256,17 @@ window.SITIO = {
     pdf: "assets/cv/fiorella-sabato-cv.pdf",
     // fotos del collage (se tiñen de azul). La primera es la central y más grande.
     fotos: ["assets/img/cv/velo.webp", "assets/img/cv/pinceles-2020.webp", "assets/img/cv/sonrisa.webp", "assets/img/cv/lagrima.webp", "assets/img/cv/camara-2020.webp"],
-    resumen: "Diseñadora gráfica senior con más de 4 años liderando la comunicación visual integral de marcas de consumo masivo: campañas digitales, redes sociales, material POP, retail, gran formato, packaging, piezas institucionales y comunicación interna. Formación en FADU y experiencia docente activa. Orientada a proyectos con impacto medible en el negocio.",
+    resumen: "Diseñadora gráfica senior con 5 años de experiencia profesional, liderando la comunicación visual integral de una marca de tecnología de consumo masivo. Dirección de arte y campañas 360°: digital, redes, POP, gran formato, packaging e institucional, con IA generativa integrada al proceso. Formación en FADU y docencia activa. Orientada a proyectos con impacto medible en el negocio.",
     experiencia: [
       { rol: "Diseñadora Gráfica Senior", lugar: "TUNE — Accesorios tecnológicos / Retail", periodo: "2022 — hoy",
         enlaces: [{ texto: "@tune.arg", url: "https://www.instagram.com/tune.arg/" }],
         detalle: "Responsable principal de toda la producción gráfica de la marca: comunicación digital, punto de venta y materiales institucionales. Gestión simultánea de más de 40 proyectos creativos.",
         puntos: [
-          "# Comunicación digital y campañas",
+          "# Dirección de arte y campañas",
           "Ventas online x5 a partir de key visuals y dirección de arte para campañas digitales y comunicación comercial.",
           "+80% de tráfico de usuarios con conceptos creativos para redes sociales y piezas digitales.",
           "Reactivación de la presencia digital de la marca: flujo promocional multiplicado por 20.",
+          "Dirección de arte de campañas y colecciones (No te limites, Mes de la niñez, Hot Sale, A Summer Day): concepto, key visual, fotografía, edición, imágenes con IA y guía para creators UGC.",
           "Contenido audiovisual para redes: reels y stories. Filmo, fotografío y edito en CapCut y After Effects.",
           "IA como herramienta de producción: para producción fotográfica, imágenes base e investigación de campañas, siempre intervenidas y dirigidas a mano. Para dar forma a ideas, automatizar procesos de producción y desarrollar sitios web.",
           "# Material POP y retail",
@@ -273,7 +274,11 @@ window.SITIO = {
           "Material POP completo: flyers, displays, banners de pequeña y gran escala, piezas para punto de venta.",
           "Brochures institucionales, manuales de producto y newsletter interno y externo.",
           "# Packaging",
-          "124 packagings basados en investigación de target group, junto a equipos de marketing, comercial y producto."
+          "124 packagings basados en investigación de target group (entre ellos, la línea de smartwatches Envolve), junto a equipos de marketing, comercial y producto.",
+          "# Gestión y coordinación",
+          "Coordinación con fotógrafos e imprentas, de la producción a la entrega final.",
+          "Manuales de marca, templates y guías mensuales de buenas prácticas de comunicación.",
+          "Definición de la dirección visual cuando el equipo de diseño era de dos personas."
         ] },
       { rol: "Profesora Universitaria Asistente", lugar: "Universidad de Buenos Aires — FADU", periodo: "2022 — hoy",
         enlaces: [{ texto: "@tipomov", url: "https://www.instagram.com/tipomov/" }, { texto: "@meygidepsicologia_fadu", url: "https://www.instagram.com/meygidepsicologia_fadu/" }],
@@ -296,11 +301,10 @@ window.SITIO = {
       { titulo: "Motion Graphics", lugar: "CoderHouse", periodo: "2023" },
       { titulo: "Retratos digitales en Photoshop", lugar: "Domestika", periodo: "2022" }
     ],
-    habilidades: ["Branding e identidad visual", "Packaging", "Campañas digitales", "Dirección de arte", "Material POP", "Retail",
-      "Gran formato", "Videowall", "Diseño editorial", "Gráfica publicitaria", "Motion graphics", "E-commerce",
-      "Comunicación visual 360°", "Gestión de proyectos creativos", "Investigación de target group"],
-    herramientas: ["Illustrator", "Photoshop", "InDesign", "After Effects", "Lightroom", "Canva", "CapCut"],
-    idiomas: ["Español — nativo", "Inglés — básico (en desarrollo)", "Alemán — básico"]
+    habilidades: ["Dirección de arte", "Key visuals", "Campañas 360°", "Branding e identidad visual", "Packaging", "Material POP y retail",
+      "Gran formato", "Diseño editorial", "Motion graphics", "Redes sociales", "E-commerce", "IA generativa"],
+    herramientas: ["Illustrator", "Photoshop", "InDesign", "After Effects", "Lightroom", "Adobe Firefly", "Claude", "ChatGPT", "Figma", "Canva", "CapCut"],
+    idiomas: ["Español — nativo", "Inglés — básico"]
   }
 
 

@@ -140,7 +140,7 @@
     <div><h2>Habilidades</h2><div class="herr" id="hab"></div>
       <h2 class="sep">Herramientas</h2><div class="herr" id="herr"></div>
       <h2 class="sep">Contacto</h2><p class="contacto"><a id="mail"></a><br><a id="cel" target="_blank" rel="noopener"></a><br><a id="lin" target="_blank" rel="noopener">linkedin.com/in/fiorella-sabato</a></p>
-      <a class="descargar" id="pdf" download>descargar cv (pdf) ↓</a></div>
+      <a class="descargar" id="pdf" download="CV-Fiorella-Sabato.pdf">descargar cv (pdf) ↓</a></div>
   </section>
 
 </div>
@@ -157,7 +157,7 @@
   $("ubicacion").textContent = cv.ubicacion;
   $("pdf").href = cv.pdf;
   // botón fijo "descargar cv", debajo de "volver": solo aparece si el PDF está subido
-  { const d = document.createElement("a"); d.className = "descargar-fijo"; d.href = cv.pdf; d.download = ""; d.textContent = "descargar cv ↓"; d.hidden = true; document.body.appendChild(d);
+  { const d = document.createElement("a"); d.className = "descargar-fijo"; d.href = cv.pdf; d.download = "CV-Fiorella-Sabato.pdf"; d.textContent = "descargar cv ↓"; d.hidden = true; document.body.appendChild(d);
     fetch(cv.pdf, { method: "HEAD" }).then(r => { const hay = r.ok; d.hidden = !hay; $("pdf").hidden = !hay; }).catch(() => { $("pdf").hidden = true; }); }
   $("resumen").textContent = cv.resumen;
   $("mail").textContent = cv.email; $("mail").href = "mailto:" + cv.email;
