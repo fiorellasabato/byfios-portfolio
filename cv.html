@@ -90,11 +90,18 @@
   .cv li small { display: block; font-family: var(--mono); font-size: 12px; opacity: .8; margin-top: 2px; }
   .resumen { margin: 44px auto 0; text-align: left; font-family: var(--mono); font-size: 15px; line-height: 1.6; color: #2c3fc4; }
   .cv .sep { margin-top: 30px; }
-  .cv li ul.puntos { gap: 6px; margin-top: 10px; padding-left: 14px; list-style: none; }
-  .cv li ul.puntos li { font-family: var(--mono); font-size: 13px; line-height: 1.45; color: #2c3fc4; position: relative; }
-  .cv li ul.puntos li::before { content: "—"; position: absolute; left: -16px; }
+  .cv li ul.puntos { gap: 6px; margin-top: 10px; padding-left: 0; list-style: none; }
+  .cv li ul.puntos li { font-family: var(--mono); font-size: 13px; line-height: 1.45; color: #2c3fc4; position: relative; padding-left: 14px; }
+  .cv li ul.puntos li::before { content: "•"; position: absolute; left: 1px; font-weight: 700; }   /* adentro del ítem: el efecto de tipeo recorta lo que queda afuera */
+  .cv li.puesto { font-weight: 700; }
+  .cv li.puesto > small, .cv li.puesto > p, .cv li.puesto ul { font-weight: 400; }
+  .cv li.puesto > p { font-style: italic; }
+  .cv strong { font-weight: 700; }
+  .cv em, .resumen em { font-style: italic; }
+  .resumen strong { font-weight: 700; }
   .cv li ul.puntos li.sub { font-family: var(--serif); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--azul); margin-top: 10px; }
   .cv li ul.puntos li.sub::before { content: none; }
+  .cv li ul.puntos li.sub { padding-left: 0; }
   .cv .ig { display: inline-block; margin-top: 6px; font-family: var(--mono); font-size: 12.5px; text-decoration: none; border-bottom: 1px dashed; }
   .cv .ig:hover { border-bottom-style: solid; }
   .contacto { font-family: var(--mono); font-size: 14px; margin: 0; line-height: 2; }
@@ -139,7 +146,7 @@
       <h2 class="sep">Idiomas</h2><ul id="idiomas"></ul></div>
     <div><h2>Habilidades</h2><div class="herr" id="hab"></div>
       <h2 class="sep">Herramientas</h2><div class="herr" id="herr"></div>
-      <h2 class="sep">Contacto</h2><p class="contacto"><a id="mail"></a><br><a id="cel" target="_blank" rel="noopener"></a><br><a id="lin" target="_blank" rel="noopener">linkedin.com/in/fiorella-sabato</a></p>
+      <h2 class="sep">Contacto</h2><p class="contacto"><a id="mail"></a><br><a id="cel" target="_blank" rel="noopener"></a><br><a id="lin" target="_blank" rel="noopener">linkedin.com/in/fiorella-sabato</a><br><a id="beh" target="_blank" rel="noopener">behance.net/fiorellasabato</a></p>
       <a class="descargar" id="pdf" download="CV-Fiorella-Sabato.pdf">descargar cv (pdf) ↓</a></div>
   </section>
 
@@ -159,24 +166,27 @@
   // botón fijo "descargar cv", debajo de "volver": solo aparece si el PDF está subido
   { const d = document.createElement("a"); d.className = "descargar-fijo"; d.href = cv.pdf; d.download = "CV-Fiorella-Sabato.pdf"; d.textContent = "descargar cv ↓"; d.hidden = true; document.body.appendChild(d);
     fetch(cv.pdf, { method: "HEAD" }).then(r => { const hay = r.ok; d.hidden = !hay; $("pdf").hidden = !hay; }).catch(() => { $("pdf").hidden = true; }); }
-  $("resumen").textContent = cv.resumen;
+  // marcado simple en los textos del CV: **negrita** y *itálica*
+  const marcar = t => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\*(.+?)\*/g, "<em>$1</em>");
+  $("resumen").innerHTML = marcar(cv.resumen);
   $("mail").textContent = cv.email; $("mail").href = "mailto:" + cv.email;
   const cel = (S.contacto || {}).celular || "";
   if (cel) { $("cel").textContent = cel; $("cel").href = "https://wa.me/" + cel.replace(/\D/g, ""); } else $("cel").remove();
   $("lin").href = S.links.linkedin;
+  $("beh").href = (S.contacto && S.contacto.behance) || "https://www.behance.net/fiorellasabato";
 
   const li = (titulo, sub, det) => {
     const l = document.createElement("li"); l.textContent = titulo;
     if (sub) { const s = document.createElement("small"); s.textContent = sub; l.appendChild(s); }
-    if (det) { const p = document.createElement("p"); p.textContent = det; l.appendChild(p); }
+    if (det) { const p = document.createElement("p"); p.innerHTML = marcar(det); l.appendChild(p); }
     return l;
   };
   cv.experiencia.forEach(e => {
-    const l = li(e.rol, [e.lugar, e.periodo].filter(Boolean).join(" · "), e.detalle);
+    const l = li(e.rol, [e.lugar, e.periodo].filter(Boolean).join(" · "), e.detalle); l.classList.add("puesto");
     if (e.puntos && e.puntos.length) {
       const ul = document.createElement("ul"); ul.className = "puntos";
       e.puntos.forEach(t => { const x = document.createElement("li");
-        if (t.startsWith("# ")) { x.className = "sub"; x.textContent = t.slice(2); } else x.textContent = t;
+        if (t.startsWith("# ")) { x.className = "sub"; x.textContent = t.slice(2); } else x.innerHTML = marcar(t);
         ul.appendChild(x); });
       l.appendChild(ul);
     }
