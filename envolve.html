@@ -362,6 +362,11 @@
   .m15 .tg15 { top: auto; bottom: 7vh; translate: -50% 0; z-index: 7; }
   .m15 .titulo .tags { justify-content: center; margin-top: 0; }
   .pista { position: fixed; left: 50%; bottom: 18px; translate: -50% 0; font: 12px "Courier New", monospace; letter-spacing: .16em; color: #fff; pointer-events: none; transition: opacity .4s; }
+
+  /* guía: "girala" con el tag de toda la web (crema, borde y letra azul). Entra con la caja y se va al girar cualquier caja */
+  .m4 .ayuda, .m6 .ayuda, .m8 .ayuda, .m10 .ayuda, .m12 .ayuda, .ayuda { display: block !important; font: 14px "Courier Prime", "Courier New", monospace !important; letter-spacing: .02em !important;
+    color: var(--azul, #2c3fc4) !important; background: #fcfbf8; border: 1px solid currentColor; padding: 6px 10px 5px; rotate: -2deg; pointer-events: none; z-index: 5; }
+  .girala-ok .ayuda { display: none !important; }
 </style>
 </head>
 <body>
@@ -407,7 +412,7 @@
         <div class="cara" data-c="tapa"></div><div class="piso"></div>
       </div>
     </div>
-    <div class="ayuda" id="ayuda4">arrastrá para girarla</div>
+    <div class="ayuda" id="ayuda4">girala</div>
   </div>
 </section>
 
@@ -436,7 +441,7 @@
         <div class="cara" data-c="tapa"></div><div class="piso"></div>
       </div>
     </div>
-    <div class="ayuda" id="ayuda6">arrastrá para girarla</div>
+    <div class="ayuda" id="ayuda6">girala</div>
   </div>
 </section>
 
@@ -465,7 +470,7 @@
         <div class="cara" data-c="tapa"></div><div class="piso"></div>
       </div>
     </div>
-    <div class="ayuda" id="ayuda8">arrastrá para girarla</div>
+    <div class="ayuda" id="ayuda8">girala</div>
   </div>
 </section>
 <!-- póster del Verve -->
@@ -503,7 +508,7 @@
         <div class="cara" data-c="tapa"></div><div class="piso"></div>
       </div>
     </div>
-    <div class="ayuda" id="ayuda10">arrastrá para girarla</div>
+    <div class="ayuda" id="ayuda10">girala</div>
   </div>
 </section>
 <!-- módulo 11: presentación del Essential -->
@@ -527,7 +532,7 @@
         <div class="cara" data-c="tapa"></div><div class="piso"></div>
       </div>
     </div>
-    <div class="ayuda" id="ayuda12">arrastrá para girarla</div>
+    <div class="ayuda" id="ayuda12">girala</div>
   </div>
 </section>
 <!-- módulo 13: presentación del Bubble -->
@@ -556,7 +561,7 @@
         <div class="cara" data-c="tapa"></div><div class="piso"></div>
       </div>
     </div>
-    <div class="ayuda" id="ayuda14">arrastrá para girarla</div>
+    <div class="ayuda" id="ayuda14">girala</div>
   </div>
 </section>
 <!-- módulo 15: presentación del Orbit -->
@@ -585,7 +590,7 @@
         <div class="cara" data-c="tapa"></div><div class="piso"></div>
       </div>
     </div>
-    <div class="ayuda" id="ayuda16">arrastrá para girarla</div>
+    <div class="ayuda" id="ayuda16">girala</div>
   </div>
 </section>
 <!-- módulo 17: presentación del Sparkle -->
@@ -616,7 +621,7 @@
         <div class="cara" data-c="tapa"></div><div class="piso"></div>
       </div>
     </div>
-    <div class="ayuda" id="ayuda18">arrastrá para girarla</div>
+    <div class="ayuda" id="ayuda18">girala</div>
   </div>
 </section>
 <!-- módulo 19: presentación del Nexus -->
@@ -643,7 +648,7 @@
         <div class="cara" data-c="tapa"></div><div class="piso"></div>
       </div>
     </div>
-    <div class="ayuda" id="ayuda20">arrastrá para girarla</div>
+    <div class="ayuda" id="ayuda20">girala</div>
   </div>
 </section>
 <!-- póster del Nexus -->
@@ -675,7 +680,7 @@
         <div class="cara" data-c="tapa"></div><div class="piso"></div>
       </div>
     </div>
-    <div class="ayuda" id="ayuda22">arrastrá para girarla</div>
+    <div class="ayuda" id="ayuda22">girala</div>
   </div>
 </section>
 <!-- póster del Horizon -->
@@ -1585,6 +1590,10 @@
   }
   requestAnimationFrame(cuadroPoster);
 })();
+</script>
+<script>
+(function () { const k = "fios-guia-girala-envolve"; try { if (sessionStorage.getItem(k)) document.body.classList.add("girala-ok"); } catch (e) {}
+  document.querySelectorAll(".escenario3d").forEach(c => c.addEventListener("pointerdown", () => { document.body.classList.add("girala-ok"); try { sessionStorage.setItem(k, "1"); } catch (e) {} })); })();
 </script>
 </body>
 </html>

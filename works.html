@@ -59,7 +59,8 @@
   .punto:hover::after { background: var(--azul); }
   .punto .tip { position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-family: var(--mono); font-size: 11px;
     background: var(--papel); padding: 2px 6px; opacity: 0; transition: opacity .2s; pointer-events: none; }
-  .punto:hover .tip, .punto:focus-visible .tip { opacity: 1; }
+  .punto:hover .tip, .punto:focus-visible .tip, .punto.actual .tip { opacity: 1; }
+  .punto:first-child .tip { left: 0; transform: none; } .punto:last-child .tip { left: auto; right: 0; transform: none; }   /* que no se corte en los bordes */   /* el nombre del proyecto actual siempre a la vista: al arrastrar, sigue al dedo */
   @media (prefers-reduced-motion: reduce) { :root { --t: 0s; } }
 </style>
 </head>
@@ -71,6 +72,7 @@
 </div>
 <nav class="puntos" id="puntos" aria-label="Proyectos"></nav>
 
+<script src="assets/js/guia.js"></script>
 <script src="assets/js/contenido.js"></script>
 <script>
   const S = window.SITIO, W = S.works, ret = document.getElementById("reticula"), rec = document.getElementById("recorrido");
@@ -311,7 +313,14 @@
     scrollTo(0, n * PX_PASO); tAnterior = -1; mover();
   }
   ubicarAlVolver();
-  requestAnimationFrame(ubicarAlVolver);       // por si el navegador reacomoda el scroll después de cargar
+  requestAnimationFrame(ubicarAlVolver);
+  /* guía: la primera vez, la grilla se corre sola un paso y vuelve, imitando el gesto */
+  if (!Guia.ya("grilla")) {
+    let toco = false; const marca = () => toco = true;
+    ["wheel", "touchstart", "keydown", "pointerdown"].forEach(t => addEventListener(t, marca, { once: true, passive: true }));
+    setTimeout(() => { if (toco || Math.round(scrollY / PX_PASO) !== 0) return; Guia.listo("grilla"); irAPaso(1);
+      setTimeout(() => { if (!toco) irAPaso(2); setTimeout(() => { if (!toco) irAPaso(0); }, 650); }, 450); }, 1300);
+  }       // por si el navegador reacomoda el scroll después de cargar
   addEventListener("pageshow", e => { if (e.persisted) ubicarAlVolver(); });
 </script>
 </body>

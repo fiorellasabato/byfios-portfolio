@@ -1315,5 +1315,31 @@ window.PARADAS = {
   ["c14a","c14b","mCal","mCalH","yCal","yCalH"].forEach(id => { const c = document.getElementById(id), im = c && c.querySelector("img");
     if (im) c.style.backgroundImage = `url("${im.getAttribute("src")}")`; });
 </script>
+<script src="assets/js/guia.js"></script>
+<script>
+/* guías: "bajá" al entrar y "tocá una colección" sobre las filas */
+(function () {
+  const acc = document.getElementById("acordeon"), filas = [...acc.querySelectorAll(".acc-fila")];
+  let baja = null, col = null;
+  if (!Guia.ya("summer-baja")) setTimeout(() => { if (scrollY < 40 && filas[0].getBoundingClientRect().top > innerHeight * .8) baja = Guia.tag(`bajá <svg class="flecha" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v14M4 11l6 6 6-6"/></svg>`, { flecha: true, clase: "guia-summer", clave: "summer-baja" }); }, 1200);
+  const verFilas = () => {
+    if (baja && scrollY > 40) { baja.ir(); baja = null; }
+    if (col || Guia.ya("summer-col") || filas.some(f => f.getAttribute("aria-expanded") === "true")) return;
+    const r = filas[0].getBoundingClientRect();
+    if (r.top < innerHeight * .75 && r.bottom > 0) {
+      col = Guia.tag("tocá una colección", { en: acc, clase: "en-sec guia-col", clave: "summer-col" });
+    }
+  };
+  addEventListener("scroll", verFilas, { passive: true }); setTimeout(verFilas, 1500);
+  filas.forEach(f => f.addEventListener("click", () => { Guia.listo("summer-col"); if (col) col.ir(); }));
+})();
+</script>
+<style>
+  .guia-summer { right: 7%; bottom: 26px; }
+  .guia.en-sec { position: absolute; }
+  .acordeon { position: relative; }
+  .guia-col { right: 8%; top: -14px; z-index: 60; }
+  @media (max-width: 760px) { .guia-col { right: 4%; top: -22px; } }
+</style>
 </body>
 </html>

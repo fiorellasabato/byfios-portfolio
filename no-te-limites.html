@@ -346,6 +346,12 @@
   .banners { background-position: clamp(0%, calc(50% - var(--y, 0) * 30%), 100%) 50%; }
   @media (prefers-reduced-motion: reduce) { .sc { --p: 1 !important; --y: 0 !important; --s: 0 !important; } }
   .escribe .l { opacity: clamp(0, calc((var(--p, 1) - var(--la)) * 60), 1); }
+
+  /* guía de uso dentro de los módulos: los tags y la manito viajan con su sección */
+  .guia.en-sec, .guia-mano.en-sec { position: absolute; }
+  .guia-esfera { left: 0; right: 0; margin-inline: auto; width: max-content; bottom: 7%; }
+  .guia-caja { left: 5%; bottom: 7%; }
+  .guia-pest { z-index: 72; }
 </style>
 </head>
 <body>
@@ -729,6 +735,54 @@
       panel.querySelectorAll(".color").forEach(o => o.classList.remove("copiado")); c.classList.add("copiado"); });
     document.addEventListener("click", e => { if (!e.target.closest("#colores") && !e.target.closest("#bola")) panel.innerHTML = ""; });
   })();
+})();
+</script>
+<script src="assets/js/guia.js"></script>
+<script>
+/* guías: "tocá la esfera", "girala" en la caja y la manito que toca las pestañas de la guía */
+(function () {
+  const cuandoSeVe = (el, fn, umbral = .6) => { const io = new IntersectionObserver(es => es.forEach(e => { if (e.intersectionRatio >= umbral) { io.disconnect(); fn(); } }), { threshold: [umbral] }); io.observe(el); };
+  const espera = ms => new Promise(r => setTimeout(r, ms));
+
+  const esf = document.querySelector(".esfera-sec");
+  if (esf && !Guia.ya("esfera")) cuandoSeVe(esf, () => {
+    const t = Guia.tag("tocá la esfera", { en: esf, clase: "en-sec guia-esfera", clave: "esfera" });
+    esf.addEventListener("pointerdown", () => t.ir(), { once: true });
+  });
+
+  const caja = document.querySelector(".caja-inf .render");
+  if (caja && !Guia.ya("girala")) cuandoSeVe(caja, () => {
+    const t = Guia.tag("girala", { en: caja, clase: "en-sec guia-caja", clave: "girala" });
+    const ifr = caja.querySelector("iframe");
+    const listo = () => t.ir();
+    try { ifr.contentWindow.addEventListener("pointerdown", listo, { once: true }); } catch (e) {}
+    caja.addEventListener("pointerdown", listo, { once: true });
+  });
+
+  const sec = document.querySelector(".creator"), ifr = sec && sec.querySelector("iframe.guia");
+  if (ifr && !Guia.ya("pestanas")) cuandoSeVe(ifr, async () => {
+    let doc; for (let k = 0; k < 40; k++) { try { doc = ifr.contentDocument; if (doc && doc.querySelectorAll(".pest").length > 1) break; } catch (e) {} await espera(150); }
+    if (!doc) return;
+    let toco = false; doc.addEventListener("pointerdown", () => toco = true, { once: true });
+    await espera(900); if (toco) return;
+    Guia.listo("pestanas");
+    const punto = el => { const s = sec.getBoundingClientRect(), f = ifr.getBoundingClientRect(), r = el.getBoundingClientRect(), k = f.width / ifr.contentWindow.innerWidth;
+      return [f.left - s.left + (r.left + r.width * .5) * k, f.top - s.top + (r.top + r.height * .45) * k]; };
+    const pest = [...doc.querySelectorAll(".pest")], s0 = sec.getBoundingClientRect(), f0 = ifr.getBoundingClientRect();
+    const m = Guia.mano({ en: sec, clase: "en-sec" }).a(f0.right - s0.left + 40, f0.bottom - s0.top - 30);
+    await espera(80);
+    for (const i of [1, 0]) {
+      if (toco) break;
+      m.a(...punto(pest[i])); await espera(800); m.clic(); await espera(180); pest[i].click(); await espera(1100);
+    }
+    m.ir();
+    if (toco) return;
+    const [x, y] = punto(pest[pest.length - 1]);
+    const t = Guia.tag("tocá las pestañas", { en: sec, clase: "en-sec guia-pest" });
+    t.el.style.left = (f0.left - s0.left - t.el.offsetWidth - 14) + "px"; t.el.style.top = (f0.top - s0.top + f0.height * .06) + "px";
+    if (innerWidth < 760) { t.el.style.left = (f0.left - s0.left + 8) + "px"; t.el.style.top = (f0.bottom - s0.top + 10) + "px"; }
+    doc.addEventListener("pointerdown", () => t.ir(), { once: true });
+  }, .75);
 })();
 </script>
 </body>
