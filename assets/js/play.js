@@ -33,7 +33,7 @@
 
   let anda = false, ult = 0, resto = 0, propio = false, vel = .3;
   const fin = () => Math.ceil(scrollY + innerHeight) >= document.documentElement.scrollHeight - 2;
-  function pintar() { b.innerHTML = anda ? ICON.pausa : ICON.play; b.setAttribute("aria-label", anda ? "Pausar el recorrido" : "Recorrer el proyecto solo"); b.classList.toggle("anda", anda); }
+  function pintar() { document.documentElement.classList.toggle("play-anda", anda); b.innerHTML = anda ? ICON.pausa : ICON.play; b.setAttribute("aria-label", anda ? "Pausar el recorrido" : "Recorrer el proyecto solo"); b.classList.toggle("anda", anda); }
   function paso(t) {
     if (!anda) return;
     const dt = Math.min(64, t - (ult || t)); ult = t;
@@ -42,12 +42,14 @@
     resto += innerHeight * vel * dt / 1000;
     const px = Math.floor(resto);
     if (px) { resto -= px; propio = true; scrollBy(0, px); }
-    if (fin()) { parar(); return; }
+    // al final: si el proyecto tiene algo más para mostrar (p. ej. la siguiente colección), sigue
+    if (fin()) { if (window.PlaySiguiente && window.PlaySiguiente()) { resto = 0; setTimeout(() => { ult = 0; if (anda) requestAnimationFrame(paso); }, 1300); return; } parar(); return; }
     requestAnimationFrame(paso);
   }
   function arrancar() {
     if (fin()) scrollTo(0, 0);
-    anda = true; ult = 0; resto = 0; revisado = 0; pintar(); requestAnimationFrame(paso);
+    const espera = window.PlayInicio && window.PlayInicio() ? 1300 : 0;   // si el proyecto se acomoda al arrancar, le da tiempo
+    anda = true; ult = 0; resto = 0; revisado = 0; pintar(); setTimeout(() => requestAnimationFrame(paso), espera);
   }
   function parar() { anda = false; pintar(); }
   b.addEventListener("click", () => anda ? parar() : arrancar());

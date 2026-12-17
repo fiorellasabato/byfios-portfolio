@@ -1341,5 +1341,15 @@ window.PARADAS = {
   .guia-col { right: 8%; top: -14px; z-index: 60; }
   @media (max-width: 760px) { .guia-col { right: 4%; top: -22px; } }
 </style>
+<script src="assets/js/play.js"></script>
+<script>
+/* play: si no hay colección abierta, arranca por la primera; al terminar una, abre la siguiente */
+(function () {
+  const filas = [...document.querySelectorAll(".acc-fila")];
+  const abierta = () => filas.findIndex(f => f.getAttribute("aria-expanded") === "true");
+  window.PlayInicio = () => { if (abierta() < 0) { filas[0].click(); return true; } return false; };
+  window.PlaySiguiente = () => { const i = abierta(); if (i < 0 || i >= filas.length - 1) return false; filas[i + 1].click(); return true; };
+})();
+</script>
 </body>
 </html>

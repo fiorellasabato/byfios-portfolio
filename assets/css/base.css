@@ -121,3 +121,4 @@ p, li, dd, dt, figcaption, blockquote, h1, h2, h3, h4 { text-wrap: pretty; }
 .play-proy:hover { transform: rotate(-2deg) translateY(-2px); }
 .play-proy.anda { background: var(--azul); color: var(--papel); border-color: var(--azul); }
 @media (max-width: 760px) { .play-proy { top: auto; bottom: 16px; right: 12px; width: 38px; height: 38px; } }
+html.play-anda { scroll-snap-type: none !important; scroll-behavior: auto !important; }   /* mientras corre el play, nada de imanes de scroll */
