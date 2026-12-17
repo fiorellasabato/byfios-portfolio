@@ -247,7 +247,7 @@
     }
     return null;
   }
-  addEventListener("pointermove", e => { if (e.pointerType === "mouse") { const it = buscar(e); marcar(it); if (it) ocultarPista(); } });
+  addEventListener("pointermove", e => { if (e.pointerType === "mouse") marcar(buscar(e)); });   // pasar el mouse no saca el tag: solo tocar un objeto
   escena.parentElement.addEventListener("click", e => {
     if (!document.getElementById("nota").hidden || e.target.closest("#nota")) return;
     if (Date.now() - cerradaEn < 400) return;
@@ -299,7 +299,7 @@
   addEventListener("keydown", e => { if (e.key === "Escape" && !velo.hidden) cerrarNota(); });
 
   /* ---------- pista ---------- */
-  // tag de entrada: se va cuando la persona encuentra un objeto (pasa el mouse o lo toca)
+  // tag de entrada: se va recién cuando la persona toca (hace clic en) un objeto
   let pista = null;
   if (!Guia.ya("cuarto")) setTimeout(() => { if (!Guia.ya("cuarto")) pista = Guia.tag("tocá los objetos", { clave: "cuarto", clase: "guia-cuarto" }); }, 1200);
   function ocultarPista() { Guia.listo("cuarto"); if (pista) pista.ir(); }
