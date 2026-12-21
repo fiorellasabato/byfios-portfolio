@@ -20,10 +20,10 @@
 
   /* cada módulo: el escenario queda fijo mientras se scrollea su tramo */
   .modulo { position: relative; }
-  .escenario { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+  .escenario { position: sticky; top: 0; height: 100vh; height: 100dvh; overflow: hidden; }   /* dvh: la altura visible real, con o sin la barra del navegador */
 
   /* ——— módulo 1: cielo ——— */
-  #m1 { height: 100vh; height: 100svh; }
+  #m1 { height: 100vh; height: 100dvh; }
   #m1 .escenario { position: relative; }
   #m1 .escenario { background: #6f9fc8; }
   .cielo { position: absolute; left: 0; top: -12%; width: 100%; height: 124%; object-fit: cover; will-change: transform; }
@@ -261,7 +261,7 @@
 </section>
 
 <!-- módulo 2: el concepto se escribe con el scroll -->
-<section class="modulo" id="m2" data-pausa="4500" data-pausa-en="fin">
+<section class="modulo" id="m2" data-pausa="1800" data-pausa-en="fin">
   <div class="escenario">
     <p class="bloque" id="b1"><span class="grande" data-t="Para TUNE se pensó el concepto&#10;“EN LAS NUBES”." data-tm="Para TUNE se pensó&#10;el concepto&#10;“EN LAS NUBES”."></span><span class="chica" data-t="Idea de deseo, tentación, placer inmediato."></span></p>
     <p class="bloque" id="b2"><span class="grande" data-t="En mayo del 2025,&#10;se celebró el evento virtual&#10;Hot Sale." data-tm="En mayo del 2025,&#10;se celebró el evento&#10;virtual Hot Sale."></span><span class="chica" data-t="En estas fechas, las marcas realizan grandes descuentos y el tráfico hacia las plataformas de venta online crece significativamente."></span></p>
@@ -269,7 +269,7 @@
 </section>
 
 <!-- módulo 3: el banner sale de la pantalla de la notebook -->
-<section class="modulo" id="m3" data-pausa="3500" data-pausa-en="fin">
+<section class="modulo" id="m3" data-pausa="2000" data-pausa-en="fin">
   <div class="escenario">
     <img class="cielo" src="assets/img/works/hot-sale-25/cielo.webp" alt="">
     <div class="lap" role="img" aria-label="Banner del Hot Sale que se despliega desde la pantalla de una notebook: 12, 13 y 14 de mayo, hot sale en las nubes, hasta 50% off">
@@ -306,7 +306,7 @@
 </section>
 
 <!-- módulo 4: paleta y tipografías; los elementos se elevan con el scroll -->
-<section class="modulo" id="m4" data-pausa="3500" data-pausa-en="fin">
+<section class="modulo" id="m4" data-pausa="1800" data-pausa-en="fin">
   <div class="escenario">
     <div class="lam" id="lam">
       <p class="nota" data-p="178,174,175|24,40,236">Las nubes y el cielo como representación del deseo, lo aspiracional.</p>
@@ -342,7 +342,7 @@
 </section>
 
 <!-- módulo 5: historias que entran derechas y se acomodan inclinadas -->
-<section class="modulo" id="m5" data-pausa="3500" data-pausa-en="fin">
+<section class="modulo" id="m5" data-pausa="1500" data-pausa-en="fin">
   <div class="escenario">
     <div class="his" data-n="0"><img src="assets/img/works/hot-sale-25/his-1.webp" alt="Historia: funda Bear, tune girl"></div>
     <div class="his" data-n="1"><img src="assets/img/works/hot-sale-25/his-2.webp" alt="Historia: auricular Harmony, antes $125.000, ahora $75.000"></div>
@@ -359,7 +359,7 @@
 </section>
 
 <!-- módulo 7: ofertas de medianoche -->
-<section class="modulo" id="m7" data-pausa="5500" data-pausa-en="fin">
+<section class="modulo" id="m7" data-pausa="2500" data-pausa-en="fin">
   <div class="escenario">
     <p class="tit7" data-t="OFERTAS DE MEDIANOCHE"></p>
     <div class="celu" role="img" aria-label="Celular con el banner Noches en las nubes y las estrellas, que se despliega a los costados como alas">
@@ -375,7 +375,7 @@
 </section>
 
 <!-- módulo 8: la plantilla web y mobile atraviesan sus pantallas -->
-<section class="modulo" id="m8" data-pausa="4000" data-pausa-en="fin">
+<section class="modulo" id="m8" data-pausa="3000" data-pausa-en="fin">
   <div class="escenario">
     <div class="disp compu" role="img" aria-label="Plantilla web del Hot Sale de TUNE recorrida completa dentro de una pantalla de computadora">
       <img class="fantasma" src="assets/img/works/hot-sale-25/sabana-web.webp" alt="">
@@ -399,7 +399,7 @@
 </section>
 
 <!-- módulo 9: banners del proyecto, en carrusel dentro de ventanas -->
-<section id="m9" data-pausa="7000">
+<section id="m9" data-pausa="3000">
   <div class="col">
     <h2 class="tit9">BANNERS</h2>
     <div class="ven ven1">
@@ -435,7 +435,7 @@
 </section>
 
 <!-- módulo 10: plantillas de historias -->
-<section id="m10" data-pausa="4000">
+<section id="m10" data-pausa="1500" data-vel=".45" data-sin-leer>
   <div class="lam10" id="lam10">
     <svg class="rayas" aria-hidden="true"><defs><filter id="mano10"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="1" seed="3"/><feDisplacementMap in="SourceGraphic" scale="1.6"/></filter></defs><g filter="url(#mano10)"></g></svg>
     <div class="his10" data-k="dia"><img src="assets/img/works/hot-sale-25/plantilla-dia.webp" alt="Plantilla de historia de día: marca hot sale, nube con el descuento, precio antes/ahora, imagen del producto, nombre y refuerzo del concepto"></div>
@@ -450,7 +450,7 @@
 </section>
 
 <!-- módulo 11: más historias #Tendencias -->
-<section class="modulo" id="m11" data-pausa="4000" data-pausa-en="fin">
+<section class="modulo" id="m11" data-pausa="2000" data-pausa-en="fin">
   <div class="escenario">
     <p class="tag11">#Tendencias</p>
     <div class="his"><img src="assets/img/works/hot-sale-25/his-7.webp" alt="Historia: luz portátil, antes $38.000, ahora $22.800"></div>
@@ -461,7 +461,7 @@
 </section>
 
 <!-- módulo 12: cierre -->
-<section id="m12" data-pausa="2500"><h2 class="gracias" data-t="¡GRACIAS POR LEER!" data-tm="¡GRACIAS&#10;POR&#10;LEER!" aria-label="¡Gracias por leer!"></h2></section>
+<section id="m12" data-pausa="2000"><h2 class="gracias" data-t="¡GRACIAS POR LEER!" data-tm="¡GRACIAS&#10;POR&#10;LEER!" aria-label="¡Gracias por leer!"></h2></section>
 
 <script>
 (function () {
@@ -488,6 +488,19 @@
     if (movil) { bw = W; bh = H; bx = 0; by = 0; }
     else { const r = 905 / 535; bw = Math.min(W, H * r) * .94; bh = bw / r; bx = (W - bw) / 2; by = (H - bh) / 2; }
     const pos = movil ? VERT : LAMINA;
+    // celular: se apilan (logo, EN-LAS, nube) sin pisarse, y si no entran en la altura se achican juntos
+    let apila = null;
+    if (movil) {
+      const asp = k => { const i = EL[k].firstElementChild; return i.naturalWidth ? i.naturalHeight / i.naturalWidth : .7; };
+      const y0 = (firma ? firma.getBoundingClientRect().bottom : 0) + 16, fin = H - 70;
+      const medir = e => { const hh = W * VERT.hot[2] * e * asp("hot"), fila = Math.max(W * VERT.en[2] * e * asp("en"), W * VERT.las[2] * e * asp("las")) * 1.12;
+        return { hh, fila, alto: hh * .97 + fila * .92 + W * VERT.nubes[2] * e * asp("nubes") }; };
+      let e = 1, m = medir(1); if (y0 + m.alto > fin) { e = Math.max(.6, (fin - y0) / m.alto); m = medir(e); }
+      const sobra = Math.max(0, fin - y0 - m.alto), yH = y0 + sobra * .35, yF = yH + m.hh * .97, yN = yF + m.fila * .92;
+      const cx = (W - W * e) / 2;
+      apila = { hot: [cx + W * VERT.hot[0] * e, yH, VERT.hot[2] * e], en: [cx + W * VERT.en[0] * e, yF + m.fila * .06, VERT.en[2] * e],
+                las: [cx + W * VERT.las[0] * e, yF, VERT.las[2] * e], nubes: [cx + W * VERT.nubes[0] * e, yN, VERT.nubes[2] * e] };
+    }
     for (const k in EL) {
       const [fx, fy, fw] = pos[k];
       const flota = Math.sin(performance.now() / 900 + fx * 9) * 6;              // flotan apenas
@@ -496,10 +509,11 @@
       const gira = Math.min(1, t) * (k === "en" ? -7 : k === "las" ? 6 : k === "hot" ? -4 : 3);
       const e = 1;
       const n = EL[k];
-      let x = bx + bw * fx, y = by + bh * fy;
+      let x = bx + bw * fx, y = by + bh * fy, ancho = bw * fw;
+      if (apila) [x, y] = apila[k], ancho = W * apila[k][2];
       // que el logo no quede debajo del marco by fioS: si lo toca, baja lo justo
-      if (k === "hot" && firma) { const f = firma.getBoundingClientRect(); if (x < f.right && y < f.bottom + 14) y = f.bottom + 14; }
-      n.style.width = bw * fw + "px";
+      else if (k === "hot" && firma) { const f = firma.getBoundingClientRect(); if (x < f.right && y < f.bottom + 14) y = f.bottom + 14; }
+      n.style.width = ancho + "px";
       n.style.transform = `translate(${x}px, ${y + sube + flota}px) rotate(${gira}deg)`;
       n.style.opacity = 1;
     }
