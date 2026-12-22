@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Portfolio — Fiorella Sabato</title>
 <link rel="icon" href="assets/img/room/lata.webp">
-<link rel="stylesheet" href="assets/css/base.css?v=20261222164630">
+<link rel="stylesheet" href="assets/css/base.css?v=20261222165141">
 <style>
   /* entrada a Portfolio: "caos → orden". Los packs flotan sueltos y reaccionan al mouse;
      al scrollear caen y se ordenan en una grilla (del más nuevo al más viejo). Clic en un pack = su ficha, en la misma página */
@@ -28,6 +28,14 @@
   .luz { position: fixed; inset: 0; background: var(--luz-noche); z-index: 40; pointer-events: none; transition: opacity 1s ease; }
   .lampara { position: fixed; left: 50%; top: 52%; width: clamp(160px, 16vw, 250px); translate: -50% -50%; z-index: 50; padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto; }
   .lampara img { width: 100%; display: block; }
+  /* con la lámpara prendida, el puntero es un halo de la misma luz */
+  .halo-p { position: fixed; inset: 0; z-index: 40; pointer-events: none; opacity: 0; transition: opacity .5s ease;
+    background: radial-gradient(circle var(--halo-r, 150px) at var(--mx, -999px) var(--my, -999px), var(--luz-noche) 0, rgba(255,200,110,.55) 55%, rgba(255,200,110,0) 100%); }
+  html.con-halo body.prendida .halo-p { opacity: 1; }
+  @media (hover: hover) and (pointer: fine) {
+    html.con-halo body.prendida, html.con-halo body.prendida * { cursor: none !important; }
+    html.con-halo body.prendida .halo-punto { display: block; }
+  }
   .estado-luz { position: absolute; left: 50%; top: calc(100% + 6px); translate: -50% 0; font-family: var(--maquina); font-size: 15px; background: #fbf8f0; color: #1b1b1b;
     padding: 3px 12px 2px; transform: rotate(-3deg); box-shadow: 0 3px 6px rgba(0,0,0,.3); }
   .estado-luz::before { content: ""; position: absolute; left: 50%; top: -8px; width: 40px; height: 14px; transform: translateX(-50%) rotate(4deg); background: rgba(235,225,190,.75); }
@@ -121,7 +129,7 @@
 
 <section class="escena" id="escena">
   <div class="lienzo" id="lienzo">
-    <div class="noche" id="noche"></div><div class="luz" id="luz"></div>
+    <div class="noche" id="noche"></div><div class="luz" id="luz"></div><div class="halo-p" aria-hidden="true"></div>
     <div class="cabeza"><h1>Packaging</h1><p id="resumen"></p></div>
     <nav class="anios" id="anios" aria-label="Filtrar por año"></nav>
     <button class="lampara" id="lampara" type="button" aria-label="Apagar la lámpara"><img src="assets/img/room/lampara.webp" alt=""><span class="estado-luz" id="aviso">on</span></button>
@@ -136,10 +144,11 @@
   <div class="nav"><button type="button" id="fant">← anterior</button><button type="button" id="fsig">siguiente →</button></div>
   <div class="visor" id="visor"><div class="foto" id="foto" role="img"></div><div class="pieza" id="pieza" role="img"></div></div><div class="vistas" id="vistas"></div>
 </div>
-<script src="assets/js/guia.js?v=20261222164630"></script>
-<script src="assets/js/packaging-hojas.js?v=20261222164630"></script>
-<script src="assets/js/packaging-datos.js?v=20261222164630"></script>
-<script src="assets/js/packaging-info.js?v=20261222164630"></script>
+<script src="assets/js/guia.js?v=20261222165141"></script>
+<script src="assets/js/halo.js?v=20261222165141"></script>
+<script src="assets/js/packaging-hojas.js?v=20261222165141"></script>
+<script src="assets/js/packaging-datos.js?v=20261222165141"></script>
+<script src="assets/js/packaging-info.js?v=20261222165141"></script>
 <script>window.PACK_ESTANTE = {"src": "assets/img/packaging/estante.webp", "ancho": 15000, "alto": 824, "h": 400, "packs": {"15": [0, 0, 173], "29": [185, 0, 155], "30": [352, 0, 256], "31": [620, 0, 378], "32": [1010, 0, 365], "33": [1387, 0, 267], "34": [1666, 0, 205], "35": [1883, 0, 126], "36": [2021, 0, 212], "37": [2245, 0, 220], "38": [2477, 0, 447], "39": [2936, 0, 178], "40": [3126, 0, 178], "41": [3316, 0, 179], "42": [3507, 0, 177], "43": [3696, 0, 178], "44": [3886, 0, 236], "48": [4134, 0, 225], "49": [4371, 0, 373], "50": [4756, 0, 224], "51": [4992, 0, 505], "52": [5509, 0, 336], "53": [5857, 0, 375], "54": [6244, 0, 474], "55": [6730, 0, 786], "56": [7528, 0, 302], "57": [7842, 0, 644], "58": [8498, 0, 262], "59": [8772, 0, 220], "60": [9004, 0, 179], "61": [9195, 0, 218], "62": [9425, 0, 189], "63": [9626, 0, 271], "64": [9909, 0, 207], "65": [10128, 0, 220], "66": [10360, 0, 234], "67": [10606, 0, 231], "68": [10849, 0, 256], "69": [11117, 0, 235], "72": [11364, 0, 539], "73": [11915, 0, 140], "75": [12067, 0, 92], "76": [12171, 0, 243], "78": [12426, 0, 318], "79": [12756, 0, 176], "81": [12944, 0, 337], "83": [13293, 0, 267], "84": [13572, 0, 183], "85": [13767, 0, 260], "86": [14039, 0, 229], "87": [14280, 0, 225], "88": [14517, 0, 235], "89": [14764, 0, 181], "90": [0, 412, 93], "91": [105, 412, 181], "93": [298, 412, 228], "94": [538, 412, 320], "95": [870, 412, 230], "96": [1112, 412, 245], "97": [1369, 412, 260], "98": [1641, 412, 262], "99": [1915, 412, 271], "100": [2198, 412, 262], "101": [2472, 412, 263], "102": [2747, 412, 194], "103": [2953, 412, 204], "104": [3169, 412, 271], "105": [3452, 412, 220], "106": [3684, 412, 187], "107": [3883, 412, 207], "108": [4102, 412, 478], "109": [4592, 412, 239], "110": [4843, 412, 205], "111": [5060, 412, 275], "112": [5347, 412, 233], "113": [5592, 412, 249], "114": [5853, 412, 204], "115": [6069, 412, 225], "116": [6306, 412, 183], "117": [6501, 412, 183], "118": [6696, 412, 388], "119": [7096, 412, 211], "120": [7319, 412, 257], "121": [7588, 412, 229], "122": [7829, 412, 445], "123": [8286, 412, 204], "124": [8502, 412, 199], "125": [8713, 412, 318], "126": [9043, 412, 201], "127": [9256, 412, 246], "128": [9514, 412, 261]}};</script>
 <script>
 (function () {

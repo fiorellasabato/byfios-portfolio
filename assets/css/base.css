@@ -127,3 +127,7 @@ html.play-anda { scroll-snap-type: none !important; scroll-behavior: auto !impor
 .guia-mano.lado { rotate: 90deg; transform-origin: 14px 2px; }   /* apunta hacia la derecha */
 /* tag con flecha debajo de lo que señala: la flecha va arriba y apunta hacia arriba */
 .guia-tag.abajo .guia-flecha { order: 0; rotate: 180deg; }
+
+/* halo: puntito de luz en el centro del puntero (cada página decide cuándo se ve) */
+.halo-punto { position: fixed; left: var(--mx, -999px); top: var(--my, -999px); width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%;
+  background: #fff6e0; box-shadow: 0 0 8px 3px rgba(255,214,150,.9); z-index: 90; pointer-events: none; display: none; }
