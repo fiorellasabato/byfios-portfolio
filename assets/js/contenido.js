@@ -28,7 +28,7 @@ window.SITIO = {
   notas: {
     silla:   "No te recomiendo sentarte en mi lugar.\nMis zapatos pesan más de lo que parecen.",
     cama:    "Acá duermen tres gatas:\nZira, Lenú y Lía.\nSi la cama está vacía, ya viene alguna.",
-    florero: "Me detengo en lo que casi nadie mira: cómo cae la luz sobre una hoja, un borde mal cortado, una flor que se niega a marchitarse.\nDe ahí sale casi todo lo que hago.",   // [COMPLETAR] borrador, reescribilo con tu voz
+    florero: "Percibo en los detalles la sensación de algo entre líneas: el tacto sobre las hojas de un libro, el perfume de los jazmines al inicio de noviembre, el suave sube y baja del pecho del gato mientras duerme.",
   },
 
   /* ---- LAS GATAS ----
