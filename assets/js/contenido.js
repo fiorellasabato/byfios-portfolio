@@ -26,7 +26,7 @@ window.SITIO = {
 
   /* ---- Notas que se escriben a máquina en la landing ---- */
   notas: {
-    silla:   "No te recomiendo sentarte en mi lugar.\nMis zapatos pesan más de lo que parecen.",
+    silla:   "Quien reclama el trono, hereda el peso de la corona.",
     cama:    "Acá duermen tres gatas:\nZira, Lenú y Lía.\nSi la cama está vacía, ya viene alguna.",
     florero: "Percibo en los detalles la sensación de algo entre líneas: el tacto sobre las hojas de un libro, el perfume de los jazmines al inicio de noviembre, el suave sube y baja del pecho del gato mientras duerme.",
   },
