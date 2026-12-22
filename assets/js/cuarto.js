@@ -176,7 +176,6 @@
       const luz = document.querySelector(".resplandor"), sombra = document.querySelector(".penumbra");
       if (luz) luz.style.clipPath = `polygon(${poli})`;
       if (sombra) sombra.style.clipPath = `path(evenodd, "${camino}")`;
-      const halo = document.querySelector(".halo"); if (halo) halo.style.clipPath = `path(evenodd, "${camino}")`;   // el halo no se suma adentro del cono
     }
   }
 

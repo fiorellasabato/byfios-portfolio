@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Laboratorio — Fiorella Sabato</title>
 <link rel="icon" href="assets/img/room/instax.webp">
-<link rel="stylesheet" href="assets/css/base.css?v=20261222165141">
+<link rel="stylesheet" href="assets/css/base.css?v=20261222170457">
 <style>
   body { background: var(--papel); color: var(--azul); }
   .hoja { max-width: 1900px; margin: 0 auto; padding: 60px clamp(16px, 4vw, 56px) 80px; }
@@ -23,8 +23,8 @@
   .oscuro, .luz-r { position: absolute; left: 0; top: 0; width: 100%; height: var(--alto-doc, 100vh); pointer-events: none; mix-blend-mode: multiply; transition: opacity 1.2s ease; opacity: 0; z-index: 7; }
   .oscuro { background: #1a0606; }
   .luz-r { background: #ff3322; }
-  .halo-r { position: absolute; left: 0; top: 0; width: 100%; height: var(--alto-doc, 100vh); pointer-events: none; transition: opacity .5s ease; opacity: 0; z-index: 7;
-    background: radial-gradient(circle var(--halo-r, 150px) at var(--hx, -999px) var(--hy, -999px), rgba(255,51,34,.62) 0, rgba(255,51,34,.3) 55%, rgba(255,51,34,0) 100%); }   /* sin multiply: así también brilla sobre el negro */
+  .halo-r { position: absolute; left: 0; top: 0; width: 100%; height: var(--alto-doc, 100vh); pointer-events: none; mix-blend-mode: multiply; transition: opacity .5s ease; opacity: 0; z-index: 7;
+    background: radial-gradient(circle var(--halo-r, 150px) at var(--hx, -999px) var(--hy, -999px), #ff3322 0, rgba(255,51,34,.55) 55%, rgba(255,51,34,0) 100%); }
   .roja .oscuro, .roja .luz-r { opacity: 1; }
   /* con la luz roja prendida, el puntero es un halo rojo: el cuarto oscuro se abre alrededor */
   html.con-halo .roja .halo-r { opacity: 1; }
@@ -102,9 +102,9 @@
   <button class="lb-btn lb-cerrar" aria-label="Cerrar">×</button>
 </div>
 
-<script src="assets/js/guia.js?v=20261222165141"></script>
-<script src="assets/js/halo.js?v=20261222165141"></script>
-<script src="assets/js/contenido.js?v=20261222165141"></script>
+<script src="assets/js/guia.js?v=20261222170457"></script>
+<script src="assets/js/halo.js?v=20261222170457"></script>
+<script src="assets/js/contenido.js?v=20261222170457"></script>
 <script>
   const S = window.SITIO, cont = document.getElementById("rollos");
   document.getElementById("intro").textContent = S.fotosIntro;
@@ -185,7 +185,6 @@
       const pol = pts => `M${pts.map(([a, b]) => `${f(a)} ${f(b)}`).join(" L")}Z`;
       luzR.style.clipPath = `path("${pol(arriba)} ${pol(abajo)}")`;
       osc.style.clipPath = `path(evenodd, "M-10 -10 L${W + 10} -10 L${W + 10} ${H + 10} L-10 ${H + 10}Z ${pol(arriba)} ${pol(abajo)}")`;
-      document.getElementById("haloR").style.clipPath = osc.style.clipPath;   // el halo no se suma adentro del cono
     }
     function luz(prender) { document.body.classList.toggle("roja", prender); document.getElementById("estadoLuz").textContent = prender ? "on" : "off";
       lamp.setAttribute("aria-label", prender ? "Apagar la luz roja" : "Prender la luz roja"); cono(); }
