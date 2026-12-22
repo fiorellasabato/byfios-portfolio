@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Postfolio — Fiorella Sabato</title>
 <link rel="icon" href="assets/img/room/telefono.webp">
-<link rel="stylesheet" href="assets/css/base.css?v=20261222170457">
+<link rel="stylesheet" href="assets/css/base.css?v=20261222170859">
 <style>
   /* el disco del teléfono visto de cerca: las piezas giran sobre el borde del dial */
   :root { --dial: #8fb2b3; --dial-osc: #6f9596; --crema: #f1e9d6; }
@@ -187,7 +187,7 @@
   </div>
 </div>
 
-<script src="assets/js/contenido.js?v=20261222170457"></script>
+<script src="assets/js/contenido.js?v=20261222170859"></script>
 <script>
 (() => {
   const TODAS = window.SITIO.postfolio.map((it, k) => ({ ...it, _k: k, src: it.src || (it.imagenes && it.imagenes[0]) }))
@@ -378,6 +378,7 @@
 
   // visor
   const visor = $("visor");
+  let conSonido = false; try { conSonido = sessionStorage.getItem("fios-sonido") === "1"; } catch (e) {}
   function abrir() {
     const it = lista[sel]; if (!it) return;
     const cel = $("vCel"), pan = $("vPantalla"), vid = esVideo(it.src);
@@ -399,13 +400,16 @@
       const fs = fotos(it);
       pan.innerHTML = `<div class="notch"></div><div class="barras">${fs.map(() => "<i><span></span></i>").join("")}</div><div class="cuenta"><b>tune</b>tune.arg</div>
         <div class="hist">${fs.map(f => esVideo(f) ? `<video class="medio" src="${f}"${it.src && !esVideo(it.src) ? ` poster="${it.src}"` : ""} muted playsinline></video>` : `<img class="medio" src="${f}" alt="">`).join("")}</div>
-        ${fs.some(esVideo) && !it.mudo ? `<button class="sonido" type="button" aria-label="Activar sonido">sonido off</button>` : ""}
+        ${fs.some(esVideo) && !it.mudo ? `<button class="sonido" type="button" aria-label="${conSonido ? "Silenciar" : "Activar sonido"}">${conSonido ? "sonido on" : "sonido off"}</button>` : ""}
         <button class="h-ant" type="button" aria-label="Historia anterior"></button><button class="h-sig" type="button" aria-label="Historia siguiente"></button>`;
       historias(pan, fs.length);
+      // el sonido queda como lo dejó la persona para todas las piezas siguientes
       const son = pan.querySelector(".sonido");
-      if (son) son.addEventListener("click", e => { e.stopPropagation();
-        const vids = pan.querySelectorAll("video"), on = vids[0].muted;
-        vids.forEach(v => v.muted = !on); son.textContent = on ? "sonido on" : "sonido off"; });
+      if (son) { pan.querySelectorAll("video").forEach(v => v.muted = !conSonido);
+        son.addEventListener("click", e => { e.stopPropagation();
+          conSonido = !conSonido; try { sessionStorage.setItem("fios-sonido", conSonido ? "1" : "0"); } catch (er) {}
+          pan.querySelectorAll("video").forEach(v => v.muted = !conSonido);
+          son.textContent = conSonido ? "sonido on" : "sonido off"; son.setAttribute("aria-label", conSonido ? "Silenciar" : "Activar sonido"); }); }
     }
     $("vInfo").textContent = `${it.marca} · ${it.campania} · ${NOMBRE[it.tipo]} · ${it.anio}${it.nota ? " · " + it.nota : ""}`;
     $("vIr").href = it.url || "#";
