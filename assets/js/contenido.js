@@ -40,7 +40,7 @@ window.SITIO = {
     { id: "lenu", nombre: "Lenú",
       nota: "Lenú.\nLa más chiquita de la casa, calicó de pelo corto.\nLa más loca, la más traviesa y la que más te habla.\nSi se escucha un ¡CRASH! de fondo... seguro fue ella." },
     { id: "lia", nombre: "Lía",
-      nota: "Lía.\nCalico de pelo largo. La primogénita.\nLa más viejita y la más dulce.\nLa reina de la casa." }
+      nota: "Lía.\nLa primogénita, la elegante y reina de la casa.\nMimosa y cariñosa, pero ¡ojo! No la molestes demasiado." }
   ],
 
   /* ---- Etiquetas que aparecen al pasar el mouse por cada objeto ---- */
