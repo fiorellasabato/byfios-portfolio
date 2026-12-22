@@ -306,7 +306,7 @@ window.SITIO = {
     habilidades: ["Dirección de arte", "Key visuals", "Campañas 360°", "Branding e identidad visual", "Packaging", "Material POP y retail",
       "Gran formato", "Diseño editorial", "Motion graphics", "Redes sociales", "E-commerce", "IA generativa"],
     herramientas: ["Illustrator", "Photoshop", "InDesign", "After Effects", "Lightroom", "Adobe Firefly", "Claude", "ChatGPT", "Figma", "Canva", "CapCut"],
-    idiomas: ["Español — nativo", "Inglés — básico"]
+    idiomas: ["Español — nativo", "Inglés"]
   }
 
 
