@@ -176,6 +176,7 @@
       const luz = document.querySelector(".resplandor"), sombra = document.querySelector(".penumbra");
       if (luz) luz.style.clipPath = `polygon(${poli})`;
       if (sombra) sombra.style.clipPath = `path(evenodd, "${camino}")`;
+      const halo = document.querySelector(".halo"); if (halo) halo.style.clipPath = `path(evenodd, "${camino}")`;   // el halo no se suma adentro del cono
     }
   }
 
@@ -383,6 +384,19 @@
       await caminar(["sale4", "sale5"], centro("sale4"), fuera);
     }
   }
+
+  /* ---------- halo: de noche, el puntero ilumina alrededor ----------
+     compu: sigue al mouse y se apaga si sale de la ventana. celular: aparece donde tocás y se apaga solo. */
+  (function () {
+    let apagarT;
+    const mover = (x, y) => { raiz.style.setProperty("--mx", x + "px"); raiz.style.setProperty("--my", y + "px"); raiz.classList.add("con-halo"); };
+    addEventListener("pointermove", e => { if (e.pointerType === "mouse") mover(e.clientX, e.clientY); }, { passive: true });
+    addEventListener("pointerdown", e => { mover(e.clientX, e.clientY);
+      if (e.pointerType !== "mouse") { clearTimeout(apagarT); apagarT = setTimeout(() => raiz.classList.remove("con-halo"), 1600); } }, { passive: true });
+    document.documentElement.addEventListener("mouseleave", () => raiz.classList.remove("con-halo"));
+    raiz.style.setProperty("--halo-r", Math.round(Math.max(110, Math.min(190, innerWidth * .11))) + "px");
+    addEventListener("resize", () => raiz.style.setProperty("--halo-r", Math.round(Math.max(110, Math.min(190, innerWidth * .11))) + "px"));
+  })();
 
   /* ---------- día y noche ----------
      Noche: entre las 19 y las 7 (hora del visitante) o si su dispositivo está en modo oscuro.

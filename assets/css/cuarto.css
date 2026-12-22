@@ -159,3 +159,17 @@ html, body { height: 100%; overflow: hidden; background: #c9d9cd; }
 /* celular: la etiqueta del objeto trae "entrar" y se puede tocar */
 .etiqueta.con-entrar.visible { pointer-events: auto; text-align: center; padding-bottom: 6px; }
 .etiqueta .entrar { display: block; margin-top: 3px; font-size: 13px; color: var(--azul); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- de noche, el puntero es un halo de luz cálida ----------
+   la penumbra azul se abre alrededor del puntero y ahí la luz es la misma que la del cono de la lámpara */
+.halo { position: fixed; inset: 0; z-index: 5; pointer-events: none; mix-blend-mode: multiply; opacity: 0; transition: opacity .5s ease;
+  background: radial-gradient(circle var(--halo-r, 150px) at var(--mx, -999px) var(--my, -999px), var(--luz-noche) 0, rgba(255,200,110,.55) 55%, rgba(255,200,110,0) 100%); }
+.noche.con-halo .halo { opacity: 1; }
+.noche.con-halo .penumbra { -webkit-mask-image: radial-gradient(circle var(--halo-r, 150px) at var(--mx, -999px) var(--my, -999px), transparent 35%, #000 100%);
+  mask-image: radial-gradient(circle var(--halo-r, 150px) at var(--mx, -999px) var(--my, -999px), transparent 35%, #000 100%); }
+/* compu: el halo es el puntero (con un puntito de luz en el centro para saber dónde se toca) */
+@media (hover: hover) and (pointer: fine) {
+  .noche.con-halo, .noche.con-halo * { cursor: none !important; }
+  .halo::after { content: ""; position: fixed; left: var(--mx, -999px); top: var(--my, -999px); width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px;
+    border-radius: 50%; background: #fff6e0; box-shadow: 0 0 8px 3px rgba(255,214,150,.9); }
+}
