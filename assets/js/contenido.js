@@ -36,7 +36,7 @@ window.SITIO = {
      Lía todavía no tiene cuadros de animación: cuando estén, aparece sola.  */
   gatas: [
     { id: "zira", nombre: "Zira",
-      nota: "Zira.\nAtigrada, tabby. La del medio.\nLa más seria de la casa: compañera incondicional, a veces malhumorada, siempre fiel.\nSi te mira fijo, no es nada personal." },
+      nota: "Zira.\nAtigrada, algunos pecan diciendo que su pelaje es común.\nNada tiene de común la más seria de la casa: compañera incondicional, a veces mal humorada, pero siempre fiel.\nSi te mira fijo, no es nada personal." },
     { id: "lenu", nombre: "Lenú",
       nota: "Lenú.\nCalico de pelo corto. La más chiquita.\nLa más loca, la más traviesa y la que más habla.\nSi algo se cayó de la mesa, fue ella." },
     { id: "lia", nombre: "Lía",
