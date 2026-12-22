@@ -14,7 +14,7 @@
 
   /* el scroll vertical mueve la grilla de costado, de a una celda */
   .recorrido { position: relative; }
-  .ventana { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+  .ventana { position: sticky; top: 0; height: 100vh; height: 100dvh; overflow: hidden; }
   .reticula { position: absolute; left: 0; top: var(--arriba); height: calc(var(--c) * var(--filas) + 1px); width: var(--ancho);
     transition: transform var(--t) cubic-bezier(.3,.7,.3,1); will-change: transform;
     background-image: linear-gradient(to right, var(--linea) 1px, transparent 1px), linear-gradient(to bottom, var(--linea) 1px, transparent 1px);

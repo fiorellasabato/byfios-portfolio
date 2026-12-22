@@ -25,7 +25,7 @@
   @keyframes pegar { 0% { opacity: 0; transform: translateY(-1.2vh) rotate(-7deg); } 40% { opacity: 1; } 70% { transform: translateY(0) rotate(1.5deg); } 100% { opacity: 1; transform: none; } }
 
   /* ——— 1 · portada ——— */
-  .portada { position: relative; height: 100vh; height: 100svh; min-height: 520px; overflow: hidden;
+  .portada { position: relative; height: 100vh; height: 100dvh; min-height: 520px; overflow: hidden;
     background: url("assets/img/works/no-te-limites/fondo.webp") 50% 50% / cover; }
   .portada::before { content: ""; position: absolute; inset: -6%; background: inherit; animation: respira 18s ease-in-out infinite alternate; }
   @keyframes respira { to { transform: translate(-2.5%, 1.5%) rotate(1.2deg) scale(1.04); } }
@@ -87,7 +87,7 @@
 
   /* ——— 4 · estilos en scroll horizontal ——— */
   .estilos { position: relative; }
-  .estilos .pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+  .estilos .pin { position: sticky; top: 0; height: 100vh; height: 100dvh; overflow: hidden; }
   .estilos .cinta-est { display: flex; height: 100%; will-change: transform; }
   .estilos .e { position: relative; height: 100%; flex: none; overflow: hidden; }
   .estilos .e img { height: 100%; width: calc(100% + 8vh); max-width: none; object-fit: cover; translate: calc(var(--p, 0) * -8vh) 0; }
@@ -97,7 +97,7 @@
 
 
   /* ——— 5 · esfera ——— */
-  .esfera-sec { position: relative; background: #fff; height: 100vh; height: 100svh; min-height: 560px; display: grid; place-items: center; overflow: hidden; }
+  .esfera-sec { position: relative; background: #fff; height: 100vh; height: 100dvh; min-height: 560px; display: grid; place-items: center; overflow: hidden; }
   .orbe { position: relative; width: min(64vh, 46vw); aspect-ratio: 1; }
   .orbe .bola { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; cursor: pointer; touch-action: pan-y; -webkit-tap-highlight-color: transparent; }
   .orbe img.bola { pointer-events: none; }
