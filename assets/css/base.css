@@ -125,3 +125,5 @@ html.play-anda { scroll-snap-type: none !important; scroll-behavior: auto !impor
 .guia-mano.pulsa svg { animation: guia-clic 1.8s ease-in-out infinite; }
 .guia-mano.guia-play { z-index: 51; }
 .guia-mano.lado { rotate: 90deg; transform-origin: 14px 2px; }   /* apunta hacia la derecha */
+/* tag con flecha debajo de lo que señala: la flecha va arriba y apunta hacia arriba */
+.guia-tag.abajo .guia-flecha { order: 0; rotate: 180deg; }

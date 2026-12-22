@@ -245,8 +245,18 @@
     $("aviso").textContent = apagar ? "off" : "on"; cono();
     if (!apagar) scrollTo({ top: 0, behavior: "smooth" });
   }
-  if (!Guia.ya("lampara")) document.body.classList.add("lampara-espera");
-  lamp.addEventListener("click", () => { Guia.listo("lampara"); document.body.classList.remove("lampara-espera"); luz(!apagada); });
+  // guía: en cada visita la lámpara respira y un tag "apagá la luz" la señala desde arriba, hasta que la tocan
+  function ubicarSobreLampara() { const r = lamp.getBoundingClientRect(); document.documentElement.style.setProperty("--sobre-lampara", Math.round(innerHeight - r.top + 4) + "px"); }
+  addEventListener("resize", ubicarSobreLampara);
+  let tagLuz = null, tocoLampara = false;
+  document.body.classList.add("lampara-espera");
+  // si arriba de la lámpara pisaría el título o el texto (celular), va abajo del "on" con la flecha apuntando hacia arriba
+  const pisaTexto = el => { const q = el.getBoundingClientRect(), a = { top: q.top, bottom: q.bottom, left: (innerWidth - q.width) / 2, right: (innerWidth + q.width) / 2 }; return [...document.querySelectorAll("h1, h1 ~ p, .resumen")].some(t => { const rg = document.createRange(); rg.selectNodeContents(t); return [...rg.getClientRects()].some(b => b.width && a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top); })   /* solo donde hay letras */; };
+  function ubicarTagLuz() { if (!tagLuz) return; const el = tagLuz.el; el.classList.remove("abajo"); el.style.top = ""; el.style.bottom = "";
+    if (pisaTexto(el)) { const r = $("aviso").getBoundingClientRect(); el.classList.add("abajo"); el.style.bottom = "auto"; el.style.top = Math.round(r.bottom + 4) + "px"; } }
+  addEventListener("resize", () => ubicarTagLuz());
+  setTimeout(() => { if (!tocoLampara) { ubicarSobreLampara(); tagLuz = Guia.tag("apagá la luz", { flecha: true, clase: "guia-baja" }); ubicarTagLuz(); } }, 900);
+  lamp.addEventListener("click", () => { tocoLampara = true; if (tagLuz) { tagLuz.ir(); tagLuz = null; } document.body.classList.remove("lampara-espera"); luz(!apagada); });
   // luz dura: hacia arriba desde la boca de la pantalla y hacia abajo desde el borde del hongo (puntos marcados por Fio)
   function cono() {
     const R = $("luz").getBoundingClientRect(), I = lamp.querySelector("img").getBoundingClientRect();
@@ -285,12 +295,10 @@
     aparicion += ((apagada ? 1 : 0) - aparicion) * (quieto ? 1 : .09);
     const ap = suave(Math.min(1, Math.max(0, aparicion)));
     // guía "bajá": arriba de la lámpara (abajo se perdía entre los packs)
-    function ubicarBaja() { const r = lamp.getBoundingClientRect(); document.documentElement.style.setProperty("--sobre-lampara", Math.round(innerHeight - r.top + 4) + "px"); }
-    if (!window._bajaResize) { window._bajaResize = 1; addEventListener("resize", () => ubicarBaja()); }
     // guía "bajá": aparece cuando ya salieron los packs y se va apenas la persona empieza a bajar
     if (apagada && ap > .9 && progreso < .02 && !bajaTag) { bajaTag = Guia.tag("bajá", { flecha: true, clase: "guia-baja" });
       // el tag y su flecha también se tocan: te llevan a la grilla ordenada
-      const tg = bajaTag.el; tg.style.pointerEvents = "auto"; tg.style.cursor = "pointer"; ubicarBaja();
+      const tg = bajaTag.el; tg.style.pointerEvents = "auto"; tg.style.cursor = "pointer"; ubicarSobreLampara();
       tg.addEventListener("click", () => { const e = $("escena"); scrollTo({ top: e.offsetTop + e.offsetHeight - innerHeight, behavior: "smooth" }); }); }   // siempre: cada vez que los packs salen arriba de todo
     if (bajaTag && (progreso > .04 || !apagada)) { bajaTag.ir(); bajaTag = null; }
     // años: la primera vez que la grilla se ordena, se prenden uno por uno con sus packs y vuelve a "todos"
