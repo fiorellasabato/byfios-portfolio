@@ -38,7 +38,7 @@ window.SITIO = {
     { id: "zira", nombre: "Zira",
       nota: "Zira.\nAtigrada, algunos pecan diciendo que su pelaje es común.\nNada tiene de común la más seria de la casa: compañera incondicional, a veces mal humorada, pero siempre fiel.\nSi te mira fijo, no es nada personal." },
     { id: "lenu", nombre: "Lenú",
-      nota: "Lenú.\nLa más chiquita de la casa, calicó de pelo corto.\nLa más loca, la más traviesa y la que más te habla.\nSi escucha un CRASH! de fondo... seguro fue ella." },
+      nota: "Lenú.\nLa más chiquita de la casa, calicó de pelo corto.\nLa más loca, la más traviesa y la que más te habla.\nSi se escucha un ¡CRASH! de fondo... seguro fue ella." },
     { id: "lia", nombre: "Lía",
       nota: "Lía.\nCalico de pelo largo. La primogénita.\nLa más viejita y la más dulce.\nLa reina de la casa." }
   ],
