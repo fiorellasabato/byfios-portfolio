@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CV — Fiorella Sabato</title>
 <link rel="icon" href="assets/img/room/maquina.webp">
-<link rel="stylesheet" href="assets/css/base.css?v=20261222170859">
+<link rel="stylesheet" href="assets/css/base.css?v=20261223121457">
 <style>
   /* la hoja sale de la máquina: la máquina queda fija abajo y el papel sube al scrollear */
   :root {
@@ -159,7 +159,8 @@
 <div class="sombra-riel" aria-hidden="true"></div>
 <div class="maquina-frente maquina-riel" aria-hidden="true"><img src="assets/img/room/maquina-frente.webp" alt=""></div>
 
-<script src="assets/js/contenido.js?v=20261222170859"></script>
+<script src="assets/js/sonidos.js?v=20261223121457"></script>
+<script src="assets/js/contenido.js?v=20261223121457"></script>
 <script>
   const S = window.SITIO, cv = S.cv;
   const $ = id => document.getElementById(id);
@@ -252,7 +253,7 @@
   const bloques = document.querySelectorAll(".resumen, .cv h2, .cv > div > ul > li, .cv li ul.puntos li, .herr, .contacto, .idiomas li, .donde, .quien, .saludo, .tachado");
   if (!reducido && "IntersectionObserver" in window) {
     const io = new IntersectionObserver(es => es.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add("escrito"); io.unobserve(e.target); }
+      if (e.isIntersecting) { e.target.classList.add("escrito"); io.unobserve(e.target); if (window.Sonido) Sonido.teclas(850); }
     }), { rootMargin: "0px 0px -8% 0px" });
     bloques.forEach(b => { b.classList.add("tipear"); io.observe(b); });
   }

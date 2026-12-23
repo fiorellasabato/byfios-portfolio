@@ -26,7 +26,7 @@
     el.innerHTML = (o.flecha ? `<span class="guia-flecha">${FLECHA}</span>` : "") + `<span class="guia-txt">${texto}</span>`;
     (o.en || document.body).appendChild(el);
     if (o.estilo) Object.assign(el.style, o.estilo);
-    requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add("entra")));
+    requestAnimationFrame(() => requestAnimationFrame(() => { el.classList.add("entra"); if (window.Sonido) Sonido.suave(); }));   // clic suave al aparecer (si la persona ya tocó algo)
     let fuera = false;
     const api = { el, ir() { if (fuera) return; fuera = true; if (o.clave) listo(o.clave); el.classList.add("sale"); setTimeout(() => el.remove(), 700); } };
     return api;

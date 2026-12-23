@@ -103,7 +103,7 @@
       if (!d.estatico) {
         el.setAttribute("aria-label", d.alt);
         if (d.accion.tipo === "link") { el.href = d.accion.url; if (d.accion.nueva) { el.target = "_blank"; el.rel = "noopener"; } }
-        else if (d.accion.tipo === "luz") el.addEventListener("click", e => { e.preventDefault(); cambiarLuz(); marcar(null); });
+        else if (d.accion.tipo === "luz") el.addEventListener("click", e => { e.preventDefault(); if (window.Sonido) Sonido.lampara(); cambiarLuz(); marcar(null); });
         else el.addEventListener("click", e => { e.preventDefault(); abrirNota(S.notas[d.accion.clave], el); });
         el.addEventListener("focus", () => marcar(item));
         el.addEventListener("blur", () => marcar(null));
@@ -288,6 +288,7 @@
     if (reducido) completar();
     else tipeo = setInterval(() => {
       nodo.data = texto.slice(0, ++i);
+      if (window.Sonido && texto[i - 1] && texto[i - 1].trim()) Sonido.tecla();
       if (i >= texto.length) clearInterval(tipeo);
     }, texto[i] === "\n" ? 260 : 42);
     velo.onclick = e => {
